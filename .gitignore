@@ -1,0 +1,17 @@
+# Nunca enviar dados reais ou credenciais
+.env
+.env.*
+!.env.example
+**/*.sqlite
+**/*.sqlite3
+**/*.db
+!banco/webstream_estrutura_vazia.sqlite
+**/*.log
+**/data/
+**/backups/
+**/uploads/
+**/*.pem
+**/*.key
+**/config.php
+**/node_modules/
+**/vendor/

@@ -1,0 +1,44 @@
+{
+  "included_count": 325,
+  "excluded_count": 46,
+  "code_redactions": [
+    [
+      "includes/automatic_tests.php",
+      1
+    ],
+    [
+      "includes/panel_db.php",
+      1
+    ],
+    [
+      "includes/ws_mp_config.php",
+      2
+    ],
+    [
+      "includes/ws_signup_telegram.php",
+      2
+    ],
+    [
+      "indicacao.php",
+      2
+    ],
+    [
+      "login.php",
+      2
+    ],
+    [
+      "public/cadastro.php",
+      2
+    ],
+    [
+      "whatsapp_api.php",
+      1
+    ]
+  ],
+  "schema_objects": 170,
+  "schema_applied": 170,
+  "schema_errors": [],
+  "table_count": 90,
+  "integrity": "ok",
+  "source_archive_sha256": "911b3f81741514932b6258863743201f9076ea0ae430981e70ea6e8c5e66f1c1"
+}
