@@ -1,0 +1,445 @@
+/* WEBSTREAM R9 — conteúdo das páginas internas.
+ * Carregar depois de R6/R8. Menu, topbar, autenticação, dados e eventos
+ * permanecem com a implementação existente. Sem regras globais de visibilidade.
+ */
+html body[data-ws-page] main.app-content {
+  --ws9-bg:#f4f6fa; --ws9-card:#ffffff; --ws9-soft:#f7f9fc;
+  --ws9-ink:#14243d; --ws9-sub:#526379; --ws9-line:#dce3ed;
+  --ws9-field-line:#8291a6; --ws9-accent:#1d4ed8; --ws9-focus:#2563eb;
+  --ws9-hint:#edf4ff; --ws9-hint-ink:#214b80;
+  --ws9-shadow:0 2px 8px rgb(20 36 61 / 4%);
+  --ws9-green:#087f5b; --ws9-green-bg:#e9f8f0;
+  --ws9-red:#be214c; --ws9-red-bg:#fff0f4;
+  --ws9-amber:#876400; --ws9-amber-bg:#fff8df;
+}
+html[data-ws-theme="dark"] body[data-ws-page] main.app-content {
+  --ws9-bg:#0e192a; --ws9-card:#16263c; --ws9-soft:#1d3049;
+  --ws9-ink:#edf3fc; --ws9-sub:#aec0d7; --ws9-line:#364e6a;
+  --ws9-field-line:#7186a2; --ws9-accent:#a6c9ff; --ws9-focus:#91baff;
+  --ws9-hint:#203c5c; --ws9-hint-ink:#d0e5ff;
+  --ws9-shadow:0 2px 8px rgb(0 0 0 / 10%);
+  --ws9-green:#73e3b2; --ws9-green-bg:#153e33;
+  --ws9-red:#ff9bb6; --ws9-red-bg:#482638;
+  --ws9-amber:#f6d67c; --ws9-amber-bg:#403920;
+}
+/* Tokens antigos também são locais: as folhas anteriores continuam funcionando. */
+html body[data-ws-page] main.app-content {
+  --ws6-bg:var(--ws9-bg); --ws6-card:var(--ws9-card); --ws6-soft:var(--ws9-soft);
+  --ws6-input:var(--ws9-card); --ws6-ink:var(--ws9-ink); --ws6-sub:var(--ws9-sub);
+  --ws6-line:var(--ws9-line); --ws6-link:var(--ws9-accent); --ws6-shadow:var(--ws9-shadow);
+  --ws8-card:var(--ws9-card); --ws8-soft:var(--ws9-soft); --ws8-input:var(--ws9-card);
+  --ws8-ink:var(--ws9-ink); --ws8-sub:var(--ws9-sub); --ws8-line:var(--ws9-line);
+  --ws8-pill:var(--ws9-hint); --ws8-link:var(--ws9-accent); --ws8-blue:var(--ws9-accent);
+  --ws8-hint:var(--ws9-hint); --ws8-hint-ink:var(--ws9-hint-ink);
+  --r3-surface:var(--ws9-card); --r3-soft:var(--ws9-soft); --r3-bg:var(--ws9-bg);
+  --r3-ink:var(--ws9-ink); --r3-muted:var(--ws9-sub); --r3-border:var(--ws9-line);
+  --r3-header:var(--ws9-soft); --r3-hover:var(--ws9-hint); --r3-shadow:var(--ws9-shadow);
+  --ws4-bg:var(--ws9-bg); --ws4-white:var(--ws9-card); --ws4-ink:var(--ws9-ink);
+  --ws4-edge:var(--ws9-line); --ws4-soft:var(--ws9-soft); --ws4-shadow:var(--ws9-shadow);
+  --ws4-shadow-hover:var(--ws9-shadow);
+  --bg:var(--ws9-bg); --bg2:var(--ws9-bg); --panel:var(--ws9-card);
+  --panel-soft:var(--ws9-soft); --border:var(--ws9-line); --line:var(--ws9-line);
+  --line-soft:var(--ws9-line); --text:var(--ws9-ink); --muted:var(--ws9-sub);
+  background:var(--ws9-bg)!important; color:var(--ws9-ink)!important;
+  font-size:14px; line-height:1.5;
+}
+
+/* Superfícies reais das 41 telas compartilhadas; o dashboard tem folha própria. */
+html[data-ws-theme] body[data-ws-page] main.app-content :is(
+  .clients-card,.client-form-card,.reseller-filter,.rt-row,.ranking-card,
+  .analytics-toolbar,.server-stat-section,.server-metric-card,.server-reseller-details,
+  .monthly-row,.monthly-filter-bar,.monthly-advanced-filters,.reminder-card,
+  .monthly-plan-table,.update-results,.finance-card,.finance-chart-card,
+  .finance-filter-card,.finance-table-card,.finance-wide-card,.notice-feed-card,
+  .notices-admin-card,.settings-card,.ws-card,.support-sidebar,.support-chat,
+  .account-card,.session-card,.tool-card,.mass-delete-card,.new-content-card,
+  .auto-server-card,.auto-integration-card,.trial-toolbar,.servers-card,.plans-card,
+  .plan-price-card,.credit-admin-card,.credit-orders-card,.credit-purchase-card,
+  .permission-role,.permissions-filter-card,.playlist-template-card,.referral-card,
+  .referral-intro,.referral-link-card,.live-filter-card,.migration-card,.dns-instruction-card
+) {
+  background:var(--ws9-card)!important; color:var(--ws9-ink)!important;
+  border-color:var(--ws9-line)!important; border-radius:12px!important;
+  box-shadow:var(--ws9-shadow)!important;
+}
+html[data-ws-theme] body[data-ws-page] main.app-content :is(
+  .analytics-summary>article,.settings-section,.monthly-plan-box,
+  .client-modal-dialog,.reseller-dialog,.plan-modal-dialog,.server-form-dialog,
+  .server-modal-dialog,.notice-dialog,.tool-dialog,.permissions-modal-dialog,
+  .credit-modal-dialog,.credit-confirm-dialog,.plan-price-dialog,.template-dialog,
+  .trial-modal-card,.monthly-dialog
+) {
+  background:var(--ws9-card)!important; color:var(--ws9-ink)!important;
+  border-color:var(--ws9-line)!important; border-radius:12px!important;
+}
+html[data-ws-theme] body[data-ws-page] main.app-content :is(
+  .settings-actions,.rich-editor-shell,.rich-editor,.notice-editor,
+  .support-compose,.permission-role-detail,.role-detail-head,.permission-option
+) {
+  background:var(--ws9-card)!important; color:var(--ws9-ink)!important;
+  border-color:var(--ws9-line)!important;
+}
+html[data-ws-theme] body[data-ws-page] main.app-content :is(
+  .rich-toolbar,.notice-editor-toolbar,.ranking-head,.server-stat-title,
+  .finance-head,.support-messages,.permission-role-row:hover,.role-detail-head,
+  .template-preview,.default-template-head
+) {
+  background:var(--ws9-soft)!important; color:var(--ws9-ink)!important;
+  border-color:var(--ws9-line)!important;
+}
+
+/* Títulos e legendas identificados: sem apagar as cores dos estados ou badges. */
+html[data-ws-theme] body[data-ws-page] main.app-content :is(
+  .account-card-head,.finance-table-header,.referral-card-head,.settings-section-head,
+  .auto-server-title,.auto-page-head,.migration-head,.credit-orders-head,
+  .support-chat-head,.permission-category,.dns-instruction-title,.notice-feed-card,
+  .new-content-card,.ws-card,.tool-card,.server-stat-title
+) :is(h1,h2,h3,h4) {
+  color:var(--ws9-ink)!important; letter-spacing:-.02em;
+}
+html[data-ws-theme] body[data-ws-page] main.app-content :is(
+  .account-card-head,.referral-card-head,.settings-section-head,.finance-table-header,
+  .support-chat-head,.credit-orders-head
+) :is(h2,h3) {font-size:16px!important; font-weight:650!important;}
+html[data-ws-theme] body[data-ws-page] main.app-content :is(
+  .settings-row>label,.profile-row>label,.form-group>label,.form-field>label,
+  .form-field>span,.field-label,.modal-field>span,.permission-option-title,
+  .client-dates strong,.session-details b,.session-details span,.thread-main strong
+) {color:var(--ws9-ink)!important; font-size:13px!important;}
+html[data-ws-theme] body[data-ws-page] main.app-content :is(
+  .hint,.help-text,.small-muted,.field-note,.settings-control>small,.profile-row>small,
+  .permission-option small,.session-device-title>span,.thread-main small,
+  .thread-main p,.thread-meta small,.client-main>span,.client-dates>span,
+  .credit-confirm-note,.new-cache-note,.auto-empty,.tool-empty,.history-empty,
+  .settings-empty-search,.notices-empty,.plans-empty,.servers-empty,.credit-empty
+) {color:var(--ws9-sub)!important; font-size:12px!important; line-height:1.55;}
+html[data-ws-theme] body[data-ws-page] main.app-content :is(
+  .settings-info,.profile-help,.history-security-note,.plan-info,.live-info,.auto-info
+) {
+  background:var(--ws9-hint)!important; color:var(--ws9-hint-ink)!important;
+  border-color:var(--ws9-line)!important; font-size:12px!important; line-height:1.6;
+}
+
+/* Controles nativos: não interfere em valores, ações, seleção ou campos ocultos. */
+html[data-ws-theme] body[data-ws-page] main.app-content :is(
+  input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]):not([type="range"]):not([type="color"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="image"]),
+  select,textarea
+) {
+  background:var(--ws9-card)!important; color:var(--ws9-ink)!important;
+  border-color:var(--ws9-field-line)!important; border-radius:8px!important;
+  font-size:14px!important; box-shadow:none!important;
+}
+html[data-ws-theme] body[data-ws-page] main.app-content :is(input,textarea)::placeholder {
+  color:var(--ws9-sub)!important; opacity:1!important;
+}
+html[data-ws-theme] body[data-ws-page] main.app-content :is(input,select,textarea):is(.invalid,.is-invalid,[aria-invalid="true"]) {
+  --ws9-field-line:var(--ws9-red);
+  border-color:var(--ws9-red)!important;
+}
+html[data-ws-theme] body[data-ws-page] main.app-content :is(.field-error,.modal-field small.error) {
+  color:var(--ws9-red)!important;
+}
+html[data-ws-theme] body[data-ws-page] main.app-content :is(
+  .filter-search,.settings-search,.rf-search,.tool-search,.trial-search
+) {
+  background:var(--ws9-card)!important; color:var(--ws9-sub)!important;
+  border-color:var(--ws9-field-line)!important; border-radius:8px!important;
+}
+html[data-ws-theme] body[data-ws-page] main.app-content :is(
+  .filter-search,.settings-search,.rf-search,.tool-search,.trial-search
+) input {background:transparent!important; border:0!important; box-shadow:none!important;}
+html[data-ws-theme] body[data-ws-page] main.app-content :is(input,select,textarea,button,a):focus-visible {
+  outline:3px solid var(--ws9-focus)!important; outline-offset:3px!important;
+}
+
+/* Ações primárias/ secundárias conhecidas; excluir, bloquear e estados mantêm cor própria. */
+html[data-ws-theme] body[data-ws-page] main.app-content :is(
+  .btn-primary,.clients-add-btn,.clients-filter-submit,.plan-add-btn,.plan-save-btn,
+  .save-server-btn,.server-btn.blue,.filter-apply-btn,.credit-add-btn,.credit-buy-btn,
+  .notice-add-btn,.primary-save-btn,.finance-btn
+) {
+  background:#1d4ed8!important; color:#fff!important; border-color:#1d4ed8!important;
+  border-radius:8px!important; box-shadow:none!important; font-size:13px!important;
+  font-weight:600!important; transform:none!important;
+}
+html[data-ws-theme] body[data-ws-page] main.app-content :is(
+  .btn-secondary,.clients-filter-clear,.filter-clear-btn,.finance-btn-secondary,
+  .plan-cancel-btn,.btn-clear-search,.role-bulk-actions button
+) {
+  background:var(--ws9-soft)!important; color:var(--ws9-ink)!important;
+  border-color:var(--ws9-line)!important; border-radius:8px!important;
+  box-shadow:none!important; font-size:13px!important; transform:none!important;
+}
+
+/* Tabelas: mantém seus wrappers de rolagem e o modo tabela/cards existente. */
+html[data-ws-theme] body[data-ws-page] main.app-content table {
+  color:var(--ws9-ink)!important; border-color:var(--ws9-line)!important;
+}
+html[data-ws-theme] body[data-ws-page] main.app-content table thead th {
+  background:var(--ws9-soft)!important; color:var(--ws9-sub)!important;
+  border-color:var(--ws9-line)!important; font-size:12px!important;
+  line-height:1.5; font-weight:600!important; letter-spacing:0!important;
+}
+html[data-ws-theme] body[data-ws-page] main.app-content table tbody td {
+  background:var(--ws9-card)!important; color:var(--ws9-ink)!important;
+  border-color:var(--ws9-line)!important; font-size:13px!important; line-height:1.5;
+}
+html[data-ws-theme] body[data-ws-page="clientes"]:not(.clients-card-view) main.app-content .clients-table tbody tr:nth-child(odd) td,
+html[data-ws-theme] body[data-ws-page="clientes"]:not(.clients-card-view) main.app-content .clients-table tbody tr:nth-child(even) td {
+  background:var(--ws9-card)!important; color:var(--ws9-ink)!important;
+}
+html[data-ws-theme] body[data-ws-page="clientes"]:not(.clients-card-view) main.app-content .clients-table tbody tr:hover td {
+  background:var(--ws9-soft)!important;
+}
+html[data-ws-theme] body[data-ws-page] main.app-content :is(
+  .ranking-head,.rt-head,.finance-head,.mpt-head,.ut-head
+) {font-size:12px!important; color:var(--ws9-sub)!important; font-weight:600!important;}
+html[data-ws-theme] body[data-ws-page] main.app-content :is(
+  .rt-row,.finance-row,.ranking-row,.mpt-row,.ut-row,.playlist-template-row
+) {font-size:13px!important; border-color:var(--ws9-line)!important;}
+html[data-ws-theme] body[data-ws-page] main.app-content :is(
+  .ranking-row>strong,.finance-row>b,.permission-role-title>strong,
+  .role-detail-head strong,.session-device-title>strong
+) {color:var(--ws9-ink)!important;}
+html[data-ws-theme] body[data-ws-page] main.app-content .permission-option.checked {
+  border-color:var(--ws9-accent)!important;
+}
+html[data-ws-theme] body[data-ws-page] main.app-content :is(.role-count,.role-detail-head>div>span) {
+  background:var(--ws9-hint)!important; color:var(--ws9-accent)!important; font-size:12px!important;
+}
+/* Mantém os estados semânticos visíveis nos dois temas. */
+html[data-ws-theme] body[data-ws-page] main.app-content :is(
+  .client-status.active,.status-pill.active,.finance-status.paid,.finance-status.success
+) {background:var(--ws9-green-bg)!important; color:var(--ws9-green)!important; border-color:var(--ws9-green)!important;}
+html[data-ws-theme] body[data-ws-page] main.app-content :is(
+  .client-status.blocked,.finance-status.failed,.finance-status.cancelled,.finance-status.danger
+) {background:var(--ws9-red-bg)!important; color:var(--ws9-red)!important; border-color:var(--ws9-red)!important;}
+html[data-ws-theme] body[data-ws-page] main.app-content .finance-status.pending {
+  background:var(--ws9-amber-bg)!important; color:var(--ws9-amber)!important; border-color:var(--ws9-amber)!important;
+}
+/* Legendas locais do legado tinham branco/azul claro mesmo em cartões claros. */
+html[data-ws-theme] body[data-ws-page] main.app-content .monthly-advanced-filters .advanced-grid>label>span,
+html[data-ws-theme] body[data-ws-page] main.app-content .notices-empty.admin-empty strong,
+html[data-ws-theme] body[data-ws-page] main.app-content .dns-instruction-title {
+  color:var(--ws9-ink)!important;
+}
+html[data-ws-theme] body[data-ws-page] main.app-content :is(
+  .notices-admin-meta>span,.dns-instruction-card>p,.monthly-empty,
+  .auto-plan-name>span,.auto-plan-meta>span
+) {color:var(--ws9-sub)!important; font-size:12px!important;}
+html[data-ws-theme] body[data-ws-page] main.app-content .reminder-summary {
+  color:var(--ws9-green)!important;
+}
+html[data-ws-theme] body[data-ws-page] main.app-content :is(.referral-intro .eyebrow,.plan-price-card .plan-name) {
+  color:var(--ws9-accent)!important;
+}
+html[data-ws-theme] body[data-ws-page] main.app-content .new-cache-note {
+  background:var(--ws9-amber-bg)!important; color:var(--ws9-amber)!important;
+  border-color:var(--ws9-amber)!important;
+}
+html[data-ws-theme] body[data-ws-page] main.app-content .finance-actions {
+  min-width:0; flex-wrap:wrap;
+}
+html[data-ws-theme] body[data-ws-page] main.app-content .support-message.theirs .message-bubble {
+  background:var(--ws9-soft)!important; color:var(--ws9-ink)!important; border-color:var(--ws9-line)!important;
+}
+html[data-ws-theme] body[data-ws-page] main.app-content .support-message.mine .message-bubble {
+  background:#1d4ed8!important; color:#fff!important; border-color:#1d4ed8!important;
+}
+html[data-ws-theme] body[data-ws-page] main.app-content .support-message>small {
+  color:var(--ws9-sub)!important; font-size:12px!important;
+}
+html[data-ws-theme] body[data-ws-page] main.app-content :is(.support-select-empty,.support-first-message) {
+  color:var(--ws9-sub)!important;
+}
+html[data-ws-theme] body[data-ws-page] main.app-content :is(.support-select-empty h2,.support-first-message strong) {
+  color:var(--ws9-ink)!important;
+}
+
+/* Filtros existentes refluem sem ocultar campos ou alterar tabelas de dados. */
+@media(max-width:1180px) {
+  html[data-ws-theme] body[data-ws-page] main.app-content :is(.clients-filters,.plans-filters,.finance-filter-grid,.rf-grid) {
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  }
+}
+@media(max-width:680px) {
+  html[data-ws-theme] body[data-ws-page] main.app-content :is(.clients-filters,.plans-filters,.finance-filter-grid,.rf-grid) {
+    grid-template-columns:minmax(0,1fr)!important;
+  }
+  html[data-ws-theme] body[data-ws-page] main.app-content :is(.finance-hero-grid,.sessions-grid) {
+    grid-template-columns:minmax(0,1fr)!important;
+  }
+  html[data-ws-theme] body[data-ws-page] main.app-content :is(.permission-role-row,.role-detail-head) {
+    flex-wrap:wrap; gap:12px; padding-top:14px; padding-bottom:14px;
+  }
+  html[data-ws-theme] body[data-ws-page] main.app-content :is(input,select,textarea) {
+    font-size:16px!important;
+  }
+}
+
+/* R10 — quadros internos que ainda usavam fundos literais do tema antigo.
+ * O fundo e TODOS os textos dos mesmos componentes acompanham o tema.
+ * Nenhuma regra alcança menu/topbar, cálculos, valores ou ações.
+ */
+html[data-ws-theme] body[data-ws-page] main.app-content .dns-grid>div,
+html[data-ws-theme] body[data-ws-page] main.app-content .trial-table-wrap {
+  background:var(--ws9-card)!important;
+  color:var(--ws9-ink)!important;
+  border-color:var(--ws9-line)!important;
+  border-radius:10px!important;
+}
+html[data-ws-theme] body[data-ws-page] main.app-content .dns-grid>div {
+  background:var(--ws9-soft)!important;
+}
+html[data-ws-theme] body[data-ws-page] main.app-content .dns-grid span {
+  color:var(--ws9-sub)!important;
+  font-size:11px!important;
+}
+html[data-ws-theme] body[data-ws-page] main.app-content .dns-grid strong,
+html[data-ws-theme] body[data-ws-page] main.app-content .trial-table td strong {
+  color:var(--ws9-ink)!important;
+  font-size:14px!important;
+}
+html[data-ws-theme] body[data-ws-page] main.app-content .trial-table td small,
+html[data-ws-theme] body[data-ws-page] main.app-content .trial-table td.trial-empty {
+  color:var(--ws9-sub)!important;
+  font-size:12px!important;
+}
+html[data-ws-theme] body[data-ws-page^="estatisticas_"] main.app-content .analytics-page .server-metrics {
+  background:var(--ws9-soft)!important;
+  color:var(--ws9-ink)!important;
+  border-radius:9px!important;
+  padding:14px;
+  min-width:0;
+}
+html[data-ws-theme] body[data-ws-page^="estatisticas_"] main.app-content .analytics-page .server-metrics strong {
+  color:var(--ws9-ink)!important;
+  font-size:18px!important;
+  font-variant-numeric:tabular-nums;
+}
+html[data-ws-theme] body[data-ws-page^="estatisticas_"] main.app-content .analytics-page .server-metrics small {
+  color:var(--ws9-sub)!important;
+  font-size:12px!important;
+}
+html[data-ws-theme] body[data-ws-page^="estatisticas_"] main.app-content .analytics-page .server-metrics i.green {
+  color:var(--ws9-green)!important;
+}
+html[data-ws-theme] body[data-ws-page^="estatisticas_"] main.app-content .analytics-page .server-metrics i.red {
+  color:var(--ws9-red)!important;
+}
+html[data-ws-theme] body[data-ws-page^="estatisticas_"] main.app-content .analytics-page .server-metrics i.gray {
+  color:var(--ws9-sub)!important;
+}
+html[data-ws-theme] body[data-ws-page^="estatisticas_"] main.app-content .analytics-page .server-metrics i.gold {
+  color:var(--ws9-amber)!important;
+}
+html[data-ws-theme] body[data-ws-page] main.app-content .trial-page .trial-add {
+  background:#1d4ed8!important;
+  color:#fff!important;
+  border:1px solid #1d4ed8!important;
+  border-radius:8px!important;
+  min-height:40px;
+  padding:8px 14px;
+  font:inherit;
+  font-size:13px!important;
+  font-weight:600;
+  cursor:pointer;
+}
+html[data-ws-theme] body[data-ws-page] main.app-content :is(.copy-mini,.domain-test-btn) {
+  background:#1d4ed8!important;
+  color:#fff!important;
+}
+html[data-ws-theme] body[data-ws-page] main.app-content :is(.server-health.online,.trial-status.active) {
+  background:var(--ws9-green-bg)!important;
+  color:var(--ws9-green)!important;
+  border-color:var(--ws9-green)!important;
+}
+html[data-ws-theme] body[data-ws-page] main.app-content :is(.server-health.offline,.trial-status.expired) {
+  background:var(--ws9-soft)!important;
+  color:var(--ws9-sub)!important;
+  border-color:var(--ws9-field-line)!important;
+}
+html[data-ws-theme] body[data-ws-page] main.app-content :is(.trial-status.scheduled,.trial-note,.trial-global-warning) {
+  background:var(--ws9-amber-bg)!important;
+  color:var(--ws9-amber)!important;
+  border-color:var(--ws9-amber)!important;
+}
+html[data-ws-theme] body[data-ws-page] main.app-content .trial-global-warning span {
+  color:var(--ws9-amber)!important;
+}
+html[data-ws-theme] body[data-ws-page] main.app-content .trial-modal label {
+  color:var(--ws9-ink)!important;
+}
+html[data-ws-theme] body[data-ws-page] main.app-content .domain-active-panel {
+  margin:18px 0 22px;
+  padding:20px;
+  background:var(--ws9-card);
+  color:var(--ws9-ink);
+  border:1px solid var(--ws9-green);
+  border-radius:12px;
+}
+html[data-ws-theme] body[data-ws-page] main.app-content .domain-active-title {
+  margin:0 0 8px;
+  color:var(--ws9-green);
+  font-size:14px;
+  font-weight:700;
+}
+html[data-ws-theme] body[data-ws-page] main.app-content .domain-active-host {
+  margin:0 0 8px;
+  color:var(--ws9-ink);
+  font-size:20px;
+  font-weight:700;
+  overflow-wrap:anywhere;
+}
+html[data-ws-theme] body[data-ws-page] main.app-content .domain-active-text {
+  margin:0 0 15px;
+  color:var(--ws9-sub);
+  font-size:13px;
+  line-height:1.6;
+}
+html[data-ws-theme] body[data-ws-page] main.app-content #webstreamRemoveCustomDomain {
+  border:1px solid var(--ws9-red);
+  background:var(--ws9-red-bg);
+  color:var(--ws9-red);
+  border-radius:8px;
+  min-height:40px;
+  padding:10px 14px;
+  font:inherit;
+  font-weight:600;
+  cursor:pointer;
+}
+/* Repete as exclusões do campo base para vencer sua especificidade sem
+ * remover foco, alterar campos hidden ou tocar nos demais inputs. */
+html[data-ws-theme] body[data-ws-page] main.app-content :is(.filter-search,.settings-search,.rf-search,.tool-search,.trial-search) input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]):not([type="range"]):not([type="color"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="image"]) {
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+}
+@media(max-width:680px) {
+  html[data-ws-theme] body[data-ws-page^="estatisticas_"] main.app-content .analytics-page .server-metrics {
+    gap:16px 10px;
+    padding:12px;
+  }
+  html[data-ws-theme] body[data-ws-page^="estatisticas_"] main.app-content .analytics-page .server-metrics>div {
+    min-width:0;
+    grid-template-columns:28px minmax(0,1fr);
+  }
+  html[data-ws-theme] body[data-ws-page^="estatisticas_"] main.app-content .analytics-page .server-metrics strong {
+    font-size:16px!important;
+    overflow-wrap:anywhere;
+  }
+}
+
+html[data-ws-theme] body[data-ws-page^="estatisticas_"] main.app-content .analytics-page .detail-row .green {
+  color:var(--ws9-green)!important;
+}
+html[data-ws-theme] body[data-ws-page^="estatisticas_"] main.app-content .analytics-page .detail-row .red {
+  color:var(--ws9-red)!important;
+}
+html[data-ws-theme] body[data-ws-page^="estatisticas_"] main.app-content .analytics-page .detail-row .gold {
+  color:var(--ws9-amber)!important;
+}
+html[data-ws-theme] body[data-ws-page^="estatisticas_"] main.app-content .analytics-page .server-reseller-details summary span,
+html[data-ws-theme] body[data-ws-page] main.app-content .trial-page .trial-table td::before {
+  color:var(--ws9-sub)!important;
+}

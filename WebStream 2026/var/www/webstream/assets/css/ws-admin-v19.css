@@ -1,0 +1,31 @@
+/* V19 - only the administrative Novidades editor and status messages; no sidebar/menu changes. */
+#ws-saas-news{overflow:visible!important}
+#ws-saas-news .ws19-news-help{margin:17px 20px;color:#9eb0c7;font-size:13px;line-height:1.5}
+#ws-saas-news .ws19-news-admin-list{display:grid;gap:13px;padding:0 20px 23px}
+#ws-saas-news .ws19-admin-news-row{display:flex;align-items:flex-start;justify-content:space-between;gap:20px;background:#142236;border:1px solid #314966;border-radius:16px;padding:19px;min-width:0}
+#ws-saas-news .ws19-admin-news-data{min-width:0;flex:1}
+#ws-saas-news .ws19-admin-news-meta{display:flex;align-items:center;gap:10px;flex-wrap:wrap;color:#bad0e7;font-size:11px;font-weight:750}
+#ws-saas-news .ws19-admin-news-state{padding:6px 10px;border-radius:100px;font-size:10px;font-weight:850}
+#ws-saas-news .ws19-admin-news-state.ws19-live{background:#0eae7040;color:#79f4bd}
+#ws-saas-news .ws19-admin-news-state.ws19-hidden{background:#ffbd4530;color:#ffd389}
+#ws-saas-news .ws19-admin-news-row h3{color:#fff;font-size:17px;line-height:1.3;margin:14px 0 7px}
+#ws-saas-news .ws19-admin-news-row p{color:#c4d6ea;line-height:1.6;margin:0;font-size:13px;white-space:normal;overflow-wrap:anywhere}
+#ws-saas-news .ws19-admin-news-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;flex:0 0 auto}
+#ws-saas-news .ws19-admin-news-actions form{margin:0}
+#ws-saas-news .ws19-admin-news-actions .btn{font-size:12px;min-height:39px}
+html[data-ws-theme="light"] #ws-saas-news .ws19-news-help,html:not([data-ws-theme="dark"]) #ws-saas-news .ws19-news-help{color:#56718d}
+html[data-ws-theme="light"] #ws-saas-news .ws19-admin-news-row,html:not([data-ws-theme="dark"]) #ws-saas-news .ws19-admin-news-row{background:#fff;border-color:#c8d9eb}
+html[data-ws-theme="light"] #ws-saas-news .ws19-admin-news-meta,html:not([data-ws-theme="dark"]) #ws-saas-news .ws19-admin-news-meta{color:#526e8a}
+html[data-ws-theme="light"] #ws-saas-news .ws19-admin-news-row h3,html:not([data-ws-theme="dark"]) #ws-saas-news .ws19-admin-news-row h3{color:#0b2443}
+html[data-ws-theme="light"] #ws-saas-news .ws19-admin-news-row p,html:not([data-ws-theme="dark"]) #ws-saas-news .ws19-admin-news-row p{color:#465f7c}
+html[data-ws-theme="light"] #ws-saas-news .ws19-admin-news-state.ws19-live,html:not([data-ws-theme="dark"]) #ws-saas-news .ws19-admin-news-state.ws19-live{background:#d8f8e9;color:#08794f}
+html[data-ws-theme="light"] #ws-saas-news .ws19-admin-news-state.ws19-hidden,html:not([data-ws-theme="dark"]) #ws-saas-news .ws19-admin-news-state.ws19-hidden{background:#fff2d8;color:#8e5900}
+@media(max-width:750px){#ws-saas-news .ws19-admin-news-row{flex-direction:column}#ws-saas-news .ws19-news-admin-list{padding:0 12px 15px}#ws-saas-news .ws19-admin-news-actions{width:100%}}
+
+/* WEBSTREAM-MENU-071A33 */
+/* Fundo lateral da Central Superadmin */
+
+body.ws-admin-r5 aside#ws12AdminMenu.ws-admin-sidebar {
+    background: #071a33 !important;
+    background-image: none !important;
+}

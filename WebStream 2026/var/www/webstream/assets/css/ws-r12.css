@@ -1,0 +1,67 @@
+/* R12: changes scoped to the requested views. */
+.dashboard-toolbar{display:none!important}
+html body .ws-connection-badge[data-state="open"]{background:#087b45!important;border-color:#14bd70!important;color:#fff!important}
+html body .ws-connection-badge[data-state="open"] i{background:#44ff9a!important;color:#44ff9a!important}
+html body .ws-connection-badge:is([data-state="close"],[data-state="unconfigured"]){background:#a82435!important;border-color:#ef6472!important;color:#fff!important}
+html body .ws-connection-badge:is([data-state="close"],[data-state="unconfigured"]) i{background:#ff8995!important}
+html body .ws-connection-badge:is([data-state="unknown"],[data-state="unavailable"],[data-state="connecting"]){background:#765410!important;color:white!important;border-color:#ba8b28!important}
+.ws12-expiry{padding:14px 18px;margin-bottom:20px;border:1px solid #e6ba65;border-radius:12px;background:#fff1d0;color:#624100;font-weight:650}.ws12-expiry a{color:inherit;text-decoration:underline}
+.ws12-toast{position:fixed;z-index:100000;right:24px;bottom:28px;max-width:min(440px,calc(100vw - 32px));display:flex;align-items:center;gap:20px;padding:18px 20px;border:1px solid #2dba85;border-radius:14px;background:#103e32;color:#fff;box-shadow:0 12px 45px #0004;font:500 14px/1.5 Inter,system-ui,sans-serif}.ws12-toast.is-error{background:#6a1e2c;border-color:#ff8091}.ws12-toast button{background:none;border:0;color:inherit;font-size:25px;cursor:pointer}
+.ws12-credit{display:inline-block}.ws-news-footer{padding:18px 24px;text-align:right}.ws12-form{display:grid;gap:16px;margin:18px 0}.ws12-form label{display:grid;gap:7px}.ws12-form label:has(input[type="checkbox"]){display:flex;align-items:center}.ws12-form :is(input:not([type="checkbox"]),textarea,select){box-sizing:border-box;width:100%;min-width:0;padding:12px;border:1px solid #97abc5;border-radius:9px;background:var(--panel,#fff);color:var(--text,#183453);font:inherit}.ws12-form button{justify-self:start}.ws12-pre{white-space:pre-wrap;overflow-wrap:anywhere}.ws12-request{padding:18px 0;border-bottom:1px solid #8496b64a}.ws12-request summary{font-weight:650;cursor:pointer;line-height:1.7;overflow-wrap:anywhere}.ws12-panel-pad{padding:20px}.ws12-actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:20px 0}.ws12-panel-pad [data-saas-qr]{background:#fff;border:12px solid white;border-radius:12px;max-width:100%;height:auto}.ws-rule label{display:grid;gap:8px;padding:12px}.ws-rule summary label{display:block;padding:0}
+/* Login: single centered access card, no split promotional column. */
+body.ws-login-r5.ws-login-r9{background:radial-gradient(ellipse at 15% 0%,#254b91 0,transparent 55%),radial-gradient(ellipse at 90% 90%,#423381 0,transparent 55%),#07152e!important;padding:32px 16px!important;box-sizing:border-box}
+body.ws-login-r5.ws-login-r9 .login-shell{display:flex!important;justify-content:center!important;align-items:center!important;min-height:calc(100dvh - 64px)!important;width:100%!important;padding:0!important;background:none!important;gap:0!important}
+body.ws-login-r5.ws-login-r9 .ws-login-intro{display:none!important}
+body.ws-login-r5.ws-login-r9 .login-shell::before,body.ws-login-r5.ws-login-r9 .login-shell::after{display:none!important}
+body.ws-login-r5.ws-login-r9 .login-card{position:relative!important;inset:auto!important;transform:none!important;flex:0 1 470px!important;width:100%!important;max-width:470px!important;height:auto!important;min-height:0!important;margin:0!important;padding:38px!important;border:1px solid #ffffff90!important;border-radius:24px!important;background:#f8faff!important;box-shadow:0 24px 90px #0005!important}
+body.ws-login-r5.ws-login-r9 .login-card h1{font-size:30px!important;letter-spacing:-1px}
+/* Signup uses the full viewport, with a comfortable readable form width. */
+body.ws-signup-r5.ws-signup-r7 .wrap{padding:0!important;align-items:stretch!important}
+body.ws-signup-r5.ws-signup-r7 .wrap>.card{width:100%!important;max-width:none!important;flex:1 1 100%!important;min-height:100dvh!important;border-radius:0!important;border:0!important;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)!important}
+body.ws-signup-r5.ws-signup-r7 .content{padding:clamp(24px,5vw,90px)!important;display:flex;flex-direction:column;justify-content:center}
+body.ws-signup-r5.ws-signup-r7 .top{padding:clamp(24px,5vw,90px)!important;justify-content:center!important}
+body.ws-signup-r5.ws-signup-r7 .content .field input{height:48px!important}
+body.ws-signup-r5.ws-signup-r7 .form-grid{gap:20px!important}
+/* SaaS uses the panel's 238px navigation width and matching navy treatment. */
+body.ws-admin-r5{margin:0!important;padding:0!important;font-family:Inter,system-ui,Arial,sans-serif!important;min-width:320px}
+body.ws-admin-r5 .ws-admin-sidebar{position:fixed!important;inset:0 auto 0 0!important;width:238px!important;height:100dvh!important;box-sizing:border-box;padding:28px 16px!important;overflow-y:auto!important;background:#091d3c!important;z-index:900;display:flex!important;flex-direction:column;gap:7px}
+body.ws-admin-r5 .ws-admin-sidebar strong{padding:8px 12px 22px;color:white;font-size:24px}.ws-admin-sidebar strong span{color:#6aa8ff!important}
+body.ws-admin-r5 .ws-admin-sidebar a{padding:13px 15px!important;display:block;border-radius:9px;color:#dce8ff!important;font-size:13px;text-decoration:none;margin:0!important}
+body.ws-admin-r5 .ws-admin-sidebar a:is(:hover,.is-active){background:#194b89!important;color:white!important}
+body.ws-admin-r5>.wrap{box-sizing:border-box!important;margin:0 0 0 238px!important;padding:26px!important;width:calc(100% - 238px)!important;max-width:none!important;min-width:0!important;transform:none!important}
+body.ws-admin-r5 .wrap [hidden]{display:none!important}
+body.ws-admin-r5 .wrap .header{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+body.ws-admin-r5 .top-actions{display:flex;flex-wrap:wrap;gap:9px}
+body.ws-admin-r5 .plan-editor{grid-template-columns:repeat(2,minmax(0,1fr))!important;padding:16px}
+body.ws-admin-r5 .plan-editor :is(input,select,textarea){min-width:0;max-width:100%;box-sizing:border-box}
+body.ws-admin-r5 .saas-notification-form{padding:20px}.saas-notification-form textarea{box-sizing:border-box;padding:12px;border-radius:10px;min-width:0}
+.ws12-menu-toggle{display:none}.ws12-admin-credit{margin-left:238px;padding:18px 26px;text-align:right;color:#6781a2;font-size:12px}
+.app-content .ws11-subscription-shell{width:100%;max-width:none;margin:0;padding:0}.app-content .ws11-subscription-header{display:none}.app-content .ws11-subscription-layout{gap:24px}.app-content .ws11-subscription-footer{display:none}
+@media(max-width:1100px){.app-content .ws11-subscription-layout{grid-template-columns:1fr!important}body.ws-signup-r5.ws-signup-r7 .content,body.ws-signup-r5.ws-signup-r7 .top{padding:30px!important}}
+@media(max-width:760px){body.ws-admin-r5>.wrap{margin:0!important;width:100%!important;padding:16px!important}body.ws-admin-r5 .ws-admin-sidebar{transform:translateX(-100%);transition:transform .2s;top:54px!important;height:calc(100dvh - 54px)!important}body.ws-admin-r5.ws12-menu-open .ws-admin-sidebar{transform:translateX(0)}.ws12-menu-toggle{display:block;width:100%;padding:17px 20px;background:#091d3c;color:white;border:0;text-align:left;position:sticky;top:0;z-index:901}.ws12-admin-credit{margin-left:0}body.ws-admin-r5 .plan-editor{grid-template-columns:1fr!important}body.ws-signup-r5.ws-signup-r7 .wrap>.card{grid-template-columns:1fr!important;grid-template-areas:"form" "hero"!important}body.ws-signup-r5.ws-signup-r7 .top{display:none!important}body.ws-login-r5.ws-login-r9 .login-card{padding:28px 22px!important}.ws12-toast{right:16px;bottom:16px}}
+@media(max-width:480px){body.ws-signup-r5.ws-signup-r7 .form-grid{grid-template-columns:1fr!important}body.ws-signup-r5.ws-signup-r7 .content{padding:24px!important}}
+
+body.ws-admin-r5 .ws-admin-sidebar strong span{color:#6aa8ff!important}body.ws-admin-r5 .ws-connection-badge{display:inline-flex;align-items:center;padding:8px 12px;border:1px solid;border-radius:999px;font-size:12px}body.ws-admin-r5 .ws12-menu-toggle{border-radius:0!important;margin:0!important}
+
+/* WEBSTREAM-COR-MENU-FIX-071A33 */
+
+/* Admin, Master e demais hierarquias */
+html body[data-ws-page] aside#sidebar.sidebar {
+    background: #071a33 !important;
+    background-color: #071a33 !important;
+    background-image: none !important;
+}
+
+html body[data-ws-page] aside#sidebar.sidebar .sidebar-head,
+html body[data-ws-page] aside#sidebar.sidebar .sidebar-scroll {
+    background: transparent !important;
+    background-image: none !important;
+}
+
+/* Central Superadmin */
+html body.ws-admin-r5 aside#ws12AdminMenu.ws-admin-sidebar {
+    background: #071a33 !important;
+    background-color: #071a33 !important;
+    background-image: none !important;
+}
+

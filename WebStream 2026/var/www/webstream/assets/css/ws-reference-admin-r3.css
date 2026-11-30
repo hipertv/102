@@ -1,0 +1,30 @@
+/* Central SaaS R3: contraste sólido e suporte à preferência de tema do painel.
+ * Não modifica estrutura, permissões ou ações da administração. */
+html[data-ws-theme=light] body{background:#edf3fc!important;color:#102a56!important;}
+html[data-ws-theme=light] .wrap{background:#edf3fc!important;}
+html[data-ws-theme=light] .wrap :is(.panel,.ws3-admin-panel,.ws3-section,.ws3-admin-section){
+ background:#fff!important;color:#132d57!important;border:1px solid #cbdcf6!important;box-shadow:0 6px 16px #1a4c920e!important;
+}
+html[data-ws-theme=light] .wrap :is(.panel-head,.ws3-admin-panel-title,.ws3-section-title){
+ background:#eef5ff!important;color:#143b72!important;border-bottom:1px solid #cfdef5!important;
+}
+html[data-ws-theme=light] .wrap :is(.panel p,.panel .small,.ws3-section p,.wrap label){color:#36557d!important;}
+html[data-ws-theme=light] .wrap label{color:#143a68!important;}
+html[data-ws-theme=light] .wrap :is(th,td){border-color:#dde8f8!important;}
+html[data-ws-theme=light] .wrap tr:hover td{background:#f1f7ff!important;}
+html[data-ws-theme=dark] body{background:#091729!important;color:#edf6ff!important;color-scheme:dark;}
+html[data-ws-theme=dark] .wrap{background:#091729!important;}
+html[data-ws-theme=dark] .wrap>.header{background:linear-gradient(110deg,#0d284b,#103768)!important;border-color:#355d86!important;}
+html[data-ws-theme=dark] .wrap>.stats .stat{background:#142d4d!important;border:1px solid #355777!important;box-shadow:0 4px 13px #0002!important;}
+html[data-ws-theme=dark] .wrap>.stats .stat .label{color:#b4cce7!important;}
+html[data-ws-theme=dark] .wrap>.stats .stat .number{color:#f1f7ff!important;}
+html[data-ws-theme=dark] .wrap :is(.panel,.ws3-admin-panel,.ws3-section,.ws3-admin-section){background:#122b48!important;color:#f0f7ff!important;border-color:#355778!important;}
+html[data-ws-theme=dark] .wrap :is(.panel-head,.ws3-admin-panel-title,.ws3-section-title){background:#1a395a!important;color:#f0f7ff!important;border-color:#355778!important;}
+html[data-ws-theme=dark] .wrap :is(.panel p,.panel .small,.ws3-section p){color:#c5daef!important;}
+html[data-ws-theme=dark] .wrap :is(th,td){background:#152f4b!important;color:#eaf3ff!important;border-bottom:1px solid #355778!important;}
+html[data-ws-theme=dark] .wrap th{background:#1b3c5f!important;color:#daebff!important;}
+html[data-ws-theme=dark] .wrap tr:hover td{background:#214364!important;}
+html[data-ws-theme=dark] .wrap :is(input:not([type=checkbox]):not([type=radio]),select,textarea){background:#1a3b5a!important;color:#f2f8ff!important;border:1px solid #44698c!important;}
+html[data-ws-theme=dark] .wrap label{color:#eaf4ff!important;}
+html[data-ws-theme=dark] .wrap .top-actions .btn-top{background:#1a3a5c!important;color:#f4f8ff!important;border-color:#43688d!important;}
+@media(max-width:780px){.wrap{overflow-x:hidden}.wrap table{min-width:720px}.wrap .table-wrap{overflow-x:auto}}

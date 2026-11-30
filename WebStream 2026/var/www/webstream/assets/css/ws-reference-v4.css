@@ -1,0 +1,345 @@
+/*
+ WEBSTREAM REFERENCE V4 — layout da aplicação, baseado nas capturas fornecidas.
+ Personalização de aparência SOMENTE. Não altera dados, permissões, eventos, chamadas de API,
+ formulários, IDs, tabelas de banco, cobrança, roteamento ou atribuição de créditos.
+ Os indicadores no dashboard espelham os campos REAIS existentes.
+ */
+:root {
+  --ws4-bg:#edf3fc;
+  --ws4-white:#ffffff;
+  --ws4-navy:#081b43;
+  --ws4-navy-2:#102c5d;
+  --ws4-ink:#071944;
+  --ws4-blue:#066cf0;
+  --ws4-blue-2:#098afa;
+  --ws4-yellow:#ffcd0c;
+  --ws4-edge:#c7d9f6;
+  --ws4-soft:#f5f9ff;
+  --ws4-shadow:0 5px 13px rgba(17,82,177,.12),0 1px 2px rgba(15,60,135,.06);
+  --ws4-shadow-hover:0 9px 22px rgba(17,82,177,.17);
+}
+html:not([data-ws-theme="dark"]) body[data-ws-page] {
+  --bg:var(--ws4-bg); --bg2:#e6eef9; --panel:#fff; --panel-soft:#f5f9ff;
+  --line:#d4e4fb; --line-soft:#e8f0fe; --text:#091944;
+  --muted:#5b6c8a; --blue:#066cf0; --blue-2:#005bd4;
+  background:var(--ws4-bg)!important; color:var(--ws4-ink)!important;
+}
+html:not([data-ws-theme="dark"]) body[data-ws-page] .app-shell,
+html:not([data-ws-theme="dark"]) body[data-ws-page] .app-content {
+  background:var(--ws4-bg)!important;
+}
+body[data-ws-page] :is(button,a,input,textarea,select):focus-visible {
+  outline:3px solid #429aff!important;outline-offset:2px!important;
+}
+/* Sidebar fixa escura conforme as referências; ações amarelas. */
+body[data-ws-page] .sidebar {
+  background:linear-gradient(180deg,#061736 0%,#0a2451 52%,#071b3a 100%)!important;
+  box-shadow:4px 0 18px rgba(6,28,73,.14)!important;
+  border-right:1px solid #163969!important;
+}
+body[data-ws-page] .sidebar .sidebar-head,
+body[data-ws-page] .sidebar .sidebar-scroll {background:transparent!important}
+body[data-ws-page] .sidebar :is(.menu-link,.menu-item-link){border-radius:8px!important}
+body[data-ws-page] .sidebar :is(.menu-link.active,.menu-link.is-active,[aria-current="page"]) {
+  background:linear-gradient(90deg,#ffd718,#ffb800)!important;
+  color:#0a2451!important;border-color:#ffcf20!important;
+  box-shadow:0 4px 9px rgba(255,184,0,.14)!important;
+}
+body[data-ws-page] .sidebar :is(.menu-link.active,.menu-link.is-active,[aria-current="page"]) :is(i,span){color:#0a2451!important}
+/* Topo branco, título em azul e botões contornados azuis. */
+html:not([data-ws-theme="dark"]) body[data-ws-page] .topbar {
+  background:linear-gradient(180deg,#fff,#f8fbff)!important;
+  border-bottom:1px solid #cdddF7!important;
+  box-shadow:0 3px 12px rgba(11,63,141,.06)!important;
+  min-height:71px!important;
+  padding:10px clamp(14px,2vw,30px)!important;
+}
+html:not([data-ws-theme="dark"]) body[data-ws-page] .topbar h1 {
+  color:#071740!important;font-size:clamp(19px,2vw,25px)!important;
+  font-weight:900!important;letter-spacing:-.045em!important;
+}
+html:not([data-ws-theme="dark"]) body[data-ws-page] .topbar .top-action,
+html:not([data-ws-theme="dark"]) body[data-ws-page] .topbar #menuToggle {
+  color:#0855cb!important;background:#fbfdff!important;
+  border:1px solid #c3d9fc!important;border-radius:11px!important;
+  box-shadow:var(--ws4-shadow)!important;
+}
+html:not([data-ws-theme="dark"]) body[data-ws-page] .topbar .top-action:hover {
+  background:#e8f2ff!important;border-color:#77aeff!important;
+}
+/* Remove a faixa azul que NÃO aparece nas imagens, preserva a descrição como legenda discreta. */
+body[data-ws-page] .ws-reference-section-note {
+  display:flex;align-items:center;gap:8px;
+  margin:12px clamp(13px,2vw,24px) 0;
+  min-height:24px;color:#536b92;font-size:12px;font-weight:500;
+}
+body[data-ws-page] .ws-reference-section-note i{color:#0879ed}
+body[data-ws-page] .app-content>section {padding-top:clamp(10px,1.4vw,18px)!important}
+body[data-ws-page] :is(.clients-page,.resellers-page,.servers-page,.plans-page,.support-page,.credit-purchase-page,.ws-page,.dashboard-page) {
+  max-width:100%!important;
+}
+/* Controles reutilizáveis, sem mudar os tipos de botões, links ou ações existentes. */
+html:not([data-ws-theme="dark"]) body[data-ws-page] .app-content :is(input:not([type=checkbox]):not([type=radio]),select,textarea){
+  border:1px solid #c9dbf6!important;background:#fff!important;color:#102a59!important;
+  border-radius:9px!important;box-shadow:0 2px 6px rgba(9,59,132,.035)!important;
+}
+html:not([data-ws-theme="dark"]) body[data-ws-page] .app-content :is(input,textarea)::placeholder{color:#8c9cb3!important}
+html:not([data-ws-theme="dark"]) body[data-ws-page] .app-content :is(button,a).btn-primary,
+html:not([data-ws-theme="dark"]) body[data-ws-page] .app-content :is(button,a).clients-add-btn,
+html:not([data-ws-theme="dark"]) body[data-ws-page] .app-content :is(button,a).plan-add-btn,
+html:not([data-ws-theme="dark"]) body[data-ws-page] .app-content :is(button,a).server-btn.blue {
+  background:linear-gradient(180deg,#0783fa,#065de7)!important;color:#fff!important;
+  border:0!important;border-radius:9px!important;
+  box-shadow:0 4px 12px rgba(8,88,218,.18)!important;
+}
+html:not([data-ws-theme="dark"]) body[data-ws-page] .app-content :is(.panel-card,.clients-card,.servers-card,.plans-card,.ws-card,.credit-purchase-card,.credit-orders-card,.support-sidebar,.support-chat,.stat-card,.summary-card) {
+  border:1px solid #cbdcf9!important;box-shadow:var(--ws4-shadow)!important;
+  border-radius:16px!important;
+}
+html:not([data-ws-theme="dark"]) body[data-ws-page] .app-content :is(.panel-card,.clients-card,.ws-card,.credit-purchase-card,.credit-orders-card){background:#fff!important;color:#0b214d!important}
+/* Tabelas de dados em azul muito escuro nas páginas das referências. */
+html:not([data-ws-theme="dark"]) body[data-ws-page] .app-content :is(.clients-table-wrap,.servers-table-wrap,.plans-table-wrap,.reseller-table,.credit-orders-list,.notice-table-wrap,.ws-table-wrap) {
+  border-radius:12px;overflow-x:auto;scrollbar-color:#6495d3 #0c2146;
+}
+html:not([data-ws-theme="dark"]) body[data-ws-page] .app-content :is(.clients-table,.servers-table,.plans-table,.ws-table) {
+  border-collapse:collapse!important;
+}
+html:not([data-ws-theme="dark"]) body[data-ws-page] .app-content :is(.clients-table,.servers-table,.plans-table) thead th{
+  color:#f6faff!important;background:#101f3d!important;
+  border-bottom:1px solid #a5c9f2!important;
+  font-size:10px!important;letter-spacing:.035em!important;
+}
+html:not([data-ws-theme="dark"]) body[data-ws-page] .app-content :is(.clients-table,.servers-table,.plans-table) tbody td{
+  color:#e7efff!important;background:#101827!important;
+  border-color:#243958!important;
+}
+html:not([data-ws-theme="dark"]) body[data-ws-page] .app-content :is(.clients-table,.servers-table,.plans-table) tbody tr:hover td{
+  background:#142947!important;
+}
+html:not([data-ws-theme="dark"]) body[data-ws-page] .app-content :is(.clients-table,.servers-table,.plans-table) td :is(a,strong,span){color:inherit}
+html:not([data-ws-theme="dark"]) body[data-ws-page] .app-content :is(.clients-table,.servers-table,.plans-table) td a{color:#7db9ff!important}
+/* CLIENTES — cards em 4 colunas como captura "231748"; CSS usa o toggle funcional existente. */
+html:not([data-ws-theme="dark"]) body[data-ws-page=clientes] .clients-card{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important}
+html:not([data-ws-theme="dark"]) body[data-ws-page=clientes] .official-clients-filters {
+  background:#fff!important;border:1px solid #bdd5fc!important;border-radius:16px!important;
+  box-shadow:var(--ws4-shadow)!important;padding:15px!important;margin-bottom:15px!important;
+}
+html:not([data-ws-theme="dark"]) body[data-ws-page=clientes] .official-clients-filters :is(button,.clients-filter-clear,a){border-radius:9px!important}
+html:not([data-ws-theme="dark"]) body[data-ws-page=clientes] #clientsCardsBtn,
+html:not([data-ws-theme="dark"]) body[data-ws-page=clientes] .clients-import-label {
+  color:#092654!important;background:linear-gradient(180deg,#ffe125,#ffbe05)!important;
+  border:0!important;box-shadow:0 4px 12px rgba(220,166,0,.16)!important;font-weight:900!important;
+}
+html:not([data-ws-theme="dark"]) body[data-ws-page=clientes] .clients-table-top{color:#102d60!important;font-weight:700}
+html:not([data-ws-theme="dark"]) body.clients-card-view .clients-table tbody {
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:14px!important;
+}
+html:not([data-ws-theme="dark"]) body.clients-card-view .clients-table tbody tr {
+  position:relative;background:linear-gradient(180deg,#fff 0%,#f9fcff 100%)!important;
+  color:#10234f!important;border:1px solid #bcd7ff!important;
+  border-radius:15px!important;box-shadow:0 5px 13px rgba(17,85,195,.17)!important;
+  padding:18px 14px 14px!important;gap:9px!important;overflow:hidden;
+}
+html:not([data-ws-theme="dark"]) body.clients-card-view .clients-table tbody tr:before {
+  content:"";position:absolute;right:-25px;top:-14px;width:120px;height:22px;
+  transform:rotate(17deg);background:linear-gradient(90deg,#82d0ff,#0066f3);pointer-events:none;
+}
+html:not([data-ws-theme="dark"]) body.clients-card-view .clients-table tbody tr:hover{box-shadow:var(--ws4-shadow-hover)!important;transform:translateY(-2px)}
+html:not([data-ws-theme="dark"]) body.clients-card-view .clients-table tbody tr td {
+  background:transparent!important;color:#10234f!important;border:0!important;
+  border-bottom:1px solid #d8e6fc!important;padding:7px 0!important;
+}
+html:not([data-ws-theme="dark"]) body.clients-card-view .clients-table tbody tr td:last-child{border:0!important}
+html:not([data-ws-theme="dark"]) body.clients-card-view .client-username {font-size:15px!important;color:#091f53!important;font-weight:900!important}
+html:not([data-ws-theme="dark"]) body.clients-card-view .client-main span,
+html:not([data-ws-theme="dark"]) body.clients-card-view .client-details span {color:#27476e!important}
+html:not([data-ws-theme="dark"]) body.clients-card-view .client-badges{display:flex;gap:5px;flex-wrap:wrap}
+html:not([data-ws-theme="dark"]) body.clients-card-view .client-status.active{background:#d4fbe0!important;color:#047a3f!important}
+html:not([data-ws-theme="dark"]) body.clients-card-view .client-quick-actions{display:flex;gap:5px;flex-wrap:wrap}
+html:not([data-ws-theme="dark"]) body.clients-card-view .client-icon-btn {border-radius:6px!important}
+html:not([data-ws-theme="dark"]) body.clients-card-view .clients-table tbody tr td [class*="action"]{max-width:100%}
+/* CLIENTES - tabela escura: não deve continuar escura ao mudar para cards */
+html:not([data-ws-theme="dark"]) body.clients-card-view .clients-table-wrap{background:transparent!important;box-shadow:none!important;overflow:visible!important}
+/* TICKETS — lado a lado claro, como captura 224814. */
+html:not([data-ws-theme="dark"]) body[data-ws-page=tickets] .support-page{display:grid!important;grid-template-columns:minmax(270px,.85fr) minmax(0,1.15fr)!important;gap:16px!important}
+html:not([data-ws-theme="dark"]) body[data-ws-page=tickets] .support-sidebar,
+html:not([data-ws-theme="dark"]) body[data-ws-page=tickets] .support-chat{
+  background:#fff!important;color:#10254f!important;min-height:440px!important;
+}
+html:not([data-ws-theme="dark"]) body[data-ws-page=tickets] .support-thread-item{border-bottom:1px solid #e0eaf7!important}
+html:not([data-ws-theme="dark"]) body[data-ws-page=tickets] .support-thread-item.active{background:#e8f2ff!important;border-left:4px solid #066af0!important}
+html:not([data-ws-theme="dark"]) body[data-ws-page=tickets] .support-empty-list{color:#5c7197!important}
+/* FORMULÁRIOS, PLANS, SERVIDORES, REVENDA — painéis azul-marinho nas referências. */
+html:not([data-ws-theme="dark"]) body[data-ws-page] :is(.plans-filters,.reseller-filter,.servers-toolbar,.reseller-table,.credit-purchase-card,.ws-rules) {
+  border-radius:12px!important;
+}
+html:not([data-ws-theme="dark"]) body[data-ws-page=planos] .plans-card,
+html:not([data-ws-theme="dark"]) body[data-ws-page=servidores] .servers-card{
+  background:#fff!important;border-radius:15px!important;padding:15px!important;
+}
+html:not([data-ws-theme="dark"]) body[data-ws-page=planos] .plans-filters,
+html:not([data-ws-theme="dark"]) body[data-ws-page=servidores] .servers-toolbar {
+  background:#101929!important;color:#f7fbff!important;padding:14px!important;border:1px solid #304463!important;
+}
+html:not([data-ws-theme="dark"]) body[data-ws-page=revendas] .reseller-filter,
+html:not([data-ws-theme="dark"]) body[data-ws-page=renovar_mensalistas] .monthly-filter,
+html:not([data-ws-theme="dark"]) body[data-ws-page=atualizacao_mensalistas] .monthly-filter {
+  background:#101827!important;color:#eff6ff!important;border:1px solid #2b4562!important;
+  border-radius:13px!important;box-shadow:var(--ws4-shadow)!important;
+}
+html:not([data-ws-theme="dark"]) body[data-ws-page] .app-content :is(.reseller-filter,.plans-filters,.servers-toolbar) label{color:inherit!important}
+/* FORMAS DE PAGAMENTO e WHATSAPP mantêm todos os inputs, templates e botões existentes. */
+html:not([data-ws-theme="dark"]) body[data-ws-page=ws_whatsapp] .ws-two-col,
+html:not([data-ws-theme="dark"]) body[data-ws-page=ws_pagamentos] .ws-two-col{
+  align-items:stretch!important;gap:18px!important;
+}
+html:not([data-ws-theme="dark"]) body[data-ws-page=ws_whatsapp] .ws-card,
+html:not([data-ws-theme="dark"]) body[data-ws-page=ws_pagamentos] .ws-card {
+  background:#fff!important;border:1px solid #bed6fa!important;padding:22px!important;border-radius:17px!important;
+}
+html:not([data-ws-theme="dark"]) body[data-ws-page=ws_whatsapp] .ws-page-heading,
+html:not([data-ws-theme="dark"]) body[data-ws-page=ws_pagamentos] .ws-page-heading{color:#0b2856!important}
+html:not([data-ws-theme="dark"]) body[data-ws-page=ws_whatsapp] .ws-qr-stage{background:#f3f8ff!important;border:1px dashed #96bdf1!important;border-radius:14px!important}
+html:not([data-ws-theme="dark"]) body[data-ws-page=ws_whatsapp] .ws-rule {
+  border:1px solid #d2e2f8!important;background:#f9fbff!important;border-radius:11px!important;
+}
+html:not([data-ws-theme="dark"]) body[data-ws-page=ws_whatsapp] .ws-rule summary{cursor:pointer;font-weight:800;color:#183c72}
+/* CRÉDITOS: a exibição é do catálogo real criado pelo proprietário, sem exemplos. */
+html:not([data-ws-theme="dark"]) body[data-ws-page=comprar_creditos] .credit-purchase-grid{gap:15px!important}
+html:not([data-ws-theme="dark"]) body[data-ws-page=comprar_creditos] .credit-purchase-card {
+  background:#101827!important;color:#eef5ff!important;border:1px solid #365278!important;
+  border-radius:14px!important;box-shadow:var(--ws4-shadow)!important;
+}
+html:not([data-ws-theme="dark"]) body[data-ws-page=comprar_creditos] .credit-purchase-card :is(h2,h3,strong,span){color:inherit}
+html:not([data-ws-theme="dark"]) body[data-ws-page=comprar_creditos] .credit-buy-btn {
+  background:linear-gradient(180deg,#087bec,#0051c6)!important;color:white!important;border-radius:8px!important;
+}
+html:not([data-ws-theme="dark"]) body[data-ws-page=comprar_creditos] .credit-orders-card{background:#fff!important}
+html:not([data-ws-theme="dark"]) body[data-ws-page=comprar_creditos] .credit-orders-list{background:#101827!important}
+/* Avisos e bloqueio — tabelas escuras alinhadas à captura de referência. */
+html:not([data-ws-theme="dark"]) body[data-ws-page=avisos_sistema] :is(.notice-admin-card,.notice-table,.notice-list,.notices-list),
+html:not([data-ws-theme="dark"]) body[data-ws-page=bloqueio_teste] :is(.blocker-list,.blocker-table) {
+  background:#101827!important;color:#edf5ff!important;border-radius:12px!important;
+}
+/* Perfil / configurações — caixas limpas e legíveis, sem branco sobre branco. */
+html:not([data-ws-theme="dark"]) body[data-ws-page] .app-content :is(.settings-card,.profile-card,.config-card,.monthly-card,.finance-card){
+  border:1px solid #cbdffb!important;border-radius:15px!important;
+  box-shadow:var(--ws4-shadow)!important;
+}
+html:not([data-ws-theme="dark"]) body[data-ws-page] .app-content :is(.settings-card,.profile-card,.config-card,.monthly-card,.finance-card):not(.dark) {
+  background:#fff!important;color:#0d244d!important;
+}
+/* Visual específico por seção, sem alterar a navegação nem os nomes dos inputs. */
+html:not([data-ws-theme="dark"]) body[data-ws-page^="estatisticas_"] .app-content :is(.stat-card,.stats-card,.chart-card),
+html:not([data-ws-theme="dark"]) body[data-ws-page^="renovacoes_"] .app-content :is(.stat-card,.stats-card,.chart-card){
+  background:#fff!important;border:1px solid #cfdef6!important;border-radius:15px!important;
+}
+/* Popups continuam visíveis sobre o aplicativo. */
+body[data-ws-page] :is(.modal,.modal-overlay,.dashboard-test-modal,.support-modal,.credit-confirm-modal){z-index:10020!important}
+@media(max-width:1250px){
+ html:not([data-ws-theme="dark"]) body.clients-card-view .clients-table tbody{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+}
+@media(max-width:980px){
+ html:not([data-ws-theme="dark"]) body.clients-card-view .clients-table tbody{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ html:not([data-ws-theme="dark"]) body[data-ws-page=tickets] .support-page{grid-template-columns:1fr!important}
+}
+@media(max-width:650px){
+ html:not([data-ws-theme="dark"]) body.clients-card-view .clients-table tbody{grid-template-columns:1fr!important}
+ body[data-ws-page] .ws-reference-section-note{margin:8px 12px;font-size:11px}
+ html:not([data-ws-theme="dark"]) body[data-ws-page] .topbar{min-height:64px!important;padding:7px 10px!important}
+ html:not([data-ws-theme="dark"]) body[data-ws-page] .topbar h1{font-size:18px!important}
+}
+/* Área de finanças: KPIs brancos grandes, gráficos reais e filtro azul-marinho. */
+html:not([data-ws-theme="dark"]) body[data-ws-page^="renovacoes_"] .finance-page,
+html:not([data-ws-theme="dark"]) body[data-ws-page=vendas_creditos] .finance-page{color:#0b254f!important}
+html:not([data-ws-theme="dark"]) body[data-ws-page] .finance-page :is(.finance-wide-card,.finance-chart-card,.finance-kpi,.finance-summary-card){
+ background:#fff!important;color:#102a58!important;border:1px solid #c9dcf8!important;
+ border-radius:15px!important;box-shadow:var(--ws4-shadow)!important;
+}
+html:not([data-ws-theme="dark"]) body[data-ws-page] .finance-page :is(.finance-filters,.finance-filter-form){
+ border:1px solid #c9dafa!important;border-radius:12px!important;
+ background:#f8fbff!important;box-shadow:var(--ws4-shadow)!important;
+}
+/* Mensalistas: filtros pretos sobre branco como as capturas de 23:37, campos claros e botão amarelo. */
+html:not([data-ws-theme="dark"]) body[data-ws-page] .monthly-page :is(.monthly-filter-bar,.monthly-advanced-filters,.monthly-plan-table,.monthly-list,.reminder-card){
+ background:#101827!important;color:#f7fbff!important;border:1px solid #2e415d!important;
+ border-radius:12px!important;box-shadow:var(--ws4-shadow)!important;
+}
+html:not([data-ws-theme="dark"]) body[data-ws-page] .monthly-page :is(.monthly-row,.mpt-row,.update-table,.reminder-summary){border-bottom-color:#36465e!important}
+html:not([data-ws-theme="dark"]) body[data-ws-page] .monthly-page :is(.monthly-advanced-filters,.monthly-filter-bar) label{color:#f8fbff!important}
+html:not([data-ws-theme="dark"]) body[data-ws-page] .monthly-page :is(.monthly-advanced-filters,.monthly-filter-bar) button[type=submit]{
+ color:#082454!important;background:#ffce0a!important;border-radius:8px!important;font-weight:900!important;
+}
+/* Quadros de indicadores de clientes, revendas e servidores. */
+html:not([data-ws-theme="dark"]) body[data-ws-page^="estatisticas_"] .analytics-page :is(.ranking-card,.server-metric-card,.server-stat-section,.server-two-grid,.analytics-summary){
+ background:#fff!important;color:#0b234d!important;border:1px solid #c9daf7!important;
+ border-radius:13px!important;box-shadow:var(--ws4-shadow)!important;
+}
+html:not([data-ws-theme="dark"]) body[data-ws-page^="estatisticas_"] .analytics-page :is(.analytics-toolbar,.analytics-filters){
+ border-radius:12px!important;border:1px solid #bfd6f8!important;
+ background:#f9fcff!important;color:#102d61!important;
+}
+html:not([data-ws-theme="dark"]) body[data-ws-page^="estatisticas_"] .analytics-page :is(.ranking-head,.server-metrics){
+ background:#0e213d!important;color:#f2f6ff!important;border-radius:9px!important;
+}
+/* Configurações: campos em linhas como foto de perfil/gerais, ações em amarelo. */
+html:not([data-ws-theme="dark"]) body[data-ws-page] .settings-page .settings-card{
+ background:#fff!important;color:#112d5c!important;border:1px solid #d1e1f8!important;
+ border-radius:14px!important;box-shadow:var(--ws4-shadow)!important;
+}
+html:not([data-ws-theme="dark"]) body[data-ws-page] .settings-page .settings-row{
+ border-color:#e2ebf8!important;gap:14px!important;
+}
+html:not([data-ws-theme="dark"]) body[data-ws-page] .settings-page :is(label,.settings-row span,.settings-info){color:#25456f!important}
+html:not([data-ws-theme="dark"]) body[data-ws-page] .settings-page :is(.settings-warning,.domain-warning){
+ border-radius:9px!important;background:#fff5d6!important;color:#664a06!important;
+}
+/* Meu perfil e sessões; cartões brancos, resumo de dispositivo. */
+html:not([data-ws-theme="dark"]) body[data-ws-page] .account-page :is(.account-card,.session-card){
+ color:#0c2451!important;background:#fff!important;border:1px solid #cbdcf9!important;
+ border-radius:14px!important;box-shadow:var(--ws4-shadow)!important;
+}
+html:not([data-ws-theme="dark"]) body[data-ws-page] .account-page :is(.account-card-head,.session-device-icon){color:#0c65e4!important}
+/* Migração, exclusão em massa e conexões: cabeçalho navy + conteúdo claro. */
+html:not([data-ws-theme="dark"]) body[data-ws-page] .tool-page :is(.tool-card,.live-info,.migration-head,.migration-table-wrap),
+html:not([data-ws-theme="dark"]) body[data-ws-page=excluir_massa] .analytics-page :is(.quick-config,.mass-form-grid,.mass-scope){
+ background:#fff!important;color:#0c254f!important;border:1px solid #cadbf6!important;
+ border-radius:13px!important;box-shadow:var(--ws4-shadow)!important;
+}
+html:not([data-ws-theme="dark"]) body[data-ws-page] .tool-page :is(.live-table-wrap,.migration-table-wrap) :is(thead,.table-head){
+ color:#f6faff!important;background:#101827!important;
+}
+/* Bloqueio de teste, avisos, novos conteúdos: barras e listas azuis escuras. */
+html:not([data-ws-theme="dark"]) body[data-ws-page=bloqueio_teste] .trial-toolbar,
+html:not([data-ws-theme="dark"]) body[data-ws-page=bloqueio_teste] .trial-table-wrap,
+html:not([data-ws-theme="dark"]) body[data-ws-page=avisos_sistema] .notices-admin-card,
+html:not([data-ws-theme="dark"]) body[data-ws-page=novos_conteudos] :is(.new-content-top,.new-controls,.new-period-tabs,.new-display-tabs){
+ background:#101827!important;color:#f3f8ff!important;
+ border:1px solid #30496a!important;border-radius:12px!important;box-shadow:var(--ws4-shadow)!important;
+}
+html:not([data-ws-theme="dark"]) body[data-ws-page] .app-content :is(.notices-empty,.new-warning,.new-cache-note){border-radius:11px!important}
+/* Avisos/feed: notícia legível em branco, borda azul e destaque de status preservado. */
+html:not([data-ws-theme="dark"]) body[data-ws-page=avisos_cloud] :is(.notice-feed-card,.notices-empty){
+ background:#fff!important;color:#0d295a!important;border:1px solid #c6dbfa!important;
+ border-radius:14px!important;box-shadow:var(--ws4-shadow)!important;
+}
+/* Template de playlist, permissões e teste automático. */
+html:not([data-ws-theme="dark"]) body[data-ws-page] :is(.playlist-template-card,.permissions-filter-card,.permission-role-list,.auto-groups,.auto-info,.auto-page-head){
+ background:#fff!important;color:#10305e!important;border:1px solid #cbddf8!important;
+ border-radius:14px!important;box-shadow:var(--ws4-shadow)!important;
+}
+html:not([data-ws-theme="dark"]) body[data-ws-page=permissoes] :is(.risk-alert,.permissions-toolbar){border-radius:12px!important}
+/* Formulário de cliente: não altera nomes ou eventos dos controles. */
+html:not([data-ws-theme="dark"]) body[data-ws-page=clientes] .client-form-page :is(.client-form-card,.client-form-tabs){
+ background:#fff!important;color:#112b59!important;border:1px solid #c8dcfa!important;
+ border-radius:15px!important;box-shadow:var(--ws4-shadow)!important;
+}
+/* Menu de cards de clientes, calendário, controle de planos. */
+html:not([data-ws-theme="dark"]) body[data-ws-page=clientes] .clients-page .clients-table-top,
+html:not([data-ws-theme="dark"]) body[data-ws-page=clientes] .clients-page .client-actions-wrap{position:relative}
+/* Os botões destrutivos conservam o vermelho e a confirmação original. */
+html:not([data-ws-theme="dark"]) body[data-ws-page] .app-content :is(.btn-danger,.danger-btn,.client-icon-btn.red,.server-btn.red){
+ background:#eb134d!important;color:#fff!important;
+}
+/* Evita que folhas legadas ocultem mensagens de erro ou modal ativos. */
+body[data-ws-page] :is([role="alert"],.form-error,.ajax-error,.error-message,.credit-toast-wrap){visibility:visible}

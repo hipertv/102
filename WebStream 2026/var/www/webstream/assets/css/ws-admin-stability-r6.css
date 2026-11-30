@@ -1,0 +1,9 @@
+/* R6 – Central SaaS: contraste e contenção. Sidebar SaaS original preservada. */
+body.ws-admin-r5 .wrap{min-width:0;max-width:100%!important;}
+body.ws-admin-r5 .wrap :is(.panel,.ws-r5-admin-grid,.stats){min-width:0!important;}
+body.ws-admin-r5 .wrap .table-wrap{max-width:100%!important;overflow-x:auto!important;}
+html[data-ws-theme="light"] body.ws-admin-r5 .wrap :is(.panel,.panel-head,.ws-r5-admin-grid .panel){color:#122d57!important;}
+html[data-ws-theme="dark"] body.ws-admin-r5 .wrap :is(.panel,.panel-head,.ws-r5-admin-grid .panel){color:#eaf4ff!important;}
+html[data-ws-theme="dark"] body.ws-admin-r5 .wrap :is(.panel,.ws-r5-admin-grid .panel){background:#132b47!important;border-color:#345a81!important;}
+html[data-ws-theme="dark"] body.ws-admin-r5 .wrap .ws-r5-admin-grid .panel :is(h2,h3,strong){color:#ecf6ff!important;}
+@media(max-width:1000px){body.ws-admin-r5 .ws-r5-admin-grid{grid-template-columns:1fr!important;}}

@@ -1,0 +1,51 @@
+<?php
+declare(strict_types=1);
+if(PHP_SAPI!=='cli')exit(1);
+if (!getenv('WEBSTREAM_DB_FILE') || is_file((string)getenv('WEBSTREAM_DB_FILE')))
+    throw new RuntimeException('Use WEBSTREAM_DB_FILE apontando para um arquivo de testes novo e inexistente.');
+$_SERVER['HTTP_HOST']='webstream.com.br';
+require_once dirname(__DIR__).'/includes/ws_automation.php';
+require_once dirname(__DIR__).'/includes/ws_dashboard_metrics.php';
+function check(bool $ok,string $name): void {if(!$ok)throw new RuntimeException('FAIL '.$name);echo 'PASS '.$name.PHP_EOL;}
+panelEnsureAuthSchema();panelEnsureMonthlySchema();
+$db=wsDb();$now=date('Y-m-d H:i:s');
+$db->exec('CREATE TABLE ws_disposable_test_marker(id INTEGER)');
+$db->prepare("INSERT INTO servers(name,base_url,api_key_enc,created_at,updated_at) VALUES('Fixture','http://127.0.0.1',:key,:now,:now)")->execute([':key'=>panelEncryptSecret('fixture'),':now'=>$now]);$server=(int)$db->lastInsertId();
+$db->prepare("INSERT INTO plans(server_id,name,is_test,price,created_at,updated_at) VALUES(:s,'Paid fixture',0,29.90,:n,:n)")->execute([':s'=>$server,':n'=>$now]);$plan=(int)$db->lastInsertId();
+$role=(int)$db->query('SELECT id FROM permission_roles ORDER BY id LIMIT 1')->fetchColumn();
+$db->prepare("INSERT INTO resellers(username,permission_role_id,created_at,updated_at) VALUES('reseller-fixture',:r,:n,:n)")->execute([':r'=>$role,':n'=>$now]);$reseller=(int)$db->lastInsertId();
+$q=$db->prepare("INSERT INTO clients(server_id,plan_id,username,password_enc,is_test,whatsapp,expires_at,reseller_id,created_at,updated_at) VALUES(:s,:p,:u,:secret,1,'5511999999999',:expires,:owner,:n,:n)");
+$q->execute([':s'=>$server,':p'=>$plan,':u'=>'owned-by-admin',':secret'=>panelEncryptSecret('fixture-pass'),':expires'=>date('Y-m-d H:i:s',time()+300),':owner'=>null,':n'=>$now]);
+$q->execute([':s'=>$server,':p'=>$plan,':u'=>'owned-by-reseller',':secret'=>panelEncryptSecret('fixture-pass'),':expires'=>date('Y-m-d H:i:s',time()+300),':owner'=>$reseller,':n'=>$now]);
+$actor=['tenant_id'=>0,'actor_type'=>'super_admin','actor_id'=>1];$other=['tenant_id'=>0,'actor_type'=>'reseller','actor_id'=>$reseller];
+$a=wsAccount($actor,true);$b=wsAccount($other,true);
+check($a['instance_name']!==$b['instance_name'],'independent WhatsApp namespace');
+check(str_starts_with($a['instance_name'],'webstream-'),'WebStream instance prefix');
+check($a['instance_token_enc']!==panelDecryptSecret($a['instance_token_enc']),'token encrypted at rest');
+check(count(wsSubjects($actor))===1 && count(wsSubjects($other))===1,'direct owner isolation');
+check(wsSubjects($actor)[0]['username']==='owned-by-admin','no sibling customer leakage');
+check(wsStatus($actor)['state']==='unconfigured','status is truthful without network');
+$db->prepare('UPDATE ws_accounts SET notifications_enabled=1 WHERE '.wsWhere())->execute(wsParams($actor));
+$db->prepare("INSERT INTO ws_rules(tenant_id,actor_type,actor_id,rule_key,enabled,template) VALUES(0,'super_admin',1,'trial_5',1,'Olá {username}')")->execute();
+check(count(wsSchedule($actor,time(),true))===1,'five-minute trial rule scheduling');
+check((int)$db->query('SELECT COUNT(*) FROM ws_jobs')->fetchColumn()===0,'dry-run never enqueues');
+wsSchedule($actor,time(),false);wsSchedule($actor,time(),false);
+check((int)$db->query('SELECT COUNT(*) FROM ws_jobs')->fetchColumn()===1,'scheduler deduplicates repeated execution');
+check(count(wsSchedule($actor,time()+601,true))===0,'does not send stale trial reminders');
+check(wsPhone('(11) 99999-9999')==='5511999999999','Brazil phone normalization');
+try{wsPhone('123');check(false,'invalid phone');}catch(InvalidArgumentException $e){check(true,'invalid phone rejected');}
+check(wsMoneyCents('29.90')===2990,'exact money cents');
+check(wsRender('Olá {username}, {plan_price}',['username'=>'Ana','plan_price'=>'R$ 29,90'])==='Olá Ana, R$ 29,90','template values');
+$pix=wsStaticPix(['pix_key'=>'fixture@example.test','name'=>'WebStream','city'=>'Sao Paulo'],2990,str_repeat('a',32));
+check(str_starts_with($pix,'000201') && str_contains($pix,'540529.90') && preg_match('/6304[A-F0-9]{4}$/D',$pix)===1,'static Pix payload with CRC');
+$ts=(string)time();$manifest='id:123;request-id:request-fixture;ts:'.$ts.';';$sig='ts='.$ts.',v1='.hash_hmac('sha256',$manifest,'fixture-secret');
+check(wsMercadoSignature('123','fixture-secret',$sig,'request-fixture'),'valid Mercado Pago signature');
+check(!wsMercadoSignature('456','fixture-secret',$sig,'request-fixture'),'signature rejects substituted payment id');
+check(!wsMercadoSignature('123','wrong',$sig,'request-fixture'),'signature rejects wrong secret');
+$metrics=wsDashboardMetrics(['account_type'=>'super_admin','account_id'=>1]);
+check($metrics['credits']===0 && $metrics['expiring']===0,'dashboard does not invent metrics');
+$sql=panelTenantRewriteSql('SELECT s.id FROM servers s WHERE s.id=:id AND tenant_id=:tenant_id');
+check(str_contains($sql,'panel_tenant_id()') && !str_contains($sql,':tenant_id'),'tenant SQL placeholders safely resolved');
+check((int)$db->query('SELECT COUNT(*) FROM servers')->fetchColumn()===1,'tenant SQL SELECT works');
+$db->prepare("INSERT INTO white_label_tenants(name,subdomain,status) VALUES('Other tenant','tenant-fixture','active')")->execute();
+echo "PLATFORM REGRESSIONS PASSED; no external requests made.\n";

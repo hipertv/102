@@ -1,0 +1,114 @@
+/* Shared server presentation: all rows and every connector use the same theme. */
+html{--sv-bg:#fff;--sv-soft:#f4f7fc;--sv-text:#12243d;--sv-muted:#52657e;--sv-border:#dbe4f0;--sv-blue:#175cd3;--sv-info:#edf5ff;--sv-warn:#fff7de;--sv-danger:#fff0f2}
+html[data-ws-theme="dark"]{--sv-bg:#101d30;--sv-soft:#16263d;--sv-text:#eef5ff;--sv-muted:#b1c2d9;--sv-border:#30435d;--sv-blue:#75aaff;--sv-info:#162f50;--sv-warn:#3b321c;--sv-danger:#3e2330}
+html[data-ws-theme] body[data-ws-page="servidores"][data-ws-page] .servers-page .servers-card{background:var(--sv-bg)!important;border:1px solid var(--sv-border)!important;border-radius:22px!important;padding:24px!important;box-shadow:0 12px 40px #15315b0a}
+html[data-ws-theme] body[data-ws-page="servidores"][data-ws-page] .servers-page .servers-toolbar{background:var(--sv-soft)!important;border:1px solid var(--sv-border)!important;padding:18px!important;border-radius:16px!important;align-items:center;gap:16px}
+html[data-ws-theme] body[data-ws-page="servidores"][data-ws-page] .servers-page .servers-limit,html[data-ws-theme] body[data-ws-page="servidores"][data-ws-page] .servers-page .servers-count{color:var(--sv-muted)!important;font-size:13px!important;line-height:1.6}
+html[data-ws-theme] body[data-ws-page="servidores"][data-ws-page] .servers-page .servers-count{margin:22px 2px 12px;text-align:left;font-weight:600}
+html[data-ws-theme] body[data-ws-page="servidores"][data-ws-page] .servers-page .server-btn{min-height:44px;font-size:14px!important;border-radius:11px;padding:0 18px}
+html[data-ws-theme] body[data-ws-page="servidores"][data-ws-page] .servers-page .servers-table-wrap{border:1px solid var(--sv-border);border-radius:16px;overflow:auto;background:var(--sv-bg)!important}
+html[data-ws-theme] body[data-ws-page="servidores"][data-ws-page] .servers-page .servers-table{background:var(--sv-bg)!important;min-width:680px}
+html[data-ws-theme] body[data-ws-page="servidores"][data-ws-page] .servers-page .servers-table th{padding:17px 18px!important;background:var(--sv-soft)!important;color:var(--sv-muted)!important;font-size:11px!important;letter-spacing:.7px;font-weight:700}
+html[data-ws-theme] body[data-ws-page="servidores"][data-ws-page] .servers-page .servers-table td{padding:18px!important;background:var(--sv-bg)!important;color:var(--sv-text)!important;font-size:14px!important;border-top:1px solid var(--sv-border)!important}
+html[data-ws-theme] body[data-ws-page="servidores"][data-ws-page] .servers-page .servers-empty{min-height:230px;gap:14px;color:var(--sv-muted)!important}
+html[data-ws-theme] body[data-ws-page="servidores"][data-ws-page] .servers-page .servers-empty strong{font-size:18px;color:var(--sv-text)!important}
+html[data-ws-theme] body[data-ws-page="servidores"][data-ws-page] .servers-page .servers-empty span{font-size:14px;color:var(--sv-muted)!important}
+html[data-ws-theme] body[data-ws-page="servidores"][data-ws-page] .servers-page .status-pill,html[data-ws-theme] body[data-ws-page="servidores"][data-ws-page] .servers-page .connection-pill{padding:5px 10px;font-size:12px!important;border-radius:20px}
+html[data-ws-theme] body[data-ws-page="servidores"][data-ws-page] .servers-page .status-pill.active{background:#e4f7ee;color:#07643e;border-color:#acd9c4}
+html[data-ws-theme] body[data-ws-page="servidores"][data-ws-page] .server-modal{padding:24px;background:#07172ba8!important;backdrop-filter:blur(6px)}
+html[data-ws-theme] body[data-ws-page="servidores"][data-ws-page] .server-modal .server-modal-dialog{width:min(1000px,100%);border-radius:23px!important;background:var(--sv-bg)!important;border:1px solid var(--sv-border)!important;overflow:clip;box-shadow:0 25px 90px #0004}
+html[data-ws-theme] body[data-ws-page="servidores"][data-ws-page] .server-modal .modal-head{padding:24px 28px!important;background:var(--sv-bg)!important;border-bottom:1px solid var(--sv-border)!important;position:sticky;top:-24px;z-index:3}
+html[data-ws-theme] body[data-ws-page="servidores"][data-ws-page] .server-modal .modal-head h2{font-size:23px!important;font-weight:750;color:var(--sv-text)!important;letter-spacing:-.5px}
+html[data-ws-theme] body[data-ws-page="servidores"][data-ws-page] .server-modal .modal-head p{font-size:13px!important;color:var(--sv-muted)!important;margin-top:8px;line-height:1.5}
+html[data-ws-theme] body[data-ws-page="servidores"][data-ws-page] .server-modal .modal-close{height:40px;width:40px;flex-shrink:0;border:1px solid var(--sv-border)!important;border-radius:12px;background:var(--sv-soft)!important;color:var(--sv-text)!important}
+html[data-ws-theme] body[data-ws-page="servidores"][data-ws-page] .server-modal .modal-body{padding:24px 28px}
+html[data-ws-theme] body[data-ws-page="servidores"][data-ws-page] .server-modal .modal-section-title{color:var(--sv-text)!important;font-size:15px!important;font-weight:700;margin:10px 0 16px}
+html[data-ws-theme] body[data-ws-page="servidores"][data-ws-page] .server-modal .connector-grid{gap:12px;margin-bottom:26px}
+html[data-ws-theme] body[data-ws-page="servidores"][data-ws-page] .server-modal .connector-card{padding:22px 18px;min-height:125px;border:1px solid var(--sv-border)!important;border-radius:16px!important;background:var(--sv-soft)!important;color:var(--sv-text)!important;opacity:1!important;gap:4px}
+html[data-ws-theme] body[data-ws-page="servidores"][data-ws-page] .server-modal .connector-card strong{font-size:14px!important;overflow-wrap:anywhere;color:var(--sv-text)!important}
+html[data-ws-theme] body[data-ws-page="servidores"][data-ws-page] .server-modal .connector-card span,html[data-ws-theme] body[data-ws-page="servidores"][data-ws-page] .server-modal .connector-card small{font-size:12px!important;color:var(--sv-muted)!important}
+html[data-ws-theme] body[data-ws-page="servidores"][data-ws-page] .server-modal .connector-card.active-connector{border:2px solid var(--sv-blue)!important;background:var(--sv-info)!important;box-shadow:0 4px 18px #175cd316}
+html[data-ws-theme] body[data-ws-page="servidores"][data-ws-page] .server-modal .active-connector small{color:var(--sv-blue)!important;font-weight:700}
+html[data-ws-theme] body[data-ws-page="servidores"][data-ws-page] .server-modal .connector-card:disabled{cursor:not-allowed}
+html[data-ws-theme] body[data-ws-page="servidores"][data-ws-page] .server-modal .form-section{margin:20px 24px;padding:24px;border:1px solid var(--sv-border)!important;border-radius:18px!important;background:var(--sv-soft)!important}
+html[data-ws-theme] body[data-ws-page="servidores"][data-ws-page] .server-modal .field{margin-bottom:22px}
+html[data-ws-theme] body[data-ws-page="servidores"][data-ws-page] .server-modal .field>label,html[data-ws-theme] body[data-ws-page="servidores"][data-ws-page] .server-modal .radio-row label,html[data-ws-theme] body[data-ws-page="servidores"][data-ws-page] .server-modal label{font-size:14px!important;font-weight:600;color:var(--sv-text)!important;line-height:1.6}
+html[data-ws-theme] body[data-ws-page="servidores"][data-ws-page] .server-modal .field em{color:#ce2848!important}
+html[data-ws-theme] body[data-ws-page="servidores"][data-ws-page] .server-modal input:not([type="radio"]):not([type="checkbox"]):not([type="hidden"]),html[data-ws-theme] body[data-ws-page="servidores"][data-ws-page] .server-modal select,html[data-ws-theme] body[data-ws-page="servidores"][data-ws-page] .server-modal textarea{background:var(--sv-bg)!important;color:var(--sv-text)!important;border:1px solid var(--sv-border)!important;border-radius:11px!important;padding:13px 15px;font-size:15px!important;min-height:48px;box-shadow:none!important}
+html[data-ws-theme] body[data-ws-page="servidores"][data-ws-page] .server-modal input::placeholder,html[data-ws-theme] body[data-ws-page="servidores"][data-ws-page] .server-modal textarea::placeholder{color:var(--sv-muted)!important;opacity:1}
+html[data-ws-theme] body[data-ws-page="servidores"][data-ws-page] .server-modal input[type="radio"],html[data-ws-theme] body[data-ws-page="servidores"][data-ws-page] .server-modal input[type="checkbox"]{accent-color:#175cd3;width:17px;height:17px}
+html[data-ws-theme] body[data-ws-page="servidores"][data-ws-page] .server-modal .info-box{padding:13px 15px;border-radius:11px;font-size:12px!important;line-height:1.65;margin:8px 0;color:var(--sv-text)!important;border:1px solid var(--sv-border)!important;background:var(--sv-info)!important;overflow-wrap:anywhere}
+html[data-ws-theme] body[data-ws-page="servidores"][data-ws-page] .server-modal .info-box.yellow{background:var(--sv-warn)!important}
+html[data-ws-theme] body[data-ws-page="servidores"][data-ws-page] .server-modal .info-box.red{background:var(--sv-danger)!important}
+html[data-ws-theme] body[data-ws-page="servidores"][data-ws-page] .server-modal small,html[data-ws-theme] body[data-ws-page="servidores"][data-ws-page] .server-modal .field-help{color:var(--sv-muted)!important;font-size:12px!important;line-height:1.6}
+html[data-ws-theme] body[data-ws-page="servidores"][data-ws-page] .server-modal .tutorial-box{padding:18px;border:1px solid var(--sv-border)!important;background:var(--sv-info)!important;border-radius:13px;color:var(--sv-text)!important}
+html[data-ws-theme] body[data-ws-page="servidores"][data-ws-page] .server-modal .tutorial-box strong{font-size:14px!important;color:var(--sv-text)!important}
+html[data-ws-theme] body[data-ws-page="servidores"][data-ws-page] .server-modal .tutorial-box span{font-size:13px!important;color:var(--sv-muted)!important}
+html[data-ws-theme] body[data-ws-page="servidores"][data-ws-page] .server-modal .modal-footer{padding:20px 24px!important;gap:12px;border-top:1px solid var(--sv-border);background:var(--sv-bg)!important}
+html[data-ws-theme] body[data-ws-page="servidores"][data-ws-page] .server-modal button{font-size:14px!important;min-height:42px;border-radius:10px}
+html[data-ws-theme] body[data-ws-page="servidores"][data-ws-page] .server-modal .modal-secondary{background:var(--sv-soft)!important;color:var(--sv-text)!important;border:1px solid var(--sv-border)!important}
+html[data-ws-theme] body[data-ws-page="servidores"][data-ws-page] .server-modal .save-server-btn{background:#175cd3!important;color:white!important}
+html[data-ws-theme] body[data-ws-page="servidores"][data-ws-page] .server-modal :focus-visible,html[data-ws-theme] body[data-ws-page="servidores"][data-ws-page] .servers-page :focus-visible{outline:3px solid #78a9ff!important;outline-offset:3px}
+html[data-ws-theme] body[data-ws-page="servidores"][data-ws-page] .server-modal .sv-section-title{font-size:18px;color:var(--sv-text);margin:0 0 24px;letter-spacing:-.3px}
+@media(max-width:650px){html[data-ws-theme] body[data-ws-page="servidores"][data-ws-page] .server-modal{padding:8px}html[data-ws-theme] body[data-ws-page="servidores"][data-ws-page] .server-modal .modal-head{top:-8px;padding:18px!important}html[data-ws-theme] body[data-ws-page="servidores"][data-ws-page] .server-modal .modal-body{padding:18px}html[data-ws-theme] body[data-ws-page="servidores"][data-ws-page] .server-modal .connector-grid{grid-template-columns:repeat(2,minmax(0,1fr))}html[data-ws-theme] body[data-ws-page="servidores"][data-ws-page] .server-modal .connector-card{padding:16px 12px;min-height:112px}html[data-ws-theme] body[data-ws-page="servidores"][data-ws-page] .server-modal .form-section{margin:14px 12px;padding:16px}html[data-ws-theme] body[data-ws-page="servidores"][data-ws-page] .servers-page .servers-card{padding:14px!important}html[data-ws-theme] body[data-ws-page="servidores"][data-ws-page] .servers-page .servers-toolbar{grid-template-columns:1fr;gap:14px}html[data-ws-theme] body[data-ws-page="servidores"][data-ws-page] .server-modal .modal-head h2{font-size:20px!important}}
+
+/* WS_MODAL_RESPONSIVO_R1_INICIO */
+
+/* Exclusivo: formulario de conexao de servidores */
+#serverModal.server-modal.open {
+    display: block !important;
+    position: fixed !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100vh !important;
+    height: 100dvh !important;
+    max-height: 100dvh !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    box-sizing: border-box;
+    padding: 16px !important;
+    padding-bottom: 32px !important;
+    scrollbar-gutter: stable;
+}
+
+#serverModal .server-form-dialog {
+    display: block !important;
+    position: relative !important;
+    width: min(100%, 1000px) !important;
+    max-width: 100% !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    height: auto !important;
+    overflow: visible !important;
+    margin: 0 auto 24px !important;
+    box-sizing: border-box;
+}
+
+#serverModal .modal-head,
+#serverModal .modal-body,
+#serverModal .modal-footer {
+    max-height: none !important;
+    box-sizing: border-box;
+}
+
+#serverModal .form-section {
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+@media (max-width: 650px) {
+    #serverModal.server-modal.open {
+        padding: 8px !important;
+        padding-bottom: 24px !important;
+    }
+
+    #serverModal .server-form-dialog {
+        width: 100% !important;
+        min-height: 0 !important;
+        border-radius: 14px !important;
+    }
+}
+
+/* WS_MODAL_RESPONSIVO_R1_FIM */

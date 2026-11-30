@@ -1,0 +1,15 @@
+--- a/tools/ws-renew-r7.php
++++ b/tools/ws-renew-r7.php
+@@ -62,10 +62,11 @@
+         wsR7Hold($db,$s); break;
+     case 'semente':
+         wsR7Seed($s,$a); break;
++    case 'preflight-ensaio':
+     case 'ensaiar-omissao':
+     case 'ensaiar':
+         wsR7Transport($s);
+-        $result=wsR7Lab($db,$s,json_decode(wsR7Private($a),true,512,JSON_THROW_ON_ERROR),json_decode(wsR7Private($b),true,512,JSON_THROW_ON_ERROR),$cmd==='ensaiar-omissao');
++        $result=wsR7Lab($db,$s,json_decode(wsR7Private($a),true,512,JSON_THROW_ON_ERROR),json_decode(wsR7Private($b),true,512,JSON_THROW_ON_ERROR),$cmd==='ensaiar-omissao',$cmd==='preflight-ensaio');
+         break;
+     case 'certificar':
+         wsR7Certify($db,$s,json_decode(wsR7Private($a),true,512,JSON_THROW_ON_ERROR),wsR7Private($b)); break;

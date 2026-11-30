@@ -1,0 +1,137 @@
+/* WebStream R8 – contraste consistente para componentes de conteúdo.
+   Não alcança sidebar, topbar, menu, scripts, clientes ou dados.
+   Usa o mecanismo existente html[data-ws-theme=light|dark]. */
+html[data-ws-theme="light"] body[data-ws-page]{
+  --ws8-card:#fff;--ws8-soft:#f3f7ff;--ws8-input:#f9fbff;
+  --ws8-ink:#10294f;--ws8-sub:#3d5c80;--ws8-line:#bfd3f2;
+  --ws8-pill:#e6effe;--ws8-link:#0756b6;--ws8-blue:#0a66d0;
+  --ws8-hint:#e8f3ff;--ws8-hint-ink:#164e88;
+}
+html[data-ws-theme="dark"] body[data-ws-page]{
+  --ws8-card:#162b45;--ws8-soft:#1d395a;--ws8-input:#1a3452;
+  --ws8-ink:#f0f7ff;--ws8-sub:#c0d4ea;--ws8-line:#42658a;
+  --ws8-pill:#234567;--ws8-link:#9cccff;--ws8-blue:#67b0ff;
+  --ws8-hint:#153657;--ws8-hint-ink:#cae5ff;
+}
+/* Comportamento previsível em zoom normal, sem modificar o menu. */
+body[data-ws-page] main.app-content,
+body[data-ws-page] main.app-content :is(.analytics-page,.referral-page,.monthly-page,.finance-page,.tool-page,.account-page,.settings-page,.ws-page){min-width:0;max-width:100%;}
+body[data-ws-page] main.app-content :is(.analytics-page,.referral-page,.monthly-page,.finance-page,.tool-page,.account-page,.settings-page,.ws-page) :is(input,select,textarea){max-width:100%;}
+body[data-ws-page] main.app-content :is(.analytics-page,.referral-page,.monthly-page,.finance-page,.tool-page,.account-page,.settings-page,.ws-page) :is(input,select,textarea):focus-visible{outline:2px solid var(--ws8-blue);outline-offset:2px;}
+
+/* Estatísticas de clientes, revendas e servidores: TODOS os descendentes do quadro
+   precisam acompanhar a mesma paleta, não apenas o artigo externo. */
+body[data-ws-page^="estatisticas_"] main.app-content .analytics-page :is(.analytics-toolbar,.ranking-card,.analytics-summary>article,.server-stat-section,.server-metric-card,.server-reseller-details){
+  background:var(--ws8-card)!important;color:var(--ws8-ink)!important;border-color:var(--ws8-line)!important;
+}
+body[data-ws-page^="estatisticas_"] main.app-content .analytics-page :is(.analytics-toolbar,.ranking-card,.analytics-summary>article,.server-stat-section,.server-metric-card) :is(h1,h2,h3,strong):not(.metric){color:var(--ws8-ink)!important;}
+body[data-ws-page^="estatisticas_"] main.app-content .analytics-page :is(.analytics-toolbar,.ranking-card,.analytics-summary>article,.server-metric-card,.server-stat-section) :is(p,small,.eyebrow){color:var(--ws8-sub)!important;opacity:1!important;}
+body[data-ws-page^="estatisticas_"] main.app-content .analytics-page .analytics-toolbar {flex-wrap:wrap;gap:14px;}
+body[data-ws-page^="estatisticas_"] main.app-content .analytics-page .analytics-filters {display:flex;flex-wrap:wrap;gap:8px;min-width:0;max-width:100%;}
+body[data-ws-page^="estatisticas_"] main.app-content .analytics-page .analytics-filters :is(select,input){background:var(--ws8-input)!important;color:var(--ws8-ink)!important;border-color:var(--ws8-line)!important;}
+body[data-ws-page^="estatisticas_"] main.app-content .analytics-page .analytics-filters :is(.filter-btn,.clear-btn){color:#fff!important;}
+/* Cabeçalhos escuros eram mantidos, mas o texto herdava cinza-escuro: ilegível. */
+body[data-ws-page^="estatisticas_"] main.app-content .analytics-page .ranking-head {
+  background:var(--ws8-soft)!important;color:var(--ws8-ink)!important;border:1px solid var(--ws8-line)!important;
+  border-radius:9px!important;padding:9px 10px!important;
+}
+body[data-ws-page^="estatisticas_"] main.app-content .analytics-page .ranking-head>span {color:var(--ws8-ink)!important;opacity:1!important;font-weight:700!important;}
+body[data-ws-page^="estatisticas_"] main.app-content .analytics-page .ranking-row {color:var(--ws8-ink)!important;border-color:var(--ws8-line)!important;}
+body[data-ws-page^="estatisticas_"] main.app-content .analytics-page .ranking-row strong {color:var(--ws8-ink)!important;}
+body[data-ws-page^="estatisticas_"] main.app-content .analytics-page .ranking-row small {
+  background:var(--ws8-pill)!important;color:var(--ws8-link)!important;opacity:1!important;
+}
+body[data-ws-page^="estatisticas_"] main.app-content .analytics-page .ranking-card .metric {background:var(--ws8-soft)!important;border:1px solid var(--ws8-line)!important;}
+body[data-ws-page^="estatisticas_"] main.app-content .analytics-page .ranking-card :is(.metric.green,.metric.red,.metric.blue){font-weight:800!important;}
+body[data-ws-page^="estatisticas_"] main.app-content .analytics-page .analytics-note {
+  display:block!important;background:var(--ws8-hint)!important;color:var(--ws8-hint-ink)!important;border:1px solid var(--ws8-line)!important;
+  opacity:1!important;font-size:12px!important;line-height:1.5!important;
+}
+body[data-ws-page^="estatisticas_"] main.app-content .analytics-page .analytics-note i {color:var(--ws8-blue)!important;}
+body[data-ws-page^="estatisticas_"] main.app-content .analytics-page :is(.server-metrics small,.server-reseller-details summary,.detail-head,.detail-row){color:var(--ws8-sub)!important;}
+body[data-ws-page^="estatisticas_"] main.app-content .analytics-page .server-stat-title {background:var(--ws8-soft)!important;color:var(--ws8-ink)!important;}
+body[data-ws-page^="estatisticas_"] main.app-content .analytics-page .server-stat-title h2 {color:var(--ws8-ink)!important;}
+body[data-ws-page^="estatisticas_"] main.app-content .analytics-page .server-reseller-details {background:var(--ws8-card)!important;}
+/* KPI: números sempre legíveis (a cor padrão R6 havia colocado números azul-escuro sobre azul-marinho). */
+body[data-ws-page^="estatisticas_"] main.app-content .analytics-summary > article strong {color:var(--ws8-ink)!important;}
+body[data-ws-page^="estatisticas_"] main.app-content .analytics-summary > article small {color:var(--ws8-sub)!important;}
+
+/* Link de indicação: isolar as regras do CSS de 2026 do tema global,
+   sem alterar nomes dos campos, IDs, eventos JS ou ordem dos formulários. */
+body[data-ws-page="link_indicacao"] main.app-content .referral-page{color:var(--ws8-ink)!important;}
+body[data-ws-page="link_indicacao"] main.app-content .referral-page :is(.referral-intro,.referral-card,.referral-card-head,.referral-owner-chip,.settings-section,.referral-link-card){
+  color:var(--ws8-ink)!important;background:var(--ws8-card)!important;border-color:var(--ws8-line)!important;
+}
+body[data-ws-page="link_indicacao"] main.app-content .referral-page .referral-intro{background:linear-gradient(135deg,var(--ws8-card),var(--ws8-soft))!important;}
+body[data-ws-page="link_indicacao"] main.app-content .referral-page :is(.referral-intro,.referral-card-head,.settings-section-head,.tag-help-title,.referral-owner-chip,.referral-link-copy) :is(h2,h3,h4,strong){
+  color:var(--ws8-ink)!important;opacity:1!important;
+}
+body[data-ws-page="link_indicacao"] main.app-content .referral-page :is(.referral-intro,.referral-card-head,.settings-section-head,.tag-help-title,.referral-owner-chip,.referral-link-copy) :is(p,small,span):not(.tag-code):not(.saved-pill):not(.eyebrow){
+  color:var(--ws8-sub)!important;opacity:1!important;
+}
+body[data-ws-page="link_indicacao"] main.app-content .referral-page .tag-help-title strong {color:var(--ws8-ink)!important;}
+body[data-ws-page="link_indicacao"] main.app-content .referral-page :is(.tag-card,.radio-card,.inline-radio,.warning-panel,.info-panel,.stepper-input,.currency-input){
+  background:var(--ws8-soft)!important;color:var(--ws8-ink)!important;border:1px solid var(--ws8-line)!important;
+}
+body[data-ws-page="link_indicacao"] main.app-content .referral-page :is(.tag-card,.radio-card,.inline-radio) strong{color:var(--ws8-ink)!important;}
+body[data-ws-page="link_indicacao"] main.app-content .referral-page :is(.tag-card,.radio-card,.inline-radio) small{color:var(--ws8-sub)!important;opacity:1!important;}
+body[data-ws-page="link_indicacao"] main.app-content .referral-page :is(.radio-card,.inline-radio).selected{
+  background:var(--ws8-hint)!important;color:var(--ws8-ink)!important;border-color:var(--ws8-blue)!important;
+}
+body[data-ws-page="link_indicacao"] main.app-content .referral-page :is(.radio-card,.inline-radio) input{accent-color:var(--ws8-blue)!important;}
+body[data-ws-page="link_indicacao"] main.app-content .referral-page .tag-code {background:var(--ws8-pill)!important;color:var(--ws8-link)!important;}
+body[data-ws-page="link_indicacao"] main.app-content .referral-page :is(.referral-form-block textarea,.form-field input,.form-field select,.copy-url-row input,.stepper-input input,.currency-input input){
+  background:var(--ws8-input)!important;color:var(--ws8-ink)!important;border-color:var(--ws8-line)!important;
+}
+body[data-ws-page="link_indicacao"] main.app-content .referral-page :is(.form-field,.settings-section-head,.referral-form-block) label {color:var(--ws8-ink)!important;}
+body[data-ws-page="link_indicacao"] main.app-content .referral-page :is(.form-field small,.form-status,.referral-link-meta,.referral-card-head p){color:var(--ws8-sub)!important;}
+body[data-ws-page="link_indicacao"] main.app-content .referral-page .stepper-input button{background:var(--ws8-pill)!important;color:var(--ws8-ink)!important;}
+body[data-ws-page="link_indicacao"] main.app-content .referral-page :is(.primary-save-btn,.copy-url-row button){color:#fff!important;}
+body[data-ws-page="link_indicacao"] main.app-content .referral-page .tag-card:hover{background:var(--ws8-hint)!important;border-color:var(--ws8-blue)!important;}
+/* Avisos contextuais legíveis, preservando a intenção semântica. */
+body[data-ws-page="link_indicacao"] main.app-content .referral-page .warning-panel{background:var(--ws8-soft)!important;color:var(--ws8-sub)!important;}
+body[data-ws-page="link_indicacao"] main.app-content .referral-page .warning-panel strong{color:var(--ws8-ink)!important;}
+body[data-ws-page="link_indicacao"] main.app-content .referral-page :is(.info-panel,.warning-panel.subtle){background:var(--ws8-hint)!important;color:var(--ws8-hint-ink)!important;}
+
+/* Páginas com tabelas e formulários compartilhados: contraste sem reescrever o layout.
+   Deliberadamente só regiões de CONTEÚDO, nunca .sidebar, .topbar ou o menu SaaS. */
+body[data-ws-page] main.app-content :is(.account-page,.monthly-page,.finance-page,.settings-page,.tool-page,.support-page,.resellers-page,.clients-page) :is(.form-field>span,.form-group>label,.field-label){color:var(--ws8-ink)!important;}
+body[data-ws-page] main.app-content :is(.account-page,.monthly-page,.finance-page,.settings-page,.tool-page,.support-page,.resellers-page,.clients-page) :is(.hint,.help-text,.small-muted,.field-note){color:var(--ws8-sub)!important;opacity:1!important;}
+body[data-ws-page] main.app-content :is(.account-page,.monthly-page,.finance-page,.settings-page,.tool-page,.support-page,.resellers-page,.clients-page) :is(input:not([type="checkbox"]):not([type="radio"]),select,textarea){color:var(--ws8-ink);}
+body[data-ws-page] main.app-content :is(.account-page,.monthly-page,.finance-page,.settings-page,.tool-page,.support-page,.resellers-page,.clients-page) :is(input,textarea)::placeholder{color:var(--ws8-sub)!important;opacity:1!important;}
+body[data-ws-page] main.app-content :is(.account-page,.monthly-page,.finance-page,.settings-page,.tool-page,.support-page,.resellers-page,.clients-page) :is(.alert-info,.info-box,.info-banner,.help-banner){background:var(--ws8-hint)!important;color:var(--ws8-hint-ink)!important;border-color:var(--ws8-line)!important;}
+/* Temas em cards específicos que continuam tendo os fundos hardcoded do CSS antigo. */
+body[data-ws-page] main.app-content .account-page :is(.session-card,.account-card),
+body[data-ws-page] main.app-content .monthly-page :is(.monthly-row,.monthly-plan-box,.monthly-filter-bar),
+body[data-ws-page] main.app-content .finance-page :is(.finance-card,.finance-wide-card,.finance-chart-card){
+  background:var(--ws8-card)!important;color:var(--ws8-ink)!important;border-color:var(--ws8-line)!important;
+}
+body[data-ws-page] main.app-content .monthly-page .monthly-row :is(.monthly-user,.monthly-contact,.monthly-credits) strong{color:var(--ws8-ink)!important;}
+body[data-ws-page] main.app-content .monthly-page .monthly-row :is(.monthly-user,.monthly-contact,.monthly-credits) small{color:var(--ws8-sub)!important;}
+@media(max-width:960px){
+  body[data-ws-page^="estatisticas_"] main.app-content .analytics-page .stats-top-grid{grid-template-columns:1fr!important;}
+  body[data-ws-page^="estatisticas_"] main.app-content .analytics-page .analytics-toolbar{align-items:stretch;}
+  body[data-ws-page^="estatisticas_"] main.app-content .analytics-page .analytics-filters{width:100%;}
+  body[data-ws-page="link_indicacao"] main.app-content .referral-page .radio-cards{grid-template-columns:repeat(2,minmax(0,1fr));}
+}
+@media(max-width:600px){
+  body[data-ws-page^="estatisticas_"] main.app-content .analytics-page .analytics-summary{grid-template-columns:1fr!important;}
+  body[data-ws-page^="estatisticas_"] main.app-content .analytics-page .analytics-filters>*{width:100%;}
+  body[data-ws-page="link_indicacao"] main.app-content .referral-page .tag-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
+  body[data-ws-page="link_indicacao"] main.app-content .referral-page .radio-cards{grid-template-columns:1fr;}
+}
+/* Tamanho mínimo legível em badges e tabelas; indicadores sem verde claro sobre branco. */
+body[data-ws-page^="estatisticas_"] main.app-content .analytics-page .ranking-head {font-size:11px!important;}
+body[data-ws-page^="estatisticas_"] main.app-content .analytics-page .ranking-row strong {font-size:12px!important;}
+body[data-ws-page^="estatisticas_"] main.app-content .analytics-page .ranking-row small {font-size:10px!important;}
+body[data-ws-page^="estatisticas_"] main.app-content .analytics-page .analytics-summary small {font-size:12px!important;}
+body[data-ws-page="link_indicacao"] main.app-content .referral-page .tag-card strong {font-size:12px!important;}
+body[data-ws-page="link_indicacao"] main.app-content .referral-page .tag-card small {font-size:11px!important;}
+body[data-ws-page="link_indicacao"] main.app-content .referral-page .radio-card strong {font-size:12px!important;}
+body[data-ws-page="link_indicacao"] main.app-content .referral-page .radio-card small {font-size:11px!important;}
+html[data-ws-theme="light"] body[data-ws-page^="estatisticas_"] main.app-content .analytics-page .metric.green{color:#087f5b!important;}
+html[data-ws-theme="light"] body[data-ws-page^="estatisticas_"] main.app-content .analytics-page .metric.red{color:#b91848!important;}
+html[data-ws-theme="light"] body[data-ws-page^="estatisticas_"] main.app-content .analytics-page .metric.blue{color:#075ab7!important;}
+html[data-ws-theme="dark"] body[data-ws-page^="estatisticas_"] main.app-content .analytics-page .metric.green{color:#72f0bc!important;}
+html[data-ws-theme="dark"] body[data-ws-page^="estatisticas_"] main.app-content .analytics-page .metric.red{color:#ff8aa3!important;}
+html[data-ws-theme="dark"] body[data-ws-page^="estatisticas_"] main.app-content .analytics-page .metric.blue{color:#9aceff!important;}

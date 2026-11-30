@@ -1,0 +1,199 @@
+/* WEBSTREAM CAT 132 — Login fiel à imagem HIPERAPPS fornecida.
+ * Isolado em body.ws-login-exact-mode:not(#ws-exact-specificity-132). Não altera POST, CSRF, sessão nem autenticação.
+ * Imagem de referência do próprio usuário, usada SEM redesenho.
+ */
+html:has(body.ws-login-exact-mode:not(#ws-exact-specificity-132)){background:#18002b!important;overflow:auto!important}
+html body.ws-login-exact-mode:not(#ws-exact-specificity-132){
+  margin:0!important;padding:0!important;min-width:0!important;
+  width:100%!important;min-height:100dvh!important;height:100dvh!important;
+  overflow:hidden!important;display:grid!important;place-items:center!important;
+  background:linear-gradient(110deg,#32004d,#160028 53%,#3c0353)!important;
+  font-family:Inter,Arial,sans-serif!important;color:#fff!important;
+}
+body.ws-login-exact-mode:not(#ws-exact-specificity-132) :is(.ws-auth-media,.ws-login-intro,.ws-login-welcome,
+ .login-shell::before,.login-shell::after,.ws-r5-access-title){display:none!important}
+body.ws-login-exact-mode:not(#ws-exact-specificity-132) .login-shell{
+  display:block!important;position:relative!important;flex:none!important;
+  width:min(100vw,200vh)!important;
+  height:min(100vh,50vw)!important;
+  min-height:0!important;max-height:none!important;max-width:none!important;
+  margin:0 auto!important;padding:0!important;gap:0!important;
+  aspect-ratio:2/1!important;overflow:visible!important;
+  background-image:url('/assets/img/ws-login-reference.png')!important;
+  background-repeat:no-repeat!important;background-position:center!important;
+  background-size:100% 100%!important;
+  box-shadow:none!important;border:0!important;
+}
+body.ws-login-exact-mode:not(#ws-exact-specificity-132) main.login-card{
+  position:absolute!important;left:55.1%!important;top:37.2%!important;
+  width:32.85%!important;max-width:none!important;min-width:0!important;
+  height:49%!important;min-height:0!important;max-height:none!important;
+  margin:0!important;padding:0!important;border:0!important;border-radius:0!important;
+  transform:none!important;overflow:visible!important;flex:none!important;
+  background:transparent!important;box-shadow:none!important;filter:none!important;
+  display:block!important;
+}
+body.ws-login-exact-mode:not(#ws-exact-specificity-132) .login-card .login-form{
+  display:block!important;position:absolute!important;inset:0!important;
+  width:100%!important;height:100%!important;min-height:0!important;
+  margin:0!important;padding:0!important;background:transparent!important;
+  box-shadow:none!important;border:0!important;overflow:visible!important;
+}
+body.ws-login-exact-mode:not(#ws-exact-specificity-132) .login-card .login-form>label:not(.verified-box){
+  position:absolute!important;left:0!important;width:100%!important;
+  display:block!important;margin:0!important;padding:0!important;
+  height:15.4%!important;min-height:0!important;
+}
+body.ws-login-exact-mode:not(#ws-exact-specificity-132) .login-form>label:not(.verified-box):first-of-type{top:0!important}
+body.ws-login-exact-mode:not(#ws-exact-specificity-132) .login-form>label:not(.verified-box):nth-of-type(2){top:19.8%!important}
+body.ws-login-exact-mode:not(#ws-exact-specificity-132) .login-form>label:not(.verified-box)>span:not(.label-row),
+body.ws-login-exact-mode:not(#ws-exact-specificity-132) .login-form .label-row>span,
+body.ws-login-exact-mode:not(#ws-exact-specificity-132) .login-form>.show-password-text{
+  position:absolute!important;width:1px!important;height:1px!important;margin:0!important;
+  padding:0!important;overflow:hidden!important;clip-path:inset(50%)!important;
+}
+body.ws-login-exact-mode:not(#ws-exact-specificity-132) .login-form :is(input[name="login"],input[name="password"]){
+  display:block!important;box-sizing:border-box!important;position:relative!important;
+  width:100%!important;height:100%!important;min-height:0!important;
+  padding:0 9.5% 0 19.0%!important;margin:0!important;
+  background:linear-gradient(95deg,rgba(54,25,73,.99),rgba(67,31,78,.98))!important;
+  border:1px solid #bb54e2!important;border-radius:999px!important;
+  box-shadow:none!important;color:#fff!important;
+  font:400 clamp(13px,1.62vw,29px)/1.1 Inter,Arial,sans-serif!important;
+  text-align:left!important;outline:0!important;
+}
+body.ws-login-exact-mode:not(#ws-exact-specificity-132) .login-form :is(input[name="login"],input[name="password"])::placeholder{
+  opacity:1!important;color:#e6d6f0!important;
+}
+body.ws-login-exact-mode:not(#ws-exact-specificity-132) .login-form :is(input[name="login"],input[name="password"]):focus-visible{
+  outline:2px solid #ffd400!important;outline-offset:2px!important;
+}
+body.ws-login-exact-mode:not(#ws-exact-specificity-132) .login-form>label:first-of-type::before{
+  content:'\f007';font-family:'Font Awesome 6 Free';font-weight:400;
+  position:absolute;z-index:3;left:4.8%;top:50%;transform:translateY(-50%);
+  color:#d65cf5;font-size:clamp(17px,2.1vw,35px);pointer-events:none;
+}
+body.ws-login-exact-mode:not(#ws-exact-specificity-132) .login-form>label:nth-of-type(2)::before{
+  content:'\f023';font-family:'Font Awesome 6 Free';font-weight:900;
+  position:absolute;z-index:3;left:5.0%;top:50%;transform:translateY(-50%);
+  color:#d65cf5;font-size:clamp(17px,1.9vw,32px);pointer-events:none;
+}
+body.ws-login-exact-mode:not(#ws-exact-specificity-132) .login-form .password-control{
+  height:100%!important;position:relative!important;width:100%!important;
+  margin:0!important;padding:0!important;border:0!important;
+}
+body.ws-login-exact-mode:not(#ws-exact-specificity-132) .login-form .password-control .toggle-password:not(.show-password-text){
+  position:absolute!important;right:2.2%!important;top:50%!important;transform:translateY(-50%)!important;
+  display:grid!important;place-items:center!important;
+  width:9%!important;height:76%!important;padding:0!important;margin:0!important;
+  font-size:clamp(14px,1.8vw,31px)!important;color:#fff!important;
+  background:transparent!important;border:0!important;box-shadow:none!important;
+}
+body.ws-login-exact-mode:not(#ws-exact-specificity-132) .login-form .label-row a{
+  position:absolute!important;right:0!important;top:118%!important;
+  width:auto!important;white-space:nowrap!important;
+  color:#d85afa!important;font:600 clamp(12px,1.5vw,27px)/1.2 Inter,Arial,sans-serif!important;
+  text-decoration:none!important;z-index:3!important;
+}
+body.ws-login-exact-mode:not(#ws-exact-specificity-132) .login-form .label-row a:hover{text-decoration:underline!important}
+body.ws-login-exact-mode:not(#ws-exact-specificity-132) .login-form .verified-box{
+  position:absolute!important;left:2.8%!important;top:47.7%!important;
+  height:10%!important;display:flex!important;gap:2.4%!important;
+  align-items:center!important;width:96%!important;
+  margin:0!important;padding:0!important;color:#fff!important;
+  background:transparent!important;border:none!important;
+  font:400 clamp(13px,1.56vw,27px)/1.1 Inter,Arial,sans-serif!important;
+}
+body.ws-login-exact-mode:not(#ws-exact-specificity-132) .login-form .verified-box input{
+  position:static!important;display:block!important;appearance:auto!important;
+  flex:none!important;transform:none!important;
+  width:clamp(15px,2.15vw,38px)!important;height:clamp(15px,2.15vw,38px)!important;
+  padding:0!important;margin:0!important;accent-color:#8400ff!important;
+  box-shadow:none!important;cursor:pointer!important;
+}
+body.ws-login-exact-mode:not(#ws-exact-specificity-132) .login-form .verified-box span{
+  display:inline!important;width:auto!important;height:auto!important;position:static!important;
+  overflow:visible!important;clip-path:none!important;
+  color:#fff!important;background:transparent!important;font:inherit!important;
+}
+body.ws-login-exact-mode:not(#ws-exact-specificity-132) .login-form .continue-btn{
+  position:absolute!important;left:0!important;top:62.7%!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  gap:4%!important;width:100%!important;height:19.7%!important;min-height:0!important;
+  padding:0!important;margin:0!important;
+  border:1px solid #ffd243!important;border-radius:999px!important;
+  color:#fff!important;font:800 clamp(16px,2.28vw,40px)/1 Inter,Arial,sans-serif!important;
+  background:linear-gradient(95deg,#7100f9 0%,#d000d5 55%,#ff9d00 100%)!important;
+  box-shadow:none!important;cursor:pointer!important;
+}
+body.ws-login-exact-mode:not(#ws-exact-specificity-132) .login-form .continue-btn:hover{filter:brightness(1.08)!important}
+body.ws-login-exact-mode:not(#ws-exact-specificity-132) .login-form .continue-btn:focus-visible,
+body.ws-login-exact-mode:not(#ws-exact-specificity-132) .login-form .toggle-password:focus-visible{
+  outline:2px solid #fff!important;outline-offset:3px!important;
+}
+body.ws-login-exact-mode:not(#ws-exact-specificity-132) .login-form .continue-btn i{font-size:80%!important}
+body.ws-login-exact-mode:not(#ws-exact-specificity-132) .login-foot{
+  position:absolute!important;left:0!important;top:86.2%!important;
+  width:100%!important;margin:0!important;padding:0!important;
+  background:transparent!important;border:0!important;box-shadow:none!important;
+  text-align:center!important;
+}
+body.ws-login-exact-mode:not(#ws-exact-specificity-132) .login-foot :is(>small,>span){display:none!important}
+body.ws-login-exact-mode:not(#ws-exact-specificity-132) .login-foot .ws-r5-signup-link{
+  display:block!important;margin:0!important;padding:0!important;
+  font-size:0!important;background:transparent!important;
+}
+body.ws-login-exact-mode:not(#ws-exact-specificity-132) .login-foot .ws-r5-signup-link a{
+  display:inline-block!important;color:#fff!important;
+  text-decoration:none!important;font:800 clamp(16px,2.15vw,38px)/1.2 Inter,Arial,sans-serif!important;
+}
+body.ws-login-exact-mode:not(#ws-exact-specificity-132) .login-foot .ws-r5-signup-link a:hover{text-decoration:underline!important}
+body.ws-login-exact-mode:not(#ws-exact-specificity-132) .login-alert{
+  position:absolute!important;z-index:8!important;left:0!important;right:0!important;top:-17%!important;
+  padding:.4em .6em!important;border-radius:10px!important;
+  font-size:clamp(11px,1vw,17px)!important;line-height:1.3!important;
+  color:#fff!important;background:rgba(135,16,65,.96)!important;border:1px solid #ee6c9d!important;
+}
+body.ws-login-exact-mode:not(#ws-exact-specificity-132) .login-alert.maintenance-alert,
+body.ws-login-exact-mode:not(#ws-exact-specificity-132) .login-alert.warning-alert,
+body.ws-login-exact-mode:not(#ws-exact-specificity-132) .login-alert.setup-alert{background:rgba(87,44,10,.98)!important}
+@media(max-width:900px){
+ html:has(body.ws-login-exact-mode:not(#ws-exact-specificity-132)){overflow:auto!important}
+ body.ws-login-exact-mode:not(#ws-exact-specificity-132){height:auto!important;min-height:100dvh!important;
+   overflow-y:auto!important;display:flex!important;justify-content:center!important;align-items:center!important;
+   padding:20px 12px!important;box-sizing:border-box!important;
+   background:linear-gradient(150deg,#240041ee,#450070d9),url('/assets/img/ws-login-reference.png') center/cover!important;
+ }
+ body.ws-login-exact-mode:not(#ws-exact-specificity-132) .login-shell{width:100%!important;height:auto!important;min-height:660px!important;
+   max-width:480px!important;aspect-ratio:auto!important;display:flex!important;
+   flex-direction:column!important;align-items:center!important;
+   overflow:visible!important;background:none!important;margin:0!important;
+ }
+ body.ws-login-exact-mode:not(#ws-exact-specificity-132) main.login-card{
+   position:relative!important;top:auto!important;left:auto!important;
+   display:block!important;flex:none!important;width:100%!important;max-width:480px!important;
+   height:640px!important;min-height:0!important;margin:0!important;padding:0!important;
+   border:2px solid #e73aff!important;border-radius:30px!important;
+   box-shadow:0 0 22px #ff38b060!important;
+   background:linear-gradient(140deg,#1c0630 0%,#34094c 100%)!important;
+ }
+ body.ws-login-exact-mode:not(#ws-exact-specificity-132) .login-card::before{
+   content:'';display:block!important;position:absolute!important;
+   left:9%!important;top:20px!important;width:82%!important;height:182px!important;
+   background:url('/assets/img/ws-login-logo-reference.png') center/contain no-repeat!important;
+ }
+ body.ws-login-exact-mode:not(#ws-exact-specificity-132) .login-card .login-form{inset:217px 7% auto 7%!important;
+   width:86%!important;height:340px!important;
+ }
+ body.ws-login-exact-mode:not(#ws-exact-specificity-132) .login-form>label:not(.verified-box){height:56px!important}
+ body.ws-login-exact-mode:not(#ws-exact-specificity-132) .login-form>label:not(.verified-box):nth-of-type(2){top:75px!important}
+ body.ws-login-exact-mode:not(#ws-exact-specificity-132) .login-form :is(input[name="login"],input[name="password"]){font-size:17px!important}
+ body.ws-login-exact-mode:not(#ws-exact-specificity-132) .login-form .verified-box{top:176px!important;font-size:18px!important}
+ body.ws-login-exact-mode:not(#ws-exact-specificity-132) .login-form .verified-box input{width:24px!important;height:24px!important}
+ body.ws-login-exact-mode:not(#ws-exact-specificity-132) .login-form .label-row a{top:135%!important;font-size:15px!important}
+ body.ws-login-exact-mode:not(#ws-exact-specificity-132) .login-form .continue-btn{top:233px!important;height:65px!important;font-size:25px!important}
+ body.ws-login-exact-mode:not(#ws-exact-specificity-132) .login-form .continue-btn i{font-size:20px!important}
+ body.ws-login-exact-mode:not(#ws-exact-specificity-132) .login-foot{top:570px!important}
+ body.ws-login-exact-mode:not(#ws-exact-specificity-132) .login-foot .ws-r5-signup-link a{font-size:25px!important}
+ body.ws-login-exact-mode:not(#ws-exact-specificity-132) .login-alert{top:176px!important;left:7%!important;width:86%!important;box-sizing:border-box!important}
+}

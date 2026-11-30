@@ -1,0 +1,34 @@
+/* WEBSTREAM V3 - overrides independentes, navy/gold/light, sem alterar APIs */
+:root{--ws3-navy:#102b52;--ws3-yellow:#efbd32;--ws3-white:#fff;--ws3-ink:#143052}
+.ws-news-page{padding:26px 12px 54px;max-width:980px;margin:0 auto;color:var(--ws3-ink)}
+.ws-news-heading{padding:24px 28px;border-radius:20px;background:linear-gradient(120deg,#0b2346,#194777);color:white;margin-bottom:24px}
+.ws-news-heading h1{font-size:clamp(24px,3.5vw,36px);margin:7px 0 6px;color:white}
+.ws-news-heading p{color:#dce9fa;margin:0}
+.ws-news-item{background:#fff;color:#173353;border:1px solid #dce5ef;border-left:4px solid var(--ws3-yellow);padding:22px 25px;border-radius:14px;margin:16px 0;box-shadow:0 7px 25px #0e274212}
+.ws-news-item small{color:#526a87}
+.ws-news-item h2{font-size:21px;margin:10px 0;color:#0d2c55}
+.ws-news-item p{white-space:normal;line-height:1.65;color:#35526f}
+.ws-news-footer{display:flex;justify-content:center;gap:12px;align-items:center;padding:18px 0 30px;margin:10px 0 0}
+.ws-news-footer a{color:#d2ad46;font-weight:750;text-decoration:underline;text-underline-offset:4px}
+.ws-news-popup[hidden]{display:none!important}
+.ws-news-popup{position:fixed;inset:0;background:rgba(1,15,36,.66);z-index:99997;display:grid;place-items:center;padding:18px}
+.ws-news-popup-content{width:min(480px,100%);max-height:85vh;overflow:auto;background:#fff;color:#153352;border-top:6px solid var(--ws3-yellow);border-radius:18px;padding:25px;box-shadow:0 25px 70px #0005}
+.ws-news-popup-content h2{color:#0c2c57;font-size:24px;margin:8px 0}
+.ws-news-popup-content p{color:#334c68;line-height:1.6;white-space:pre-wrap}
+.ws-news-popup-actions{display:flex;gap:10px;justify-content:flex-end;align-items:center;margin-top:17px}
+.ws-news-popup-actions button{padding:10px 18px;border-radius:9px;border:0;background:#173b69;color:#fff;cursor:pointer;font-weight:700}
+.ws-news-popup-actions a{color:#173b69;font-weight:700}
+/* Melhora a leitura nos formulários quando o tema claro está ativo. */
+html[data-ws-theme="light"] .settings-card,html[data-ws-theme="light"] .clients-card{color:#183353}
+html[data-ws-theme="light"] .settings-card input,html[data-ws-theme="light"] .settings-card select{color:#173353}
+/* Login sem rolagem horizontal acidental. Altura permite rolagem vertical em telas pequenas. */
+body.login-page{max-width:100vw;overflow-x:hidden;min-height:100dvh}
+body.login-page *,body.login-page *::before,body.login-page *::after{box-sizing:border-box}
+/* Teste Rápido: aparência clara (inclusive quando a preferência global é escura). */
+body .dashboard-grid #teste-rapido.quick-test-card{background:#fff!important;border:1px solid #d8e4f0!important;border-radius:18px!important;color:#163659!important;box-shadow:0 12px 32px #0e2f531c!important}
+body .dashboard-grid #teste-rapido .card-title{font-size:21px!important;color:#11345c!important}
+body .dashboard-grid #teste-rapido .quick-test-intro,body .dashboard-grid #teste-rapido .quick-label{color:#526c89!important}
+body .dashboard-grid #teste-rapido .quick-item:not(.quick-test-generate){background:#eff5fc!important;border:1px solid #d8e5f1!important;color:#14395f!important}
+body .dashboard-grid #teste-rapido .quick-test-generate{background:#ffcc25!important;color:#153351!important;border:1px solid #e5b720!important;box-shadow:0 5px 14px #8d6a1b21!important}
+body .dashboard-grid #teste-rapido .quick-test-generate :is(span,i,strong){color:#163659!important}
+body .dashboard-grid #teste-rapido .quick-test-generate:hover:not(:disabled){background:#ffe177!important}

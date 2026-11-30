@@ -1,0 +1,11 @@
+(()=>{
+ const root=document.querySelector('.trial-page');if(!root)return;
+ const modal=document.getElementById('trialModal');if(!modal)return;
+ const form=document.getElementById('trialForm');const title=document.getElementById('trialModalTitle');
+ const localValue=v=>{if(!v)return'';return v.replace(' ','T').slice(0,16)};
+ const request=async fd=>{const token=String(fd.get('csrf')||fd.get('_csrf')||root.dataset.csrf||'');if(token){fd.set('csrf',token);fd.set('_csrf',token)}if(window.PanelAPI)return PanelAPI.request('bloqueio-teste-api.php',{method:'POST',body:fd});const r=await fetch('bloqueio-teste-api.php',{method:'POST',body:fd,credentials:'same-origin',cache:'no-store'});const text=await r.text();let j={};try{j=JSON.parse(text)}catch(_){}if(!r.ok||!j.ok)throw new Error(j.error||text.replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim().slice(0,500)||`Erro HTTP ${r.status}`);return j};
+ const open=(row=null)=>{form.reset();form.elements.id.value=row?.id||0;form.elements.reason.value=row?.reason||'';form.elements.block_from.value=localValue(row?.block_from);form.elements.block_until.value=localValue(row?.block_until);title.textContent=row?'Editar':'Adicionar';modal.hidden=false;};
+ const close=()=>modal.hidden=true;root.querySelector('.trial-add')?.addEventListener('click',()=>open());document.querySelectorAll('.trial-close,.trial-cancel').forEach(b=>b.addEventListener('click',close));modal.addEventListener('click',e=>{if(e.target===modal)close()});
+ document.querySelectorAll('.trial-table tr[data-rule]').forEach(tr=>{let row={};try{row=JSON.parse(tr.dataset.rule||'{}')}catch(e){}tr.querySelector('.edit')?.addEventListener('click',()=>open(row));tr.querySelector('.delete')?.addEventListener('click',async()=>{if(!confirm('Excluir esta regra de bloqueio?'))return;const fd=new FormData();fd.set('csrf',root.dataset.csrf||'');fd.set('action','delete');fd.set('id',row.id||0);try{await request(fd);location.reload()}catch(err){alert(err.message||'Não foi possível excluir.')}})});
+ form.addEventListener('submit',async e=>{e.preventDefault();const submit=form.querySelector('[type=submit]');if(submit?.disabled)return;if(submit)submit.disabled=true;try{await request(new FormData(form));location.reload()}catch(err){alert(err.message||'Erro ao salvar.')}finally{if(submit)submit.disabled=false}})
+})();

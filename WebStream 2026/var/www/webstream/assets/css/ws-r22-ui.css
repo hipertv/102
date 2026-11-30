@@ -1,0 +1,9 @@
+/* WebStream R22: brand navigation + readable connection guide */
+.sidebar,.sidebar-head,.sidebar-scroll,.ws-admin-sidebar,#ws12AdminMenu,.mobile-bottom-nav,.server-actions-menu{background:#071a33!important;color:#f4f7ff!important}
+.sidebar a,.ws-admin-sidebar a,#ws12AdminMenu a,.server-actions-menu button{color:#e7efff!important}
+.sidebar a.active,.ws-admin-sidebar a.active,#ws12AdminMenu a.active{background:#ffde18!important;color:#071a33!important}
+.sidebar a:hover,.ws-admin-sidebar a:hover,.server-actions-menu button:hover{background:#18365c!important;color:white!important}
+.server-actions-menu button:disabled{opacity:.4;cursor:not-allowed}
+.ws-mp-guide{padding:20px;background:#f1f6fc;border:1px solid #c9d9ec;border-radius:14px;color:#18304d;font-size:14px;line-height:1.7;margin:18px 0}
+.ws-mp-guide h4{margin:0 0 12px;color:#071a33;font-size:18px}.ws-mp-guide ol{padding-left:22px}.ws-mp-guide li{margin:10px 0}.ws-mp-guide code{display:block;overflow-wrap:anywhere;white-space:normal;background:#fff;padding:10px;color:#071a33}.ws-mp-guide a{color:#1256a0;text-decoration:underline}
+.ws-gateway-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,350px),1fr))!important}

@@ -1,0 +1,44 @@
+{
+  "format": 1,
+  "r7_code_only": true,
+  "dependencies": {
+    "includes/finance.php": "ab91fb26a5e3b0c0a0f2d78429a86c76d982c6a4c4569cd6b0ae556adf9c17dd",
+    "clientes_api.php": "fb773b428a664e7e5cf557512c71eabcbe1323922038c01ea87fcf8d96644767",
+    "tools/ws-worker.php": "09f6560284aa84d0b8afe48b92523c291e90ba93aa97de9346258b3654f887b8",
+    "includes/panel_db.php": "a173014cd432ea3df657303c0e394c129b71fa6fc45bcc08c3257b08b87ec907",
+    "includes/xuione_api.php": "2cd4ec4be6e7191550d61d62b367b53ef7531c2d30b8a57d6ae62ff1d23cebc9",
+    "includes/ws_renew_xui.php": "038d871f08987b54e6ae087c0936b1c30d07095b892568ece6fcaf5af13f06af",
+    "includes/ws_r71_transport.php": "8da84fd7d7082b004c696eb0a5c1495f62c49522510e057107568970739ed7b1",
+    "includes/ws_r7_review.php": "2dddf6de344a338840d6fd9c6fcf25e940c6acd7db12db45eeef00845f7c6563"
+  },
+  "files": [
+    {
+      "path": "includes/ws_renew_r7.php",
+      "old": "2ac8d6118577ff5fb8a31c27429fba65f470108354705e06a5831e67fd46cebb",
+      "new": "2f30bbb1971ad14792abd1c43f5814e0a34f7f7866752077c92f380769cd709a",
+      "artifact": "alteracoes/includes/ws_renew_r7.php.patch",
+      "sha256": "c345601bb79787e69522c9c31d079b995e81cb9db4e1388c992e616f32f3105c"
+    },
+    {
+      "path": "includes/ws_renew_intent.php",
+      "old": "af1f4f41393a608ba688ffcd812773fb7f85defdda556958ee7dd8d2e56a9231",
+      "new": "85a9f52d5df4e80dc38d4ef31a09eb6d7e7dc71ac448eef6a04c0f78112a39cc",
+      "artifact": "alteracoes/includes/ws_renew_intent.php.patch",
+      "sha256": "3c9a6e07667d12978944b851a694cf17c6b4493ea203c4dfed9d12085127f888"
+    },
+    {
+      "path": "includes/ws_r7_lab.php",
+      "old": "0f0c075ed93fe01a2b8ca436d4060f2a713f8ac222ea50011c700bd4204995e1",
+      "new": "1d8836afdcbd17faf12e027202c2a7f4262d02f6d3271ff139cd924f6de609d3",
+      "artifact": "alteracoes/includes/ws_r7_lab.php.patch",
+      "sha256": "540bf31b0297215587305826655e550118a83b91db3ff18350a25fd05b72d35e"
+    },
+    {
+      "path": "tools/ws-renew-r7.php",
+      "old": "1ca14c9c833f07d2d48cc4f79d73d667e7a040ee54192a5bf8743f875ea2f11d",
+      "new": "d51e8e65b5c649ad5c12f473d3d477cf02f67f7ce1ea0e6f9366eb2a04b6bf75",
+      "artifact": "alteracoes/tools/ws-renew-r7.php.patch",
+      "sha256": "4ecd5b99135e89201c2a43bf42a235825bf68f2566fc41079af900f09a16522e"
+    }
+  ]
+}

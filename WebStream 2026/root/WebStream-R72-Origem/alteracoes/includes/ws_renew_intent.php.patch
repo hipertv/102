@@ -1,0 +1,18 @@
+--- a/includes/ws_renew_intent.php
++++ b/includes/ws_renew_intent.php
+@@ -256,12 +256,12 @@
+     if ($base<=0 || $line['is_trial'] !== (int)$client['is_test'] || $line['max_connections'] < 1
+         || $line['max_connections'] !== (int)$client['connections']
+         || !$source || (int)$source['is_test'] !== (int)$client['is_test'] || (int)$source['tenant_id'] !== (int)$client['tenant_id']
+-        || (int)$source['server_id'] !== (int)$server['id'] || $line['package_id'] === ''
+-        || $line['package_id'] !== (string)$source['remote_package_id']) {
++        || (int)$source['server_id'] !== (int)$server['id']
++        || !wsR72OriginMatches($line,(string)$source['remote_package_id'],$kind)) {
+         throw new RuntimeException('Vencimento, tipo, conexões ou pacote de origem sem confirmação no XUI.');
+     }
+     if ($line['disabled']===null || empty($line['row']['member_id'])) throw new RuntimeException('Estado ou titular da linha incompleto.');
+-    if ($managed) wsR7AccessProof($line);
++    if ($managed) wsR7AccessProof($line,null,$kind==='convert');
+     $target = wsRenewTarget($client,$server,$plan,$line,$actor,$price,$order);
+     $fromNow = $action === 'change_plan' || ($line['is_trial'] && !$target['trial']);
+     $expiry = wsRenewExpiry($server,$plan,$fromNow ? 0 : $base,panelSettingBool('clients.expiry_at_2359',true));

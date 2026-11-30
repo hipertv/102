@@ -1,0 +1,38 @@
+--- a/includes/ws_renew_r7.php
++++ b/includes/ws_renew_r7.php
+@@ -110,11 +110,33 @@
+     }
+ }
+ 
+-function wsR7AccessProof(array $line,?array $target=null): void
++// Missing is not proof of an actual package. Certify this exact origin separately.
++// Only blank/null/absent or explicit zero are accepted; malformed aliases are rejected.
++function wsR72UnassignedTrial(array $line): bool
++{
++    if (($line['is_trial'] ?? null)!==1 || !in_array($line['package_id'] ?? null,['','0'],true)
++        || !is_array($line['row'] ?? null)) return false;
++    foreach (['package_id','package'] as $key) {
++        if (array_key_exists($key,$line['row'])
++            && !in_array($line['row'][$key],[null,'',0,'0'],true)) return false;
++    }
++    return true;
++}
++
++function wsR72OriginMatches(array $line,string $sourcePackage,string $kind): bool
++{
++    $actual=$line['package_id'] ?? '';
++    if (is_string($actual) && ctype_digit($actual) && (int)$actual>0) return $actual===$sourcePackage;
++    return $kind==='convert' && wsR72UnassignedTrial($line);
++}
++
++function wsR7AccessProof(array $line,?array $target=null,bool $allowUnassignedTrial=false): void
+ {
+     $row=$line['row'];
+     if ($line['disabled']===null || $line['is_trial']===null || $line['password']===''
+-        || $line['package_id']==='' || $line['max_connections']<1) {
++        || ((!ctype_digit($line['package_id']) || (int)$line['package_id']<1)
++            && !($target===null && $allowUnassignedTrial && wsR72UnassignedTrial($line)))
++        || $line['max_connections']<1) {
+         throw new RuntimeException('Resposta get_line sem estado completo de acesso.');
+     }
+     foreach (['allowed_ips','allowed_ua'] as $field) {

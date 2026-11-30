@@ -1,0 +1,202 @@
+/* WEBSTREAM MEGA 2026 — scoped presentation only.
+   Never hides permission gates, modals or action handlers. No fabricated metrics. */
+:root{
+ --ws-mega-blue:#075ae0;--ws-mega-blue-2:#007cf7;--ws-mega-deep:#061f54;
+ --ws-mega-ink:#11274b;--ws-mega-soft:#f1f6ff;--ws-mega-muted:#59708f;
+ --ws-mega-yellow:#ffcd19;--ws-mega-edge:#d7e6f8;
+ --ws-mega-lift:0 7px 22px rgba(9,60,142,.075);
+ --ws-mega-lift-xl:0 15px 40px rgba(9,60,142,.115)
+}
+html:not([data-ws-theme=dark]){
+ --bg:#f4f8ff;--bg2:#eef4ff;--panel:#fff;--panel-soft:#f6faff;
+ --panel-hover:#e9f2ff;--line:#d9e7fa;--line-soft:#eaf2ff;
+ --text:#142a4d;--muted:#607998;--muted-2:#7c92ae;
+ --blue:#075ae0;--blue-2:#0054c7;--yellow:#b78100;--purple:#4d56d4;
+ --ws-accent:#ffcf20;--sidebar:#061b48;--ws-shadow:var(--ws-mega-lift)
+}
+html[data-ws-theme=dark]{
+ --bg:#09162b;--bg2:#0d203b;--panel:#132943;--panel-soft:#173450;
+ --panel-hover:#1c4265;--line:#315471;--line-soft:#244963;
+ --text:#f0f6ff;--muted:#b6cce3;--muted-2:#9bb4d0;
+ --blue:#81bbff;--blue-2:#bfd8ff;--yellow:#ffd54a;--ws-accent:#ffd024;
+ --ws-mega-ink:#eaf3ff;--ws-mega-muted:#bdd2ed;--ws-mega-edge:#284561
+}
+body{letter-spacing:-.012em;background:var(--bg)!important;color:var(--text)!important}
+body :is(button,a,input,select,textarea):focus-visible{outline:3px solid #59a8ff!important;outline-offset:2px!important}
+body .app-shell{background:var(--bg)!important}
+body .sidebar{background:linear-gradient(180deg,#081b46 0%,#082860 56%,#071e48 100%)!important;border-right:1px solid #244c81!important;box-shadow:9px 0 35px rgba(5,31,75,.12)}
+body .sidebar-head{background:transparent!important}
+body .sidebar .menu-link{border:1px solid transparent;border-radius:13px!important;min-height:42px!important;transition:background .17s,border-color .17s,transform .17s}
+body .sidebar .menu-link:hover{background:#ffffff16!important;border-color:#ffffff1b!important;transform:translateX(2px)}
+body .sidebar .menu-link.active{background:linear-gradient(110deg,#ffd63c,#f5bf14)!important;color:#071f4c!important;box-shadow:0 6px 16px #0003!important}
+body .sidebar .menu-group-title{color:#9abbeb!important;font-weight:800!important;letter-spacing:1.15px!important}
+body .sidebar .sidebar-search input,body .sidebar .menu-search input{background:#ffffff10!important;border:1px solid #4670a14b!important;color:#fff!important}
+body .sidebar .menu-search input::placeholder{color:#c0d8f3!important}
+body .topbar{background:rgba(255,255,255,.96)!important;border-bottom:1px solid #d5e5f9!important;box-shadow:0 3px 18px rgba(14,58,108,.04)!important;backdrop-filter:blur(14px)}
+html[data-ws-theme=dark] body .topbar{background:rgba(14,35,60,.97)!important;border-color:var(--line)!important}
+body .topbar h1{font-size:clamp(18px,2vw,25px)!important;letter-spacing:-.035em!important;font-weight:850!important;color:var(--text)!important}
+body .topbar .top-action{border:1px solid var(--line)!important;background:var(--panel)!important;color:var(--blue)!important;border-radius:12px!important;box-shadow:0 2px 10px rgba(14,78,164,.05)}
+body .topbar .top-action:hover{background:var(--panel-hover)!important;border-color:#72b5ff!important}
+body .topbar .ws-connection-badge[data-state=open]{background:#009e64!important;color:#fff!important;border:0!important}
+body .app-content{background:var(--bg)!important;min-width:0!important}
+body .app-content>section{max-width:none;margin-left:auto;margin-right:auto;padding:16px clamp(13px,2.1vw,30px) 55px!important}
+body .app-content>section :is(table,.table-responsive){font-variant-numeric:tabular-nums}
+body .app-content :is(h1,h2,h3,strong){text-wrap:pretty}
+body .app-content :is(button,.btn-primary,.btn-secondary,[class*="-btn"]){transition:background-color .18s,border-color .18s,box-shadow .18s,transform .18s}
+body .app-content button:hover:not(:disabled){filter:brightness(1.025)}
+body .app-content :is(input,select,textarea){max-width:100%;accent-color:#0b69db}
+body .app-content :is(input,select,textarea):not([type=checkbox]):not([type=radio]){border-radius:11px}
+body .app-content :is(.panel-card,.clients-card,.credit-admin-card,.credit-purchase-card,.credit-orders-card,.ws-card,.analytics-card,.settings-card,.support-card,.finance-card,.plan-card,.reseller-card,.server-card,.monthly-card,.tool-card,.notice-card,.stat-card,.ticket-card){border-radius:19px!important;box-shadow:var(--ws-mega-lift)!important}
+body .app-content :is(.panel-card,.clients-card,.ws-card,.settings-card,.support-card,.finance-card,.plan-card,.reseller-card,.monthly-card,.tool-card){border-color:var(--line)!important}
+body .app-content :is(table){width:100%;border-collapse:separate;border-spacing:0}
+body .app-content :is(table th){font-weight:800;letter-spacing:.045em}
+body .app-content :is(table tbody tr){transition:background-color .15s}
+body .app-content :is(table tbody tr:hover){background:rgba(24,117,234,.038)}
+body .app-content :is(button.btn-primary,.btn-primary,.client-primary-btn,.clients-add-btn,.credit-add-btn){border:0!important;background:linear-gradient(115deg,#075ce6,#0a8ef5)!important;color:#fff!important;box-shadow:0 7px 18px rgba(13,106,227,.18)}
+body .app-content :is(button.btn-primary,.btn-primary,.client-primary-btn,.clients-add-btn,.credit-add-btn):hover:not(:disabled){background:linear-gradient(115deg,#004dbe,#0479dd)!important;box-shadow:0 9px 24px rgba(13,106,227,.24)}
+/* page-specific title banner — one shared visual identity, unique accents */
+body .ws-mega-intro{margin:clamp(15px,2vw,28px) clamp(13px,2.1vw,30px) 0;padding:22px 25px;min-height:120px;border-radius:22px;display:flex;align-items:center;gap:19px;position:relative;overflow:hidden;color:#fff;background:linear-gradient(115deg,#082258 0%,#0748bf 62%,#129cf5 100%);box-shadow:0 12px 28px #0b5ed029}
+body .ws-mega-intro::before,body .ws-mega-intro::after{content:"";position:absolute;pointer-events:none;border-radius:50%;border:1px solid #ffffff25;right:-45px;top:-92px;width:290px;height:250px;transform:rotate(-12deg)}
+body .ws-mega-intro::after{right:65px;top:58px;width:155px;height:155px;border:20px solid #ffffff0b}
+body .ws-mega-intro-mark{width:54px;height:54px;flex:0 0 54px;display:grid;place-items:center;color:#07275b;background:#ffcf20;border:1px solid #ffde69;border-radius:16px;box-shadow:0 7px 17px #001f4225;font-size:23px}
+body .ws-mega-intro-copy{position:relative;z-index:1;min-width:0}
+body .ws-mega-intro-copy small{display:block;color:#bcd9ff;font-size:10px;font-weight:800;letter-spacing:1.4px}
+body .ws-mega-intro-copy small b{color:#ffcf20;margin:0 5px}
+body .ws-mega-intro-copy h2{color:#fff!important;font-size:clamp(21px,2.4vw,29px)!important;line-height:1.12;letter-spacing:-.035em;margin:6px 0 4px;font-weight:900}
+body .ws-mega-intro-copy p{color:#e1eeff!important;margin:0;font-size:12px;max-width:690px}
+body .ws-mega-intro-ornament{margin-left:auto;color:#ffffff45;font-size:78px;line-height:1;transform:rotate(-17deg)}
+body[data-ws-page="comprar_creditos"] .ws-mega-intro,body[data-ws-page="pacote_creditos"] .ws-mega-intro{background:linear-gradient(115deg,#041a42,#05377e 68%,#0870d6)}
+body[data-ws-page="tickets"] .ws-mega-intro,body[data-ws-page="avisos_sistema"] .ws-mega-intro{background:linear-gradient(115deg,#051d4e,#103f9c 66%,#4637ac)}
+body[data-ws-page^="estatisticas_"] .ws-mega-intro,body[data-ws-page^="renovacoes_"] .ws-mega-intro{background:linear-gradient(115deg,#052452,#045eac 68%,#17ade2)}
+body[data-ws-page="ws_whatsapp"] .ws-mega-intro,body[data-ws-page="ws_pagamentos"] .ws-mega-intro{background:linear-gradient(115deg,#08214e,#1162bb 66%,#077d9d)}
+body[data-ws-page="novos_conteudos"] .ws-mega-intro,body[data-ws-page="link_indicacao"] .ws-mega-intro{background:linear-gradient(115deg,#0b2657,#296db6 65%,#4d80dd)}
+body[data-ws-page="perfil"] .ws-mega-intro,body[data-ws-page="sessoes_ativas"] .ws-mega-intro{background:linear-gradient(115deg,#081d47,#0f44a3 70%,#458bcf)}
+/* Dashboard: bright navy/yellow hero, slim compact stat cards, safe static typography */
+body[data-ws-page=dashboard] .dashboard-page{color:var(--text)!important}
+body[data-ws-page=dashboard] .dashboard-toolbar{margin-bottom:11px!important;display:flex!important;justify-content:flex-end!important;gap:9px!important}
+body[data-ws-page=dashboard] .dashboard-grid{gap:18px!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;align-items:start}
+body[data-ws-page=dashboard] .dashboard-grid>.column-stack{gap:17px!important;min-width:0}
+body[data-ws-page=dashboard] .dashboard-grid :is(.panel-card,.chart-card){overflow:hidden;border:1px solid var(--line)!important;background:var(--panel)!important;color:var(--text)!important;box-shadow:var(--ws-mega-lift)!important}
+body[data-ws-page=dashboard] .dashboard-grid :is(.panel-card h2,.panel-card h3,.metric-value strong){color:var(--text)!important}
+body[data-ws-page=dashboard] .dashboard-grid .revenue-card{position:relative;min-height:189px!important;padding:26px 28px!important;display:flex;align-items:center;background:linear-gradient(126deg,#0753ce 0%,#0b67ee 65%,#159fff 100%)!important;color:#fff!important;box-shadow:0 11px 32px #005ce634!important}
+body[data-ws-page=dashboard] .dashboard-grid .revenue-card::before{content:"";position:absolute;border:25px solid #ffffff0b;border-radius:50%;right:-72px;bottom:-114px;width:270px;height:240px;pointer-events:none}
+body[data-ws-page=dashboard] .revenue-card .revenue-amount{color:#fff!important;font-size:clamp(28px,3.7vw,43px)!important;font-weight:950!important}
+body[data-ws-page=dashboard] .revenue-card .revenue-subtitle{color:#e9f2ff!important;max-width:330px;line-height:1.5}
+body[data-ws-page=dashboard] .revenue-card .revenue-icon{background:#ffffff17!important;border:1px solid #ffffff30;color:#ffd526!important;border-radius:18px!important}
+body[data-ws-page=dashboard] #teste-rapido.quick-test-card{min-height:189px!important;padding:25px!important;border:1px solid var(--line)!important;background:linear-gradient(145deg,#ffffff,#eef6ff)!important}
+body[data-ws-page=dashboard] #teste-rapido .card-title{color:#082a63!important;font-size:23px!important;font-weight:900!important;margin-bottom:8px!important}
+body[data-ws-page=dashboard] #teste-rapido .quick-test-intro{font-size:12px!important;color:#56708e!important;line-height:1.55!important}
+body[data-ws-page=dashboard] #teste-rapido .quick-test-generate{border-radius:999px!important;background:linear-gradient(98deg,#ffe32a,#ffc411)!important;color:#0d2b5f!important;font-weight:900!important;min-height:49px!important;box-shadow:0 6px 18px #d9a70020!important}
+body[data-ws-page=dashboard] .server-card{padding:15px 18px!important;background:var(--panel)!important}
+body[data-ws-page=dashboard] .server-row{border-radius:12px!important;background:var(--panel-soft)!important;padding:12px!important;border:1px solid var(--line)!important;margin:6px 0!important}
+body[data-ws-page=dashboard] .server-name{font-weight:850!important;color:var(--blue)!important}
+body[data-ws-page=dashboard] .server-note{color:var(--muted)!important;font-size:11px!important}
+body[data-ws-page=dashboard] .chart-card{min-height:205px!important}
+body[data-ws-page=dashboard] .summary-card{padding:18px 20px!important}
+body[data-ws-page=dashboard] .summary-card h3{font-size:14px!important;font-weight:850!important}
+body[data-ws-page=dashboard] :is(.summary-num,.metric-value strong){font-variant-numeric:tabular-nums;font-weight:900!important}
+body[data-ws-page=dashboard] .summary-grid{gap:8px!important}
+body[data-ws-page=dashboard] .summary-stat{background:var(--panel-soft)!important;border-radius:12px!important;padding:10px!important;border:1px solid var(--line-soft)!important}
+body[data-ws-page=dashboard] .summary-stat .summary-label{color:var(--muted)!important}
+body[data-ws-page=dashboard] .chart-wrap{min-height:145px!important}
+body[data-ws-page=dashboard] .dashboard-test-dialog{border-radius:21px!important;overflow:hidden}
+body[data-ws-page=dashboard] .dashboard-test-head{background:linear-gradient(110deg,#06377b,#0d78e8)!important;color:#fff!important}
+body[data-ws-page=dashboard] .dashboard-test-body{background:#fff!important;color:#16385e!important}
+body[data-ws-page=dashboard] .dashboard-test-body :is(textarea,input){background:#f3f8ff!important;color:#16385e!important;border-color:#bdd6f6!important}
+/* Data-heavy pages: preserve table semantics and JS selectors, improve the visual hierarchy */
+body[data-ws-page=clientes] .clients-card,body[data-ws-page=revendas] .resellers-card,body[data-ws-page=servidores] .servers-card{
+ background:var(--panel)!important;border:1px solid var(--line)!important;box-shadow:var(--ws-mega-lift)!important
+}
+body[data-ws-page=clientes] .clients-filters,body[data-ws-page=revendas] .resellers-filters,body[data-ws-page=servidores] .servers-filters{background:var(--panel-soft)!important;border:1px solid var(--line)!important;border-radius:15px!important;padding:13px!important}
+body[data-ws-page=clientes] .clients-table th,body[data-ws-page=revendas] .resellers-table th,body[data-ws-page=servidores] .servers-table th{background:#edf5ff!important;color:#315580!important;font-size:10px!important}
+body[data-ws-page=clientes] .clients-table td,body[data-ws-page=revendas] .resellers-table td{background:var(--panel)!important;color:var(--text)!important;border-bottom:1px solid var(--line-soft)!important}
+body[data-ws-page=clientes] .client-username{color:#0b59c2!important;font-weight:850!important}
+body[data-ws-page=clientes] .clients-table .client-icon-btn{border-radius:8px!important;box-shadow:0 3px 8px #0a356516!important}
+body[data-ws-page=clientes] .clients-page[data-clients-view=cards] .clients-table{box-shadow:none!important}
+body[data-ws-page=revendas] .resellers-page .reseller-actions button{border-radius:9px!important}
+body[data-ws-page=servidores] .server-form :is(input,select){background:var(--panel)!important}
+body[data-ws-page=planos] .plans-page :is(.plan-card,.plans-table-wrap),body[data-ws-page=planos_preco] .plan-price-page :is(.plan-price-card,.plan-price-table-wrap){background:var(--panel)!important;border:1px solid var(--line)!important;border-radius:18px!important}
+/* Financial pages: broad blue banner, brighter summary stats, real rows only */
+body[data-ws-page^=renovacoes_] :is(.finance-page,.finance-table-card),body[data-ws-page=vendas_creditos] :is(.finance-page,.finance-table-card){border-color:var(--line)!important}
+body[data-ws-page^=renovacoes_] :is(.finance-table-card,.finance-stat,.finance-filter-card),body[data-ws-page=vendas_creditos] :is(.finance-table-card,.finance-stat,.finance-filter-card){background:var(--panel)!important;color:var(--text)!important;box-shadow:var(--ws-mega-lift)!important;border-radius:17px!important}
+body[data-ws-page^=renovacoes_] .finance-table th,body[data-ws-page=vendas_creditos] .finance-table th{background:#edf5ff!important;color:#41648e!important}
+body[data-ws-page^=renovacoes_] .finance-table td,body[data-ws-page=vendas_creditos] .finance-table td{color:var(--text)!important}
+body[data-ws-page^=estatisticas_] .analytics-page :is(.analytics-card,.analytics-panel,.stats-card,.analytics-filters,.analytics-table-wrap){background:var(--panel)!important;color:var(--text)!important;border:1px solid var(--line)!important;border-radius:18px!important;box-shadow:var(--ws-mega-lift)!important}
+body[data-ws-page^=estatisticas_] .analytics-page :is(.metric-card,.summary-card,.stats-item){background:var(--panel-soft)!important;border:1px solid var(--line)!important;border-radius:14px!important}
+/* Extra identity per tool / monthly / settings section, preserving all forms */
+body .app-content :is(.monthly-page,.tool-page,.settings-page,.account-page,.analytics-page,.permissions-page,.playlist-template-page,.trial-page,.new-content-page,.referral-page,.automatic-tests-page){color:var(--text)!important}
+body .app-content :is(.monthly-page,.tool-page,.settings-page,.account-page,.analytics-page,.permissions-page,.playlist-template-page,.trial-page,.new-content-page,.referral-page,.automatic-tests-page) :is(.card,.section-card,.settings-section,.settings-group,.stat-box,.table-card,.data-card,.list-card){background:var(--panel)!important;border-color:var(--line)!important;color:var(--text)!important;border-radius:18px!important;box-shadow:var(--ws-mega-lift)!important}
+body[data-ws-page=teste_automatico_botbot] :is(.automatic-tests-page .auto-server-card,.automatic-tests-page .auto-rules){background:linear-gradient(135deg,var(--panel),var(--panel-soft))!important;border-radius:16px!important;border:1px solid var(--line)!important}
+body[data-ws-page=sessoes_ativas] :is(.account-page .session-box,.account-page .session-item){background:var(--panel-soft)!important;border:1px solid var(--line)!important;border-radius:15px!important}
+body[data-ws-page=perfil] .profile-page :is(.profile-card,.profile-section){background:var(--panel)!important;border-radius:17px!important;border-color:var(--line)!important}
+body[data-ws-page=excluir_massa] .mass-delete-page :is(.mass-delete-card,.mass-select-card){border-color:#ffd3db!important;border-radius:18px!important}
+body[data-ws-page=novos_conteudos] :is(.new-content-page .new-group,.new-content-page .new-content-card){border-radius:15px!important;box-shadow:var(--ws-mega-lift)!important}
+body[data-ws-page=link_indicacao] :is(.referral-page .referral-card,.referral-page .referral-section){border-radius:17px!important;box-shadow:var(--ws-mega-lift)!important}
+/* WhatsApp & payments: readable forms, payment tests visibly distinct */
+body[data-ws-page=ws_whatsapp] .ws-page,body[data-ws-page=ws_pagamentos] .ws-page{max-width:1320px;margin-left:auto;margin-right:auto}
+body[data-ws-page=ws_whatsapp] .ws-card,body[data-ws-page=ws_pagamentos] .ws-card{background:var(--panel)!important;color:var(--text)!important;border:1px solid var(--line)!important;box-shadow:var(--ws-mega-lift)!important;padding:22px!important}
+body[data-ws-page=ws_whatsapp] .ws-page-heading,body[data-ws-page=ws_pagamentos] .ws-page-heading{background:linear-gradient(112deg,#0b2f6e,#0865d0)!important;border-radius:18px!important;padding:22px 25px!important;color:#fff!important;box-shadow:0 12px 30px #0a65db20}
+body[data-ws-page=ws_whatsapp] .ws-page-heading :is(h2,p,.ws-eyebrow),body[data-ws-page=ws_pagamentos] .ws-page-heading :is(h2,p,.ws-eyebrow){color:#fff!important}
+body .ws-mega-test-zone{border-left:5px solid #13b887!important}
+body .ws-mega-test-form{display:grid;gap:14px}
+body .ws-mega-test-form :is(input:not([type=checkbox]),textarea,select){width:100%;background:var(--panel-soft)!important;color:var(--text)!important;border:1px solid var(--line)!important;padding:12px!important;border-radius:10px!important}
+body .ws-mega-consent{display:flex!important;gap:10px;align-items:center;line-height:1.5;font-weight:600;font-size:12px}
+body .ws-mega-consent input{width:18px;height:18px;flex:0 0 18px}
+body .ws-mega-gateway-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+body .ws-mega-gateway-actions .btn-secondary{padding:11px 15px!important;border-radius:11px!important;background:#fff!important;color:#15509d!important;border:1px solid #afcfee!important;font-weight:850!important;cursor:pointer}
+body .ws-mega-gateway-actions .btn-secondary:hover{background:#ecf6ff!important}
+body .ws-page [data-ws-feedback]{font-size:12px;font-weight:750;color:#036d5a}
+body .ws-card :is(h3,strong){color:var(--text)!important}
+body .ws-rule{border:1px solid var(--line)!important;border-radius:14px!important;overflow:hidden;background:var(--panel-soft)!important}
+body .ws-rule summary{cursor:pointer}
+/* Tickets and notices: navy reference with white-on-dark content scoped to their page */
+body[data-ws-page=tickets] .support-page,body[data-ws-page=avisos_sistema] .notices-admin-page{--ws-mega-dark:#071c4a}
+body[data-ws-page=tickets] .support-page :is(.ticket-chat,.ticket-sidebar,.ticket-list,.ticket-empty),body[data-ws-page=avisos_sistema] .notices-admin-page :is(.notice-card,.notices-card,.notice-editor){background:#0c285d!important;border:1px solid #214c8c!important;color:#eff6ff!important;box-shadow:0 8px 26px #0a214324!important}
+body[data-ws-page=tickets] .support-page :is(.ticket-chat h2,.ticket-sidebar h3,.ticket-empty strong),body[data-ws-page=avisos_sistema] .notices-admin-page :is(h2,h3,strong){color:#fff!important}
+body[data-ws-page=tickets] .support-page :is(.ticket-empty p,.ticket-subtitle),body[data-ws-page=avisos_sistema] .notices-admin-page :is(.notice-desc,.notice-help){color:#c1d8f5!important}
+body[data-ws-page=tickets] .support-page input,body[data-ws-page=avisos_sistema] .notices-admin-page :is(input,select,textarea){background:#eff7ff!important;color:#09295d!important;border:1px solid #93b8e8!important}
+/* Buying credits follows the dark glass reference, but without hard-coded packages */
+body[data-ws-page=comprar_creditos] .credit-purchase-page{color:#ebf4ff!important}
+body[data-ws-page=comprar_creditos] .credit-purchase-card{background:linear-gradient(143deg,#061c4a,#0a2b68)!important;border:1px solid #265aa8!important;color:#fff!important;border-radius:20px!important;box-shadow:0 13px 34px #071e4d31!important;min-height:270px!important}
+body[data-ws-page=comprar_creditos] .credit-purchase-card.featured{border:2px solid #ffd22c!important}
+body[data-ws-page=comprar_creditos] .credit-card-head strong{background:#123d85!important;color:#fff!important;border-radius:10px!important;padding:12px!important;font-weight:850!important}
+body[data-ws-page=comprar_creditos] .credit-card-head span{background:#ffffff12!important;color:#d9eaff!important;border-radius:9px!important}
+body[data-ws-page=comprar_creditos] .credit-card-price{border:1px dashed #61aaff!important;background:#0b3472!important;color:#fff!important;border-radius:13px!important}
+body[data-ws-page=comprar_creditos] .credit-card-price strong{color:#ffdb33!important;font-size:26px!important}
+body[data-ws-page=comprar_creditos] .credit-buy-btn{background:linear-gradient(105deg,#ffe342,#ffbf00)!important;color:#072354!important;border-radius:12px!important;font-weight:900!important;min-height:46px!important}
+body[data-ws-page=comprar_creditos] .credit-purchase-empty{background:var(--panel)!important;color:var(--muted)!important;border:1px solid var(--line)!important;border-radius:18px!important}
+body[data-ws-page=comprar_creditos] .credit-purchase-empty strong{color:var(--text)!important}
+body[data-ws-page=comprar_creditos] .credit-orders-card{background:var(--panel)!important;color:var(--text)!important;border:1px solid var(--line)!important}
+body[data-ws-page=pacote_creditos] .credit-admin-card{background:var(--panel)!important;color:var(--text)!important;border:1px solid var(--line)!important;padding:4px!important}
+body[data-ws-page=pacote_creditos] .credit-admin-copy strong{color:var(--text)!important}
+body[data-ws-page=pacote_creditos] .credit-admin-copy span,body[data-ws-page=pacote_creditos] .credit-admin-footer{color:var(--muted)!important}
+body[data-ws-page=pacote_creditos] .credit-package-table th{color:#497299!important;border-bottom:1px solid var(--line)!important}
+body[data-ws-page=pacote_creditos] .credit-package-table td{color:var(--text)!important;border-color:var(--line-soft)!important}
+body[data-ws-page=pacote_creditos] .credit-empty strong{color:var(--text)!important}
+body :is(.credit-modal-dialog,.credit-confirm-dialog){background:var(--panel)!important;color:var(--text)!important;border:1px solid var(--line)!important;border-radius:20px!important}
+body .credit-package-form :is(input,select){background:var(--panel-soft)!important;color:var(--text)!important;border:1px solid var(--line)!important}
+body .credit-total-preview{background:var(--panel-soft)!important;color:var(--text)!important;border-color:var(--line)!important}
+body .credit-total-preview strong{color:var(--text)!important}
+body .credit-confirm-body p{color:var(--muted)!important}
+/* small screens */
+@media (max-width:1200px){body .dashboard-grid{gap:13px!important}body .ws-mega-intro{padding:19px!important}body .ws-mega-intro-ornament{font-size:52px}}
+@media (max-width:900px){
+ body[data-ws-page=dashboard] .dashboard-grid{grid-template-columns:1fr!important}
+ body .ws-mega-intro{margin:14px 13px 0!important;min-height:92px!important;gap:12px!important;padding:17px!important;border-radius:16px!important}
+ body .ws-mega-intro-mark{width:42px;height:42px;flex:0 0 42px;border-radius:12px;font-size:18px}
+ body .ws-mega-intro-ornament{display:none}
+ body .ws-mega-intro-copy h2{font-size:21px!important}
+ body .ws-mega-intro-copy p{font-size:11px!important}
+ body .app-content>section{padding:12px 12px 42px!important}
+ body .ws-mega-gateway-actions{align-items:stretch}
+}
+@media (max-width:540px){
+ body .ws-mega-intro-copy small{font-size:9px!important;letter-spacing:.55px!important}
+ body .ws-mega-intro-copy h2{font-size:18px!important}
+ body .ws-mega-intro-copy p{font-size:10px!important}
+ body .ws-mega-intro-mark{display:none}
+ body .app-content :is(.panel-card,.ws-card,.settings-card){border-radius:14px!important}
+ body[data-ws-page=comprar_creditos] .credit-purchase-grid{grid-template-columns:1fr!important}
+ body[data-ws-page=dashboard] .revenue-card{min-height:145px!important;padding:18px!important}
+ body .ws-mega-gateway-actions button{width:100%}
+}

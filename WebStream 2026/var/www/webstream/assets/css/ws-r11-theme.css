@@ -1,0 +1,125 @@
+/* WEBSTREAM R11 — logo completa e conteúdo escuro na família azul do menu.
+ * Carregar após R9. Rotas, navegação, permissões e dados permanecem existentes. */
+body[data-ws-page] .sidebar .brand-row.ws-brand-row {
+  flex-direction:column;
+  align-items:flex-start;
+  gap:10px;
+  min-height:0;
+}
+body[data-ws-page] .sidebar .brand-logo.ws-brand-identity {
+  display:flex;
+  align-items:center;
+  justify-content:flex-start;
+  gap:10px;
+  width:100%;
+  min-width:0;
+  max-width:100%;
+  height:48px;
+  flex:0 0 auto;
+  margin:0;
+  padding:0;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  overflow:visible;
+}
+body[data-ws-page] .sidebar .brand-logo.ws-brand-identity img {
+  display:block;
+  width:auto;
+  height:auto;
+  max-width:100%;
+  max-height:48px;
+  padding:0;
+  object-fit:contain;
+  object-position:left center;
+  filter:none;
+}
+body[data-ws-page] .sidebar .brand-logo.ws-brand-identity.is-default-brand img {
+  width:36px;
+  height:36px;
+  flex:0 0 36px;
+}
+body[data-ws-page] .sidebar .ws-brand-name {
+  min-width:0;
+  max-width:100%;
+  color:#f3f7ff;
+  font-size:22px;
+  font-weight:800;
+  line-height:1.1;
+  letter-spacing:-.035em;
+  overflow-wrap:anywhere;
+  display:-webkit-box;
+  -webkit-line-clamp:2;
+  -webkit-box-orient:vertical;
+  overflow:hidden;
+}
+body[data-ws-page] .sidebar .ws-brand-row .brand-copy {
+  width:100%;
+}
+
+/* As cores mantêm o azul marinho #061736/#0a2451/#071b3a da sidebar. */
+html[data-ws-theme="dark"] {
+  --bg:#061736; --bg2:#071b3a; --panel:#0b2346; --panel-soft:#102e56;
+  --panel-hover:#173d68; --line:#35527a; --line-soft:#2b466e;
+  --muted:#b8c9e0; --muted-2:#a8beda;
+  --blue:#9cc6ff; --blue-2:#c4ddff;
+}
+html[data-ws-theme="dark"] body[data-ws-page] main.app-content {
+  --ws9-bg:#061736; --ws9-card:#0b2346; --ws9-soft:#102e56;
+  --ws9-ink:#f3f7ff; --ws9-sub:#b8c9e0; --ws9-line:#35527a;
+  --ws9-field-line:#718bb1; --ws9-accent:#9cc6ff; --ws9-focus:#9cc6ff;
+  --ws9-hint:#133762; --ws9-hint-ink:#d8eaff;
+  --ws9-shadow:0 2px 8px rgb(0 0 0 / 10%);
+}
+html[data-ws-theme="dark"] body[data-ws-page="dashboard"] main.app-content .dashboard-page {
+  --wsd-surface:#0b2346; --wsd-soft:#102e56; --wsd-ink:#f3f7ff;
+  --wsd-muted:#b8c9e0; --wsd-line:#35527a; --wsd-blue:#9cc6ff;
+  --wsd-blue-soft:#173d68;
+}
+html[data-ws-theme="dark"] body[data-ws-page] .topbar {
+  background:#061736!important;
+  border-bottom-color:#35527a!important;
+  box-shadow:0 2px 8px rgb(0 0 0 / 10%)!important;
+}
+html[data-ws-theme="dark"] body[data-ws-page] .topbar :is(.top-action,#menuToggle) {
+  background:#102e56!important;
+  color:#9cc6ff!important;
+  border-color:#35527a!important;
+}
+
+/* Comprar créditos: mesmas tarifas e disponibilidade, superfícies legíveis. */
+html[data-ws-theme] body[data-ws-page="comprar_creditos"] main.app-content .credit-infinite-banner {
+  background:var(--ws9-green-bg)!important;
+  color:var(--ws9-green)!important;
+  border-color:var(--ws9-green)!important;
+}
+html[data-ws-theme] body[data-ws-page="comprar_creditos"] main.app-content .credit-infinite-banner :is(strong,span,i) {
+  color:var(--ws9-green)!important;
+}
+html[data-ws-theme] body[data-ws-page="comprar_creditos"] main.app-content .credit-card-head :is(strong,span) {
+  background:var(--ws9-soft)!important;
+  color:var(--ws9-ink)!important;
+  font-size:12px;
+}
+html[data-ws-theme] body[data-ws-page="comprar_creditos"] main.app-content .credit-card-head strong {
+  font-size:14px;
+}
+html[data-ws-theme] body[data-ws-page="comprar_creditos"] main.app-content .credit-card-price {
+  background:var(--ws9-soft)!important;
+  color:var(--ws9-ink)!important;
+  border-color:var(--ws9-line)!important;
+}
+html[data-ws-theme] body[data-ws-page="comprar_creditos"] main.app-content .credit-card-price strong {
+  color:var(--ws9-ink)!important;
+}
+html[data-ws-theme] body[data-ws-page="comprar_creditos"] main.app-content .credit-card-price span {
+  color:var(--ws9-sub)!important;
+}
+html[data-ws-theme] body[data-ws-page="comprar_creditos"] main.app-content .credit-buy-btn:disabled {
+  background:var(--ws9-soft)!important;
+  color:var(--ws9-sub)!important;
+  border:1px solid var(--ws9-line)!important;
+  box-shadow:none!important;
+  opacity:1!important;
+}

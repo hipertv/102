@@ -1,0 +1,45 @@
+--- a/includes/ws_r7_lab.php
++++ b/includes/ws_r7_lab.php
+@@ -25,7 +25,7 @@
+     try { fwrite($f,json_encode($v,JSON_THROW_ON_ERROR|JSON_PRETTY_PRINT)); } finally { fclose($f); }
+ }
+ 
+-function wsR7Lab(PDO $db,array $s,array $cfg,array $seed,bool $omission=false): array
++function wsR7Lab(PDO $db,array $s,array $cfg,array $seed,bool $omission=false,bool $preview=false): array
+ {
+     $seal=$seed['seal'] ?? ''; unset($seed['seal']);
+     if (!hash_equals(hash_hmac('sha256',json_encode($seed,JSON_THROW_ON_ERROR),PANEL_APP_SECRET),$seal)
+@@ -51,12 +51,13 @@
+     $line=wsRenewReadLine($s,$id,$start['user']);
+     if (!hash_equals($start['pass'],$line['password']) || $line['is_trial']!==($kind==='paid'?0:1)
+         || wsRenewOwner($line['row'])!==(string)($cfg['owner'] ?? '') || $line['max_connections']<1
+-        || $line['package_id']==='' || $line['disabled']!==0) throw new RuntimeException('Origem sintética não comprovada.');
+-    wsR7AccessProof($line);
++        || ((!ctype_digit($line['package_id']) || (int)$line['package_id']<1)
++            && !($kind==='convert' && wsR72UnassignedTrial($line))) || $line['disabled']!==0) throw new RuntimeException('Origem sintética não comprovada.');
++    wsR7AccessProof($line,null,$kind==='convert');
+     $plan=panelGetPlan((int)($cfg['plan'] ?? 0));
+     if (!$plan || (int)$plan['tenant_id']!==$scope[0] || (int)$plan['server_id']!==$scope[1]
+         || $plan['status']!=='active' || (int)$plan['connections']<1 || !ctype_digit((string)$plan['remote_package_id'])
+-        || (int)$plan['is_test']!==($kind==='trial'?1:0)) throw new RuntimeException('Plano sintético incompatível.');
++        || (int)$plan['remote_package_id']<1 || (int)$plan['is_test']!==($kind==='trial'?1:0)) throw new RuntimeException('Plano sintético incompatível.');
+     $base=wsRenewEpoch($s,$line['exp_date']);
+     if ($base<1) throw new RuntimeException('Data de origem incompleta.');
+     $expiry=$repair?$base:wsRenewExpiry($s,$plan,$kind==='convert'?0:$base,panelSettingBool('clients.expiry_at_2359',true));
+@@ -74,6 +75,16 @@
+         [...$scope,$policy['generation']])->fetchColumn();
+     if ($previousBuild!==false && $previousBuild!==$cfg['build_role']) throw new RuntimeException('Build ou papel mudou. Inicie outra geração.');
+     $sig=wsR7Signature($s,$kind,$line,$target);
++    if ($preview) {
++        if ($omission) throw new RuntimeException('Prévia não permite omissão diagnóstica.');
++        if (wsRenewQuery($db,'SELECT 1 FROM ws_r7_lab WHERE token=?',[$seed['token']])->fetchColumn()) {
++            throw new RuntimeException('Desafio já utilizado.');
++        }
++        return ['fase'=>'preflight-sem-post','linha'=>$id,'origem_sem_pacote_confirmado'=>wsR72UnassignedTrial($line),
++            'pacote_destino'=>$target['package'],'conexoes_destino'=>$target['connections'],'trial_destino'=>$target['trial'],
++            'vencimento'=>$expiry,'bouquets'=>$target['bouquets'],'saidas'=>$target['outputs'],
++            'campos'=>array_keys($fields),'custo_candidato_minor'=>$cfg['expected_credit_minor']];
++    }
+     wsRenewQuery($db,"INSERT INTO ws_r7_lab VALUES(?,?,?,?,?,?,?,?,?,'reserved',?)",
+         [$seed['token'],...$scope,$policy['generation'],$sig,json_encode($controls,JSON_THROW_ON_ERROR),$id,$expiry,$cfg['expected_credit_minor'],$cfg['build_role']]);
+     try {

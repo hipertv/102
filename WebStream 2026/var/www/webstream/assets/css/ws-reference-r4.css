@@ -1,0 +1,172 @@
+/* WEBSTREAM Layout R4 — reparo de contraste e consistência a partir de telas de produção.
+   Apenas apresentação. Este arquivo vem DEPOIS de todas as versões anteriores. */
+:root { --ws-r4-blue:#0b2a5b; --ws-r4-gold:#ffcb15; --ws-r4-blue-border:#cbdcf4; }
+html[data-ws-theme="light"] body[data-ws-page] .app-content {
+  color:#102a50;
+}
+/* CLIENTES — o estilo R2 tinha especificidade maior que o R3 nas células ÍMPARES.
+   Incluímos .app-content e tbody tr para impedir alternância branco/preto. */
+html[data-ws-theme="light"] body[data-ws-page="clientes"] .app-content .clients-table-wrap {
+  background:#fff!important; border:1px solid #c7d9f4!important;
+  border-radius:15px!important; box-shadow:0 5px 16px rgba(19,60,129,.08)!important;
+  overflow-x:auto!important;
+}
+html[data-ws-theme="light"] body[data-ws-page="clientes"] .app-content .clients-table {
+  background:#fff!important; border-collapse:separate!important; border-spacing:0!important;
+}
+html[data-ws-theme="light"] body[data-ws-page="clientes"] .app-content .clients-table thead tr th {
+  background:#10264b!important; color:#f7fbff!important;
+  border-color:#274e80!important; font-weight:800!important; font-size:11px!important;
+  padding:13px 12px!important;
+}
+html[data-ws-theme="light"] body[data-ws-page="clientes"] .app-content .clients-table tbody tr,
+html[data-ws-theme="light"] body[data-ws-page="clientes"] .app-content .clients-table tbody tr:nth-child(even),
+html[data-ws-theme="light"] body[data-ws-page="clientes"] .app-content .clients-table tbody tr:nth-child(odd) {
+  background:#fff!important; color:#122f58!important;
+}
+html[data-ws-theme="light"] body[data-ws-page="clientes"] .app-content .clients-table tbody tr td,
+html[data-ws-theme="light"] body[data-ws-page="clientes"] .app-content .clients-table tbody tr:nth-child(odd) td {
+  background:#fff!important; color:#13365d!important;
+  border-top:0!important; border-bottom:1px solid #dce7f7!important;
+  font-size:12px!important; padding:13px 12px!important;
+}
+html[data-ws-theme="light"] body[data-ws-page="clientes"] .app-content .clients-table tbody tr:nth-child(even) td {
+  background:#f5f9ff!important; color:#13365d!important;
+}
+html[data-ws-theme="light"] body[data-ws-page="clientes"] .app-content .clients-table tbody tr:hover td,
+html[data-ws-theme="light"] body[data-ws-page="clientes"] .app-content .clients-table tbody tr:nth-child(even):hover td {
+  background:#e9f3ff!important;
+}
+html[data-ws-theme="light"] body[data-ws-page="clientes"] .app-content .clients-table tbody tr td .client-main span,
+html[data-ws-theme="light"] body[data-ws-page="clientes"] .app-content .clients-table tbody tr td .client-dates span,
+html[data-ws-theme="light"] body[data-ws-page="clientes"] .app-content .clients-table tbody tr td .client-details span,
+html[data-ws-theme="light"] body[data-ws-page="clientes"] .app-content .clients-table tbody tr td .client-owner-line,
+html[data-ws-theme="light"] body[data-ws-page="clientes"] .app-content .clients-table tbody tr td .client-dates strong {
+  color:#365676!important; opacity:1!important;
+}
+html[data-ws-theme="light"] body[data-ws-page="clientes"] .app-content .clients-table tbody tr td :is(.client-username,a.client-username){
+  color:#085ac0!important; font-weight:800!important;
+}
+html[data-ws-theme="light"] body[data-ws-page="clientes"] .app-content .clients-table tbody tr td .client-status.active {
+  color:#04683b!important; background:#d9f8e9!important;
+}
+html[data-ws-theme="light"] body[data-ws-page="clientes"] .app-content .clients-table tbody tr td .client-type {
+  color:#6226a8!important; background:#f1e5ff!important;
+}
+html[data-ws-theme="light"] body[data-ws-page="clientes"] .app-content .clients-table tbody tr td .client-test {
+  color:#755800!important; background:#fff2c4!important;
+}
+html[data-ws-theme="light"] body[data-ws-page="clientes"] .app-content .clients-table tbody tr td .client-status.blocked {
+  color:#a61b41!important; background:#ffe0e8!important;
+}
+/* CLIENTES em CARDS: branco uniforme e quatro colunas, sem herdar fundos da tabela */
+html[data-ws-theme="light"] body[data-ws-page="clientes"].clients-card-view .app-content .clients-table-wrap {
+  background:transparent!important; border:0!important; box-shadow:none!important; overflow:visible!important;
+}
+html[data-ws-theme="light"] body[data-ws-page="clientes"].clients-card-view .app-content .clients-table tbody{
+  display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:14px!important;
+}
+html[data-ws-theme="light"] body[data-ws-page="clientes"].clients-card-view .app-content .clients-table tbody tr,
+html[data-ws-theme="light"] body[data-ws-page="clientes"].clients-card-view .app-content .clients-table tbody tr:nth-child(n){
+  background:#fff!important;color:#13345d!important;border:1px solid #bfd7f6!important;
+  border-radius:16px!important;box-shadow:0 6px 18px rgba(15,61,128,.10)!important;
+}
+html[data-ws-theme="light"] body[data-ws-page="clientes"].clients-card-view .app-content .clients-table tbody tr td,
+html[data-ws-theme="light"] body[data-ws-page="clientes"].clients-card-view .app-content .clients-table tbody tr:nth-child(n) td{
+  background:transparent!important;color:#13345d!important;padding:8px 0!important;
+  border:0!important;border-bottom:1px solid #e2ebfa!important;
+}
+html[data-ws-theme="light"] body[data-ws-page="clientes"].clients-card-view .app-content .clients-table tbody tr td:last-child {
+  border:0!important;
+}
+/* Modo escuro real: não reaproveitar fundos claros na tabela/cards. */
+html[data-ws-theme="dark"] body[data-ws-page="clientes"] .app-content .clients-table-wrap{
+ background:#10243d!important;border:1px solid #365475!important;border-radius:15px!important;
+}
+html[data-ws-theme="dark"] body[data-ws-page="clientes"] .app-content .clients-table thead th{
+ background:#20436b!important;color:#eff7ff!important;border-color:#456e99!important;
+}
+html[data-ws-theme="dark"] body[data-ws-page="clientes"] .app-content .clients-table tbody tr:nth-child(n) td{
+ background:#112a46!important;color:#eaf4ff!important;border-color:#365575!important;
+}
+html[data-ws-theme="dark"] body[data-ws-page="clientes"] .app-content .clients-table tbody tr:nth-child(even) td{background:#173453!important;}
+html[data-ws-theme="dark"] body[data-ws-page="clientes"] .app-content .clients-table tbody tr td :is(.client-main span,.client-dates span,.client-dates strong,.client-details span,.client-owner-line){
+ color:#c5d9f0!important;opacity:1!important;
+}
+html[data-ws-theme="dark"] body[data-ws-page="clientes"] .app-content .clients-table tbody tr td .client-username{color:#8dccff!important;}
+html[data-ws-theme="dark"] body[data-ws-page="clientes"].clients-card-view .app-content .clients-table-wrap{
+ background:transparent!important;border:0!important;
+}
+html[data-ws-theme="dark"] body[data-ws-page="clientes"].clients-card-view .app-content .clients-table tbody tr:nth-child(n){
+ background:#17324f!important;color:#ecf6ff!important;border-color:#466787!important;
+}
+html[data-ws-theme="dark"] body[data-ws-page="clientes"].clients-card-view .app-content .clients-table tbody tr:nth-child(n) td{
+ background:transparent!important;color:#ecf6ff!important;border-color:#3b5a7b!important;
+}
+/* SESSÕES ATIVAS: descrição ficava branca sobre branco. */
+html[data-ws-theme="light"] body[data-ws-page="sessoes_ativas"] .app-content .session-card{
+ background:#fff!important;color:#102b52!important;border:1px solid #cadcf7!important;
+ box-shadow:0 6px 19px rgba(14,55,125,.10)!important;
+ border-radius:17px!important;
+}
+html[data-ws-theme="light"] body[data-ws-page="sessoes_ativas"] .app-content .session-device-title :is(strong,span){color:#112e56!important;}
+html[data-ws-theme="light"] body[data-ws-page="sessoes_ativas"] .app-content .session-details div b{color:#173f70!important;font-size:12px!important;}
+html[data-ws-theme="light"] body[data-ws-page="sessoes_ativas"] .app-content .session-details div span{
+ color:#35577f!important;opacity:1!important;font-size:12px!important;
+}
+html[data-ws-theme="light"] body[data-ws-page="sessoes_ativas"] .app-content .session-device-icon{background:#dcecff!important;color:#0d65d8!important;}
+html[data-ws-theme="light"] body[data-ws-page="sessoes_ativas"] .app-content .current-session{background:#e5f8ef!important;color:#067448!important;border:1px solid #a9e4c4!important;}
+html[data-ws-theme="dark"] body[data-ws-page="sessoes_ativas"] .app-content .session-card{
+ background:#152d49!important;color:#edf6ff!important;border:1px solid #385a7b!important;
+ box-shadow:0 6px 18px rgba(0,5,20,.24)!important;
+ border-radius:17px!important;
+}
+html[data-ws-theme="dark"] body[data-ws-page="sessoes_ativas"] .app-content .session-device-title :is(strong,span){color:#edf6ff!important;}
+html[data-ws-theme="dark"] body[data-ws-page="sessoes_ativas"] .app-content .session-details div b{color:#b4d8ff!important;}
+html[data-ws-theme="dark"] body[data-ws-page="sessoes_ativas"] .app-content .session-details div span{color:#e2efff!important;opacity:1!important;}
+html[data-ws-theme="dark"] body[data-ws-page="sessoes_ativas"] .app-content .session-device-icon{background:#25547a!important;color:#93d8ff!important;}
+html[data-ws-theme="dark"] body[data-ws-page="sessoes_ativas"] .app-content .current-session{background:#14553c!important;color:#b6ffdc!important;}
+/* COMPRAR CRÉDITOS — melhorar textos de preço e permitir título legível em ambos temas. */
+html[data-ws-theme="light"] body[data-ws-page="comprar_creditos"] .app-content .credit-purchase-card{
+ background:#fff!important;color:#12335e!important;border:1px solid #c8dcf8!important;box-shadow:0 5px 16px #102f5a14!important;
+}
+html[data-ws-theme="light"] body[data-ws-page="comprar_creditos"] .app-content .credit-card-head span{color:#365b87!important;opacity:1!important;}
+html[data-ws-theme="light"] body[data-ws-page="comprar_creditos"] .app-content .credit-card-head strong{background:#104186!important;color:#fff!important;}
+html[data-ws-theme="light"] body[data-ws-page="comprar_creditos"] .app-content .credit-card-price strong{color:#ffd21a!important;}
+html[data-ws-theme="dark"] body[data-ws-page="comprar_creditos"] .app-content .credit-purchase-card{
+ background:#142d49!important;color:#f0f6ff!important;border:1px solid #3e5e80!important;
+}
+html[data-ws-theme="dark"] body[data-ws-page="comprar_creditos"] .app-content .credit-card-head span{color:#c4daf4!important;opacity:1!important;}
+html[data-ws-theme="dark"] body[data-ws-page="comprar_creditos"] .app-content .credit-card-head strong{background:#214c81!important;color:#fff!important;}
+/* PAINÉIS ADMINISTRATIVOS E FORMULÁRIOS EM GERAL. Regras somente de contraste. */
+html[data-ws-theme="light"] body[data-ws-page] .app-content :is(.account-card,.profile-card,.session-card,.finance-card,.settings-card,.server-card,.ws-card) :is(label,small){color:#365677!important;opacity:1!important;}
+html[data-ws-theme="dark"] body[data-ws-page] .app-content :is(.account-card,.profile-card,.session-card,.finance-card,.settings-card,.server-card,.ws-card) :is(label,small){color:#c0d8f4!important;opacity:1!important;}
+@media(max-width:1240px){
+ html[data-ws-theme="light"] body[data-ws-page="clientes"].clients-card-view .app-content .clients-table tbody {grid-template-columns:repeat(3,minmax(0,1fr))!important;}
+}
+@media(max-width:970px){
+ html[data-ws-theme="light"] body[data-ws-page="clientes"].clients-card-view .app-content .clients-table tbody {grid-template-columns:repeat(2,minmax(0,1fr))!important;}
+}
+@media(max-width:650px){
+ html[data-ws-theme="light"] body[data-ws-page="clientes"].clients-card-view .app-content .clients-table tbody,
+ html[data-ws-theme="dark"] body[data-ws-page="clientes"].clients-card-view .app-content .clients-table tbody {grid-template-columns:1fr!important;}
+}
+
+.ws-r4-deactivate{border:1px solid #ddb879;border-radius:9px;background:#fff9ec;color:#80500d;font-weight:750;padding:11px 15px;cursor:pointer;min-height:40px;}
+.ws-r4-deactivate:hover{background:#fff0d1;}
+.ws-r4-deactivate:disabled{opacity:.55;cursor:wait;}
+html[data-ws-theme="dark"] .ws-r4-deactivate{background:#42321d;color:#ffdfaa;border-color:#73512b;}
+
+/* WEBSTREAM-MENU-071A33 */
+/* Fundo lateral dos paineis e hierarquias */
+
+body[data-ws-page] aside#sidebar.sidebar {
+    background: #071a33 !important;
+    background-image: none !important;
+}
+
+body[data-ws-page] aside#sidebar.sidebar .sidebar-head,
+body[data-ws-page] aside#sidebar.sidebar .sidebar-scroll {
+    background: transparent !important;
+    background-image: none !important;
+}

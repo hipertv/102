@@ -1,0 +1,24 @@
+[Unit]
+Description=Gerador Canva local do WebStream
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=simple
+User=webstream
+Group=webstream
+WorkingDirectory=/opt/webstream-canva
+EnvironmentFile=/etc/webstream-canva-local/bridge.env
+Environment=PYTHONDONTWRITEBYTECODE=1
+ExecStart=/opt/webstream-canva/venv/bin/uvicorn app:app --host 127.0.0.1 --port 18776 --workers 1 --no-access-log
+Restart=on-failure
+RestartSec=10
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/webstream/canva-local
+
+[Install]
+WantedBy=multi-user.target

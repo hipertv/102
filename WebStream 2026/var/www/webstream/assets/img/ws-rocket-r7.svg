@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 475" role="img" aria-label="Ilustração abstrata de um foguete em uma órbita azul e violeta">
+<defs>
+ <radialGradient id="light" cx="50%" cy="50%" r="60%"><stop stop-color="#4cadff" stop-opacity=".55"/><stop offset="1" stop-color="#3686ff" stop-opacity="0"/></radialGradient>
+ <linearGradient id="shell" x1=".2" y1="0" x2=".8" y2="1"><stop stop-color="#fcffff"/><stop offset=".42" stop-color="#b8deff"/><stop offset="1" stop-color="#627fef"/></linearGradient>
+ <linearGradient id="fin" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#56d6ff"/><stop offset="1" stop-color="#3456f5"/></linearGradient>
+ <linearGradient id="fire" x1="0" y1="0" x2=".6" y2="1"><stop stop-color="#fff5ab"/><stop offset=".45" stop-color="#25cfff"/><stop offset="1" stop-color="#806aff" stop-opacity="0"/></linearGradient>
+ <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="17"/></filter>
+ <filter id="shadow" x="-30%" y="-30%" width="170%" height="180%"><feDropShadow dx="3" dy="13" stdDeviation="12" flood-color="#06144b" flood-opacity=".7"/></filter>
+</defs>
+<circle cx="255" cy="227" r="180" fill="url(#light)"/>
+<g fill="none" stroke="#6fbcff" stroke-opacity=".22"><circle cx="260" cy="231" r="174"/><circle cx="260" cy="231" r="142" stroke-dasharray="3 13"/><ellipse cx="260" cy="230" rx="228" ry="80" transform="rotate(-26 260 230)"/></g>
+<g fill="#e8ffff"><circle cx="85" cy="108" r="3"/><circle cx="439" cy="104" r="2.5"/><circle cx="398" cy="326" r="3"/><circle cx="154" cy="365" r="2"/><circle cx="450" cy="262" r="2"/><circle cx="111" cy="262" r="1.6"/></g>
+<path d="M68 345L138 295" stroke="#28cdff" stroke-width="3" stroke-linecap="round" opacity=".5"/><path d="M100 379L171 328" stroke="#586cff" stroke-width="2" stroke-linecap="round" opacity=".4"/>
+<g transform="translate(258 212) rotate(36)" filter="url(#shadow)">
+ <path d="M-21 127Q-42 160-14 239Q0 263 14 239Q42 160 21 127Z" fill="url(#fire)" opacity=".9"/>
+ <path d="M-12 137Q-21 170 0 201Q21 170 12 137Z" fill="#c8faff" opacity=".9"/>
+ <path d="M-45 58C-80 66-90 108-82 159L-31 138Z" fill="url(#fin)" stroke="#75e2ff" stroke-width="4"/>
+ <path d="M45 58C80 66 90 108 82 159L31 138Z" fill="url(#fin)" stroke="#75e2ff" stroke-width="4"/>
+ <path d="M-47 113H47L37 150H-37Z" fill="#234bd6" stroke="#87d3ff" stroke-width="3"/>
+ <path d="M-47 88Q-47-15 0-102Q47-15 47 88L37 134H-37Z" fill="url(#shell)" stroke="#b7f5ff" stroke-width="5"/>
+ <path d="M0-102Q-30-48-42-12H42Q30-48 0-102Z" fill="#6957f6" opacity=".93"/>
+ <circle cx="0" cy="21" r="30" fill="#0a327b" stroke="#d3faff" stroke-width="7"/>
+ <circle cx="0" cy="21" r="22" fill="#13a5f9"/><path d="M-19 11Q1-3 19 15" stroke="#a0ecff" stroke-width="5" fill="none" opacity=".7"/>
+ <path d="M-26 104H26" stroke="#6b9aff" stroke-width="5" stroke-linecap="round"/>
+</g>
+<g transform="translate(57 215)" opacity=".9"><rect width="116" height="58" rx="15" fill="#123874" stroke="#58b9ff" stroke-opacity=".5"/><circle cx="24" cy="28" r="10" fill="#25d7ab"/><path d="m20 28 3 3 6-7" fill="none" stroke="#044d54" stroke-width="2.8" stroke-linecap="round"/><path d="M45 21H102M45 34H88" stroke="#c5eaff" stroke-width="4" opacity=".7" stroke-linecap="round"/></g>
+<g transform="translate(348 260)" opacity=".92"><rect width="108" height="53" rx="14" fill="#1a3184" stroke="#a79cff" stroke-opacity=".65"/><path d="M21 35L37 23L51 28L68 15L89 20" fill="none" stroke="#55e1ff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="89" cy="20" r="4" fill="#93eeff"/></g>
+</svg>

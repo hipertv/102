@@ -1,0 +1,116 @@
+/* WEBSTREAM R9: conteúdo dos shells próprios Central SaaS e Minha Assinatura.
+ * Menus, cabeçalhos, ações, dados e formulários existentes preservados.
+ */
+html body.ws-admin-r5 .wrap,
+html body.ws-renew-page .ws-renew-wrap {
+  --ws9s-bg:#f4f6fa; --ws9s-card:#fff; --ws9s-soft:#f7f9fc;
+  --ws9s-ink:#14243d; --ws9s-sub:#526379; --ws9s-line:#dce3ed;
+  --ws9s-field:#8291a6; --ws9s-link:#1d4ed8; --ws9s-focus:#2563eb;
+  --ws9s-shadow:0 2px 8px rgb(20 36 61 / 4%);
+}
+html[data-ws-theme="dark"] body.ws-admin-r5 .wrap,
+html[data-ws-theme="dark"] body.ws-renew-page .ws-renew-wrap {
+  --ws9s-bg:#0e192a; --ws9s-card:#16263c; --ws9s-soft:#1d3049;
+  --ws9s-ink:#edf3fc; --ws9s-sub:#aec0d7; --ws9s-line:#364e6a;
+  --ws9s-field:#7186a2; --ws9s-link:#a6c9ff; --ws9s-focus:#91baff;
+  --ws9s-shadow:0 2px 8px rgb(0 0 0 / 10%);
+}
+html body.ws-admin-r5 .wrap {
+  background:var(--ws9s-bg)!important; color:var(--ws9s-ink)!important;
+}
+html[data-ws-theme] body.ws-admin-r5 .wrap :is(
+  .panel,.ws-r5-admin-grid .panel,.stats .stat,.stats .stat:nth-child(n),
+  .ws3-config-row,.ws3-news-editor,.saas-notification-form,.ws3-admin-news-item
+) {
+  background:var(--ws9s-card)!important; color:var(--ws9s-ink)!important;
+  border-color:var(--ws9s-line)!important; border-radius:12px!important;
+  box-shadow:var(--ws9s-shadow)!important;
+}
+html[data-ws-theme] body.ws-admin-r5 .wrap .panel-head {
+  background:var(--ws9s-card)!important; color:var(--ws9s-ink)!important;
+  border-color:var(--ws9s-line)!important; font-size:16px!important;
+  font-weight:650!important; padding:16px 20px!important;
+}
+html[data-ws-theme] body.ws-admin-r5 .wrap>.stats .stat {
+  min-height:105px!important; padding:16px!important;
+}
+html[data-ws-theme] body.ws-admin-r5 .wrap>.stats .stat .label {
+  color:var(--ws9s-sub)!important; font-size:12px!important; font-weight:600!important;
+}
+html[data-ws-theme] body.ws-admin-r5 .wrap>.stats .stat .number {
+  color:var(--ws9s-ink)!important; font-size:30px!important; font-weight:700!important;
+}
+html[data-ws-theme] body.ws-admin-r5 .wrap .panel :is(label,h2,h3,strong) {
+  color:var(--ws9s-ink)!important;
+}
+html[data-ws-theme] body.ws-admin-r5 .wrap .panel :is(p,.small) {
+  color:var(--ws9s-sub)!important; font-size:13px!important; line-height:1.6;
+}
+html[data-ws-theme] body.ws-admin-r5 .wrap .panel input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]),
+html[data-ws-theme] body.ws-admin-r5 .wrap .panel :is(select,textarea) {
+  background:var(--ws9s-card)!important; color:var(--ws9s-ink)!important;
+  border-color:var(--ws9s-field)!important; border-radius:8px!important;
+  font-size:14px!important; box-shadow:none!important;
+}
+html[data-ws-theme] body.ws-admin-r5 .wrap .panel ::placeholder {
+  color:var(--ws9s-sub)!important; opacity:1;
+}
+html[data-ws-theme] body.ws-admin-r5 .wrap .panel :is(input,select,textarea,button,a):focus-visible {
+  outline:3px solid var(--ws9s-focus)!important; outline-offset:3px!important;
+}
+html[data-ws-theme] body.ws-admin-r5 .wrap .panel .table-wrap {
+  background:var(--ws9s-card)!important;
+}
+html[data-ws-theme] body.ws-admin-r5 .wrap .panel th {
+  background:var(--ws9s-soft)!important; color:var(--ws9s-sub)!important;
+  border-color:var(--ws9s-line)!important; font-size:12px!important;
+  font-weight:600!important; letter-spacing:0!important;
+}
+html[data-ws-theme] body.ws-admin-r5 .wrap .panel td {
+  background:var(--ws9s-card)!important; color:var(--ws9s-ink)!important;
+  border-color:var(--ws9s-line)!important; font-size:13px!important;
+}
+html[data-ws-theme] body.ws-admin-r5 .wrap .panel tr:hover td {
+  background:var(--ws9s-soft)!important;
+}
+html[data-ws-theme] body.ws-admin-r5 .wrap .panel td .url {
+  color:var(--ws9s-link)!important;
+}
+html[data-ws-theme] body.ws-admin-r5 .wrap .panel :is(.btn.renew,button[type="submit"]:not(.block):not(.delete):not(.activate)) {
+  background:#1d4ed8!important; color:#fff!important; border-radius:8px!important;
+  box-shadow:none!important; font-size:13px!important; font-weight:600!important;
+}
+/* Na renovação, o menu superior mantém as folhas originais. */
+html body.ws-renew-page main.ws-renew-wrap :is(.ws-renew-card,.ws-plan-card) {
+  background:var(--ws9s-card)!important; color:var(--ws9s-ink)!important;
+  border-color:var(--ws9s-line)!important; border-radius:14px!important;
+  box-shadow:var(--ws9s-shadow)!important;
+}
+html body.ws-renew-page main.ws-renew-wrap .ws-sub-details>div {
+  background:var(--ws9s-soft)!important; border-color:var(--ws9s-line)!important;
+  border-radius:10px!important;
+}
+html body.ws-renew-page main.ws-renew-wrap :is(h1,h2,h3,.ws-sub-details strong) {
+  color:var(--ws9s-ink)!important; letter-spacing:-.02em; font-weight:650!important;
+}
+html body.ws-renew-page main.ws-renew-wrap :is(.ws-renew-card>p,.ws-plan-card p,.ws-plan-card small,.ws-sub-details small) {
+  color:var(--ws9s-sub)!important; line-height:1.6;
+}
+html body.ws-renew-page main.ws-renew-wrap .ws-renew-card>p.ws-alert.ws-trial-info {
+  color:#694b11!important;
+}
+html body.ws-renew-page main.ws-renew-wrap .ws-plan-card .ws-price {
+  color:var(--ws9s-link)!important;
+}
+html body.ws-renew-page main.ws-renew-wrap .ws-plan-card button {
+  background:#1d4ed8!important; color:#fff!important; border-radius:8px!important;
+  font-weight:600!important; box-shadow:none!important;
+}
+@media(max-width:680px) {
+  html[data-ws-theme] body.ws-admin-r5 .wrap .panel :is(input,select,textarea) {
+    font-size:16px!important;
+  }
+  html[data-ws-theme] body.ws-admin-r5 .wrap .panel .plan-editor {
+    grid-template-columns:minmax(0,1fr)!important;
+  }
+}

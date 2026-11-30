@@ -1,0 +1,14 @@
+/* Login & public signup: clear WebStream gradient, large readable form, no overflow */
+html,body{max-width:100%;overflow-x:hidden}
+body.login-page{min-height:100dvh!important;overflow-x:hidden!important;background:linear-gradient(140deg,#051947,#07368a 58%,#075fce)!important;color:#edf7ff!important}
+body.login-page::before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(circle at 15% 35%,#28a5ff35,transparent 38%),radial-gradient(circle at 80% 70%,#ffe56414,transparent 38%);z-index:0}
+body.login-page :is(.login-container,.login-shell,.login-layout,.login-content){position:relative;z-index:1}
+body.login-page :is(.login-card,.login-form-panel,.login-box,.login-right,.login-inner){border-radius:22px!important;box-shadow:0 18px 55px #02153122}
+body.login-page :is(input,select){border-radius:12px!important;min-height:44px}
+body.login-page :is(.continue-btn,.login-submit,button[type=submit]){background:linear-gradient(105deg,#0458d6,#0893ff)!important;color:#fff!important;border-radius:12px!important;min-height:44px!important;font-weight:850!important}
+body.login-page :is(.login-card,.login-form-panel){max-width:100%}
+body.login-page .login-alert{border-radius:11px!important;line-height:1.5!important}
+body:not(.login-page):has(form input[name=subdominio]){background:linear-gradient(140deg,#061b49,#0e5dc0)!important;color:#16355b}
+body:not(.login-page):has(form input[name=subdominio]) :is(input,select,textarea){border-radius:10px!important}
+body:not(.login-page):has(form input[name=subdominio]) button[type=submit]{border-radius:12px!important;font-weight:850!important}
+@media(max-width:768px){body.login-page{min-height:100dvh!important;height:auto!important;overflow-y:auto!important}body.login-page :is(.login-card,.login-inner){border-radius:14px!important}}

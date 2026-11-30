@@ -1,0 +1,158 @@
+/* R10 — login com altura natural: sem rolagem independente nas colunas.
+ * Mantém marca e conteúdo configuráveis. Em telas baixas, zoom ou textos
+ * longos, somente o documento pode rolar; nenhum controle fica recortado.
+ */
+html:has(body.ws-login-r9) {
+  height:auto!important;
+  max-height:none!important;
+  overflow-x:clip!important;
+  overflow-y:visible!important;
+}
+body.ws-login-r5.ws-login-r9 {
+  height:auto!important;
+  min-height:100dvh!important;
+  max-height:none!important;
+  overflow:visible!important;
+}
+body.ws-login-r5.ws-login-r9 .login-shell {
+  height:auto!important;
+  min-height:100dvh!important;
+  max-height:none!important;
+  overflow:visible!important;
+  grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr)!important;
+  align-items:stretch!important;
+}
+body.ws-login-r5.ws-login-r9 .ws-login-intro {
+  height:auto!important;
+  min-height:0!important;
+  max-height:none!important;
+  /* A altura automática contém o conteúdo; apenas os ornamentos são recortados. */
+  overflow:clip!important;
+  padding:clamp(18px,3dvh,32px) clamp(22px,4.4vw,75px)!important;
+  gap:clamp(12px,2dvh,20px);
+}
+body.ws-login-r5.ws-login-r9 .ws-login-intro::after {bottom:0;}
+body.ws-login-r5.ws-login-r9 .ws-login-brand,
+body.ws-login-r5.ws-login-r9 .ws-r5-welcome-brand {
+  min-width:0;
+  max-width:100%;
+}
+body.ws-login-r5.ws-login-r9 .ws-login-brand img,
+body.ws-login-r5.ws-login-r9 .ws-r5-welcome-brand img {
+  width:auto!important;
+  max-width:min(180px,35vw)!important;
+  height:clamp(40px,6dvh,56px)!important;
+  object-fit:contain;
+  flex:0 1 auto;
+}
+body.ws-login-r5.ws-login-r9 .ws-login-brand>span,
+body.ws-login-r5.ws-login-r9 .ws-r5-welcome-brand strong {
+  min-width:0;
+  overflow-wrap:anywhere;
+  line-height:1.1!important;
+  font-size:clamp(22px,2.1vw,36px)!important;
+}
+body.ws-login-r5.ws-login-r9 .ws-login-brand,
+body.ws-login-r5.ws-login-r9 .ws-r5-intro-content,
+body.ws-login-r5.ws-login-r9 .ws-r5-intro-foot {flex-shrink:0;}
+body.ws-login-r5.ws-login-r9 .ws-r5-intro-content {
+  margin:0!important;
+  width:100%;
+}
+body.ws-login-r5.ws-login-r9 .ws-r9-login-rocket {
+  display:block;
+  width:min(100%,340px);
+  height:clamp(125px,27dvh,235px);
+  margin:0 auto clamp(8px,1.6dvh,14px);
+  object-fit:contain;
+}
+body.ws-login-r5.ws-login-r9 .ws-r5-intro-content h1 {
+  font-size:clamp(24px,2.4vw,40px)!important;
+  margin:0 0 12px!important;
+  overflow-wrap:anywhere;
+}
+body.ws-login-r5.ws-login-r9 .ws-r5-intro-content>p {
+  display:block!important;
+  font-size:clamp(14px,1.1vw,17px)!important;
+  line-height:1.55!important;
+  margin:0 0 clamp(12px,2dvh,18px)!important;
+  max-width:100%!important;
+  overflow-wrap:anywhere;
+}
+body.ws-login-r5.ws-login-r9 .ws-r5-feature-grid {
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  max-width:100%;
+  gap:10px;
+}
+body.ws-login-r5.ws-login-r9 .ws-r5-feature-grid>div {
+  min-height:74px!important;
+  padding:12px 6px;
+  gap:8px;
+}
+body.ws-login-r5.ws-login-r9 .ws-r5-feature-grid i {font-size:22px!important;}
+body.ws-login-r5.ws-login-r9 .ws-r5-feature-grid span,
+body.ws-login-r5.ws-login-r9 .ws-r5-intro-foot,
+body.ws-login-r5.ws-login-r9 .ws-login-welcome :is(h2,p),
+body.ws-login-r5.ws-login-r9 .login-foot :is(span,small) {overflow-wrap:anywhere;}
+body.ws-login-r5.ws-login-r9 .ws-r5-intro-foot {margin:0!important;line-height:1.5!important;}
+
+body.ws-login-r5.ws-login-r9 main.login-card {
+  height:auto!important;
+  max-height:none!important;
+  min-width:0;
+  overflow:visible!important;
+  overscroll-behavior:auto;
+  padding:clamp(18px,2.8dvh,28px)!important;
+  margin:clamp(16px,2.4dvh,28px) auto!important;
+  align-self:center;
+}
+body.ws-login-r5.ws-login-r9 .ws-login-welcome {margin-bottom:12px!important;}
+body.ws-login-r5.ws-login-r9 .ws-r5-access-title {margin-bottom:10px!important;}
+body.ws-login-r5.ws-login-r9 .ws-login-welcome h2 {
+  font-size:clamp(24px,2.1vw,32px)!important;
+  margin-bottom:7px!important;
+}
+body.ws-login-r5.ws-login-r9 .login-alert {
+  min-height:40px;
+  padding:9px 12px;
+  margin:10px 0!important;
+}
+body.ws-login-r5.ws-login-r9 .login-form {gap:10px!important;}
+body.ws-login-r5.ws-login-r9 .login-form input:not([type="checkbox"]):not([type="hidden"]) {
+  height:46px!important;
+  min-height:46px!important;
+}
+body.ws-login-r5.ws-login-r9 .verified-box {margin-top:2px!important;}
+body.ws-login-r5.ws-login-r9 button.continue-btn {min-height:48px!important;}
+body.ws-login-r5.ws-login-r9 .login-foot {margin-top:12px!important;gap:5px;}
+body.ws-login-r5.ws-login-r9 .login-foot>small {display:block!important;}
+body.ws-login-r5.ws-login-r9 .ws-r5-signup-link {margin-top:8px!important;}
+
+@media(min-width:961px) and (max-height:660px) {
+  body.ws-login-r5.ws-login-r9 .ws-login-intro {padding-block:16px!important;gap:12px;}
+  body.ws-login-r5.ws-login-r9 .ws-r9-login-rocket {height:clamp(110px,23dvh,150px);}
+  body.ws-login-r5.ws-login-r9 .ws-r5-feature-grid>div {min-height:68px!important;padding-block:9px;}
+  body.ws-login-r5.ws-login-r9 main.login-card {padding:14px 22px!important;margin-block:8px!important;}
+  body.ws-login-r5.ws-login-r9 .ws-login-welcome {margin-bottom:9px!important;}
+  body.ws-login-r5.ws-login-r9 .ws-login-welcome h2 {font-size:26px!important;}
+  body.ws-login-r5.ws-login-r9 .login-alert {margin-block:8px!important;}
+}
+@media(max-width:960px) {
+  body.ws-login-r5.ws-login-r9 .login-shell {grid-template-columns:minmax(0,1fr)!important;}
+  body.ws-login-r5.ws-login-r9 .ws-login-intro {padding:22px!important;gap:14px;}
+  body.ws-login-r5.ws-login-r9 .ws-r5-intro-content {max-width:600px;margin:0 auto!important;}
+  body.ws-login-r5.ws-login-r9 .ws-r9-login-rocket {height:130px;margin-bottom:12px;}
+  body.ws-login-r5.ws-login-r9 .ws-r5-intro-content h1 {font-size:28px!important;}
+  body.ws-login-r5.ws-login-r9 .ws-r5-intro-content>p {font-size:14px!important;margin-bottom:0!important;}
+  body.ws-login-r5.ws-login-r9 main.login-card {margin:18px auto!important;padding:22px!important;max-width:480px!important;}
+  body.ws-login-r5.ws-login-r9 .ws-login-brand img,
+  body.ws-login-r5.ws-login-r9 .ws-r5-welcome-brand img {height:44px!important;max-width:130px!important;}
+}
+/* Preserva a apresentação móvel que já existia; não oculta novos campos. */
+@media(max-width:770px) {
+  body.ws-login-r5.ws-login-r9 .ws-r5-feature-grid,
+  body.ws-login-r5.ws-login-r9 .ws-r5-intro-foot {display:none!important;}
+}
+@media(prefers-reduced-motion:reduce) {
+  body.ws-login-r5.ws-login-r9 .ws-r9-login-rocket {animation:none!important;}
+}

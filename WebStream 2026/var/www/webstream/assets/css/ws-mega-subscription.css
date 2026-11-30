@@ -1,0 +1,18 @@
+/* Tenant subscription and suspension pages: distinct, accessible SaaS visuals */
+body.ws-renew-page{background:linear-gradient(135deg,#eef5ff,#dcebff)!important;color:#12345f!important;min-height:100dvh}
+body.ws-renew-page .ws-renew-wrap{max-width:1200px!important;margin:0 auto;padding:24px clamp(14px,3vw,32px) 60px!important}
+body.ws-renew-page .ws-renew-top{background:linear-gradient(110deg,#092760,#096bd3)!important;color:#fff!important;border-radius:19px!important;padding:17px 24px!important;margin-bottom:24px!important;box-shadow:0 13px 30px #0b4aaa1c!important}
+body.ws-renew-page .ws-renew-top a{color:#eef7ff!important}
+body.ws-renew-page .ws-renew-brand{font-weight:950!important;font-size:25px!important}
+body.ws-renew-page .ws-renew-brand span{color:#ffcf23!important}
+body.ws-renew-page .ws-renew-card{background:#fff!important;border:1px solid #d0e4f8!important;color:#16355c!important;border-radius:23px!important;box-shadow:0 16px 44px #0a51ac11!important;padding:clamp(20px,4vw,40px)!important}
+body.ws-renew-page .ws-renew-card h1{font-weight:950!important;letter-spacing:-.035em!important;color:#0b3270!important}
+body.ws-renew-page .ws-sub-details>div{background:#f1f7ff!important;border:1px solid #d7e7fa!important;border-radius:14px!important;color:#23486d!important}
+body.ws-renew-page .ws-sub-details strong{color:#083f8d!important}
+body.ws-renew-page .ws-plan-card{background:linear-gradient(145deg,#fff,#f2f8ff)!important;border:1px solid #c9e0f9!important;border-radius:17px!important;box-shadow:0 7px 20px #13549b10!important;color:#133760!important}
+body.ws-renew-page .ws-plan-card h3{color:#08418f!important}
+body.ws-renew-page .ws-price{color:#0b5ed6!important}
+body.ws-renew-page .ws-plan-card button{background:linear-gradient(100deg,#ffd734,#ffc008)!important;color:#072a62!important;border:0!important;border-radius:11px!important;padding:13px!important;font-weight:900!important;cursor:pointer}
+body.ws-renew-page .ws-alert{border-radius:12px!important}
+body:not(.ws-renew-page) .suspended-card{background:#fff!important;color:#14355d!important;border:1px solid #dbe6f7!important;border-radius:18px!important}
+@media(max-width:700px){body.ws-renew-page .ws-renew-wrap{padding:12px!important}body.ws-renew-page .ws-renew-card{padding:18px!important}body.ws-renew-page .ws-sub-details{grid-template-columns:1fr 1fr!important}}

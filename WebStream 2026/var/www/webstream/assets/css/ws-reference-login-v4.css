@@ -1,0 +1,17 @@
+/* Login/Central SaaS: reproduzir o contraste naval e formulário da referência,
+   sem remover ou reposicionar inputs exigidos por autenticação, CAPTCHA ou CSRF. */
+:root{--ws4-login-blue:#0a3c93;--ws4-login-deep:#071c49;--ws4-login-edge:#c7daf8}
+html,body{overflow-x:hidden}
+body :is(input,select,textarea):focus-visible,
+body :is(button,a):focus-visible{outline:3px solid #338cfa!important;outline-offset:2px!important}
+body :is(input:not([type=checkbox]):not([type=radio]),select,textarea){
+ border-radius:10px!important;
+}
+body :is(.login-card,.auth-card,.admin-login-card,.login-panel,.login-form-wrap){
+ border-radius:17px!important;box-shadow:0 15px 34px rgba(10,34,91,.14)!important;
+}
+body :is(button[type=submit],.login-submit,.btn-login){
+ border-radius:10px!important;background:linear-gradient(100deg,#075fe7,#355bee)!important;
+ color:#fff!important;font-weight:850!important;
+}
+@media(max-width:680px){body :is(.login-card,.auth-card,.admin-login-card,.login-panel){max-width:calc(100vw - 20px)!important}}

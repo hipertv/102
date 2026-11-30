@@ -1,0 +1,164 @@
+:root {
+    --access-paper: #fff;
+    --access-soft: #f3f6fa;
+    --access-hover: #eaf2fd;
+    --access-ink: #172c46;
+    --access-muted: #4c637a;
+    --access-line: #cfdae6;
+    --access-link: #1755a0;
+}
+html[data-ws-theme="dark"] {
+    --access-paper: #152335;
+    --access-soft: #1c2e43;
+    --access-hover: #243d58;
+    --access-ink: #eff5ff;
+    --access-muted: #bacadd;
+    --access-line: #40556c;
+    --access-link: #9ecaff;
+}
+:is(#dashboardTestModal, #clientTemplateModal, #createdClientModal).open {
+    display: grid !important;
+    place-items: center;
+    position: fixed;
+    inset: 0;
+    padding: 12px !important;
+    background: rgb(6 21 40 / 60%) !important;
+}
+:is(#dashboardTestModal, #clientTemplateModal, #createdClientModal) > div {
+    display: flex !important;
+    flex-direction: column;
+    width: min(100%, 48rem) !important;
+    max-height: calc(100dvh - 24px) !important;
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
+    margin: 0;
+    padding: 0;
+    border: 1px solid var(--access-line) !important;
+    border-radius: 18px !important;
+    background: var(--access-paper) !important;
+    box-shadow: 0 18px 70px #06152840;
+}
+:is(#dashboardTestModal, #clientTemplateModal, #createdClientModal) :is(.dashboard-test-head, .client-modal-head) {
+    flex: none;
+    min-height: 0 !important;
+    padding: 14px 20px !important;
+    background: var(--access-paper) !important;
+    border-bottom: 1px solid var(--access-line) !important;
+}
+#detailsTitle { color: var(--access-ink) !important; font-size: 18px !important; }
+#detailsTitle i { color: var(--access-link); margin-right: 6px; }
+:is(#dashboardTestModal, #clientTemplateModal, #createdClientModal) :is(.dashboard-test-body, .client-modal-body, .generated-client-details) {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    overflow: hidden;
+    background: var(--access-soft) !important;
+}
+:is(#dashboardTestModal, #clientTemplateModal, #createdClientModal) :is(.dashboard-test-body, .client-modal-body) {
+    padding: clamp(10px, 3vw, 22px) !important;
+}
+:is(#dashboardTestModal, #clientTemplateModal, #createdClientModal) .access-message {
+    box-sizing: border-box;
+    min-height: 0;
+    width: 100%;
+    margin: 0;
+    padding: clamp(12px, 3vw, 24px);
+    overflow: auto;
+    overscroll-behavior: contain;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    border: 1px solid var(--access-line);
+    border-radius: 12px;
+    background: var(--access-paper);
+    color: var(--access-ink);
+    font: 400 15px/1.65 Inter, sans-serif;
+}
+.access-message:focus-visible { outline: 2px solid var(--access-link); outline-offset: -2px; }
+:is(#dashboardTestModal, #clientTemplateModal, #createdClientModal) :is(.generated-test-actions, .client-modal-actions) {
+    flex: none;
+    display: flex;
+    justify-content: end;
+    gap: 10px;
+    margin: 12px 0 0;
+}
+:is(#dashboardTestModal, #clientTemplateModal, #createdClientModal) button { font-size: 14px !important; }
+:is(#serversPage, #plansPage) tbody tr:is(:hover, :focus-within) td {
+    background: var(--access-hover) !important;
+    color: var(--access-ink) !important;
+}
+#serversPage .server-name-cell :is(a, span:first-child),
+#plansPage :is(.plan-name-link, .plan-server-name) { color: var(--access-link) !important; }
+#plansPage .plans-card {
+    background: var(--access-paper) !important;
+    padding: clamp(12px, 2vw, 24px) !important;
+    border: 1px solid var(--access-line) !important;
+    border-radius: 18px !important;
+}
+#plansPage .plans-list-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 16px;
+    color: var(--access-muted);
+}
+#plansPage .plans-list-heading h2 { margin: 0; color: var(--access-ink); font-size: 20px; }
+#plansPage .plans-filters {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 155px), 1fr)) !important;
+    padding: 14px !important;
+    gap: 10px !important;
+    border-radius: 12px;
+    background: var(--access-soft) !important;
+}
+#plansPage .plans-filters :is(select, input) {
+    height: 40px;
+    min-width: 0;
+    font-size: 14px !important;
+    background: var(--access-paper) !important;
+    color: var(--access-ink) !important;
+    border: 1px solid var(--access-line) !important;
+    border-radius: 8px !important;
+}
+#plansPage .plans-table th {
+    padding: 12px 8px !important;
+    background: var(--access-soft) !important;
+    color: var(--access-muted) !important;
+    font-size: 11px !important;
+}
+#plansPage .plans-table td {
+    padding: 14px 8px !important;
+    background: var(--access-paper) !important;
+    color: var(--access-ink) !important;
+    border-color: var(--access-line) !important;
+    font-size: 14px !important;
+}
+#plansPage .plan-name-link { font: inherit !important; font-weight: 650 !important; }
+:is(#serversPage, #plansPage) :is(.connection-pill, .test-pill, .order-number, .remote-package-mini) {
+    color: var(--access-muted) !important;
+    background: var(--access-soft) !important;
+}
+:is(#serversPage, #plansPage) :is(.status-pill, .plan-status) {
+    color: var(--access-ink) !important;
+    background: var(--access-soft) !important;
+}
+#planModal :is(.plan-modal-dialog, .plan-modal-head, .plan-form) {
+    color: var(--access-ink) !important;
+    background: var(--access-paper) !important;
+}
+#planModal :is(.plan-field > label, .plan-modal-head h2, .plan-radio-row label, .server-choice) {
+    color: var(--access-ink) !important;
+    font-size: 14px !important;
+}
+#planModal .server-choice,
+#planModal .plan-field :is(input:not([type=radio]):not([type=checkbox]), select, textarea) {
+    background: var(--access-soft) !important;
+    color: var(--access-ink) !important;
+    border: 1px solid var(--access-line) !important;
+    border-radius: 8px !important;
+    font-size: 14px !important;
+}
+#planModal .server-choice:has(input:checked) {
+    border-color: var(--access-link) !important;
+    background: var(--access-hover) !important;
+}

@@ -1,0 +1,91 @@
+/* WEBSTREAM V4 — Central SaaS coerente com as capturas. Mantém todos os formulários, ações e tabelas originais. */
+:root {--saas-v4-night:#09172f;--saas-v4-deep:#0d203e;--saas-v4-deeper:#0a1832;--saas-v4-border:#2e507c;--saas-v4-yellow:#ffcc1a;--saas-v4-blue:#1a8bff}
+html{scroll-behavior:smooth;scroll-padding-top:22px}
+body{background:#ebf1fb!important;color:#0e224b!important;font-family:Inter,Arial,sans-serif!important;font-size:13px!important;min-width:0!important;overflow-x:hidden!important}
+.ws-admin-sidebar{
+ background:linear-gradient(180deg,#0d2b59,#071c3d)!important;
+ border-right:1px solid #285083!important;box-shadow:5px 0 20px #0021511e!important;
+}
+.ws-admin-sidebar strong{color:#f9fcff!important;font-size:20px!important;letter-spacing:-.035em}
+.ws-admin-sidebar strong span{color:#ffcb14!important}
+.ws-admin-sidebar a{
+ color:#dae8ff!important;border-radius:9px!important;padding:12px 11px!important;
+ border-left:3px solid transparent!important;margin:3px 0!important;transition:background .18s,color .18s!important;
+}
+.ws-admin-sidebar a:hover,.ws-admin-sidebar a:focus-visible{
+ background:#163b73!important;color:#fff!important;border-left-color:#ffcc18!important;
+}
+.wrap{max-width:none!important;background:#ebf1fb!important;min-height:100vh!important;padding:16px clamp(14px,2vw,30px) 44px!important}
+.wrap>.header{
+ background:linear-gradient(110deg,#0f254c,#102d5d)!important;color:#fff!important;
+ padding:17px 21px!important;border:1px solid #294c7f!important;
+ box-shadow:0 5px 17px #082e6920!important;border-radius:14px!important;
+ margin-bottom:15px!important;
+}
+.wrap .brand{color:#fff!important;font-size:25px!important;letter-spacing:-.025em!important}
+.wrap .brand span{color:#ffcc13!important}
+.wrap .sub{color:#c2d7f7!important;font-size:12px!important}
+.wrap .top-actions .btn-top{
+ background:#0c1e3f!important;color:#f5f9ff!important;border:1px solid #3b5c88!important;
+ border-radius:9px!important;padding:10px 12px!important;
+}
+.wrap .top-actions .btn-top:hover{background:#163c79!important}
+.wrap>.stats{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:12px!important;margin-bottom:18px!important}
+.wrap .stats .stat{
+ background:linear-gradient(145deg,#fff,#f8fbff)!important;
+ border:1px solid #c0d5f7!important;border-radius:13px!important;
+ padding:17px!important;min-height:102px!important;
+ box-shadow:0 5px 14px #0a397a15!important;
+}
+.wrap .stats .stat:nth-child(1){border-bottom:4px solid #1175ed!important}
+.wrap .stats .stat:nth-child(2){border-bottom:4px solid #04aa6f!important}
+.wrap .stats .stat:nth-child(3){border-bottom:4px solid #ffbd12!important}
+.wrap .stats .stat:nth-child(4){border-bottom:4px solid #fa426b!important}
+.wrap .stats .stat .label{color:#647c9f!important;font-size:11px!important;font-weight:850!important}
+.wrap .stats .stat .number{color:#0c2554!important;font-size:31px!important;font-weight:950!important}
+.wrap .panel,.wrap :is(.ws3-admin-panel,.ws3-section,.ws3-admin-section){
+ background:linear-gradient(180deg,#122747,#0d1d38)!important;color:#f4f8ff!important;
+ border:1px solid #2a4b78!important;border-radius:14px!important;
+ box-shadow:0 5px 15px #09264b16!important;overflow:hidden;
+}
+.wrap .panel-head,.wrap :is(.ws3-admin-panel-title,.ws3-section-title){
+ background:#142a4c!important;color:#fff!important;font-size:16px!important;
+ padding:15px 17px!important;border-bottom:1px solid #31547f!important;font-weight:900!important;
+}
+.wrap .panel p,.wrap .panel .small,.wrap .ws3-section p{color:#c8d7ed!important}
+.wrap .table-wrap{border-radius:0 0 12px 12px!important;scrollbar-color:#618fc7 #13284a}
+.wrap table{width:100%!important;border-collapse:collapse!important}
+.wrap th{
+ color:#1a376a!important;background:#eaf2ff!important;
+ font-size:10px!important;letter-spacing:.06em!important;border-bottom:1px solid #b9d1f4!important;
+}
+.wrap td{
+ color:#152d58!important;background:#fff!important;
+ border-bottom:1px solid #dae5f6!important;font-size:12px!important;
+}
+.wrap tr:hover td{background:#f3f8ff!important}
+.wrap td .url{color:#075bc7!important}
+.wrap .panel :is(input,select,textarea),.wrap :is(input,select,textarea){
+ max-width:100%;background:#f8fbff!important;color:#102c5e!important;
+ border:1px solid #b5ccef!important;border-radius:8px!important;
+ min-height:38px!important;padding:9px!important;
+}
+.wrap input[type=checkbox],.wrap input[type=radio]{min-height:auto!important;accent-color:#086cf4}
+.wrap label{color:#f5f9ff!important;font-weight:700}
+.wrap .btn,.wrap button{cursor:pointer!important;max-width:100%}
+.wrap .btn.renew,.wrap button[type=submit]:not(.block):not(.delete):not(.activate){
+ background:linear-gradient(180deg,#ffdf29,#ffb900)!important;color:#10254e!important;
+ border:0!important;border-radius:8px!important;font-weight:850!important;
+ box-shadow:0 3px 9px #c48b002c!important;
+}
+.wrap .btn.block{background:#b82c45!important;color:#fff!important}
+.wrap .btn.activate{background:#008b6b!important;color:#fff!important}
+.wrap .btn.delete{background:#263755!important;color:#fff!important}
+.wrap :is(.ws3-admin-badge,.badge.active){border-radius:999px!important}
+.wrap .ws3-notice{padding:12px 15px!important;background:#e0f9eb!important;color:#075d3c!important;border:1px solid #a3ebc1!important;border-radius:11px!important}
+.wrap a:focus-visible,.wrap button:focus-visible,.wrap input:focus-visible,.wrap select:focus-visible,.wrap textarea:focus-visible{
+ outline:3px solid #2689ff!important;outline-offset:2px!important;
+}
+.wrap :is(#ws-saas-trial,#ws-saas-plans,#ws-saas-payments,#ws-saas-news,#ws-saas-notices){scroll-margin-top:20px}
+@media(max-width:1100px){.wrap>.stats{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(max-width:650px){.wrap{padding:12px!important}.wrap>.stats{grid-template-columns:1fr!important}.wrap .header{padding:14px!important}.wrap .panel-head{font-size:14px!important}}
